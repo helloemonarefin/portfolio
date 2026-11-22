@@ -143,5 +143,8 @@ export default defineConfig({
 
   vite: {
     plugins: [cleanStaleContentAssets(), syncProjectOrder()],
+    // Dev: pre-bundle the page libraries at start-up. Otherwise Vite can re-bundle them mid-session and an open tab
+    // gets "504 Outdated Optimize Dep" — the Showcase script then never runs (no loop, arrows, autoplay or drag).
+    optimizeDeps: { include: ['embla-carousel', 'embla-carousel-autoplay', 'lenis'] },
   },
 });
