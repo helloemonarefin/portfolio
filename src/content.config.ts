@@ -195,6 +195,7 @@ const showcase = defineCollection({
       row: z.enum(['top', 'bottom']).default('top'),
       media: media(image),
       order: z.number().int().nullish().transform((v) => v ?? 0),
+      hideOnMobile: z.boolean().default(false),
       draft: z.boolean().default(false),
     }),
 });

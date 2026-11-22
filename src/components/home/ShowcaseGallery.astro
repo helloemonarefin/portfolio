@@ -5,6 +5,7 @@
  * every 5s, drag/swipe, pause only while dragged. The bottom row's cards are half a top slide wide, so two
  * bottom cards line up under each top slide (3 columns on top, 6 below — Emon, 2026-11-10).
  * Arrows and dots move both rows (a dot moves the bottom row as many steps as the top row moves). Images, GIFs or videos from Keystatic → Showcase gallery.
+ * Items can be hidden on phones & tablets (<1024px): then a second, phone-only copy is rendered (see below).
  */
 import Media from '../ui/Media.astro';
 import Icon from '../ui/Icon.astro';
@@ -23,19 +24,38 @@ const fill = <T,>(items: T[], min = 5): T[] => {
   while (out.length < min) out.push(...items);
   return out;
 };
-const featuredSlides = fill(featured);
-// Narrow cards: repeat to at least 12 so the loop always has more cards than fit on screen
-// (Embla quietly turns looping off when there aren't enough).
-const moreSlides = fill(more, 12);
+// "Hide on phone & tablet" (Keystatic → Showcase gallery): if any item uses it, the page gets two copies of
+// the gallery — the full one for desktop (≥1024) and one without those items for phones/tablets. CSS shows only
+// one; the hidden copy's lazy images and videos are never downloaded (display: none never loads lazily).
+// Each copy is filled and counted on its own, so looping and dots stay correct.
+const hasMobileOnlyCut = [...featured, ...more].some((p) => p.data.hideOnMobile);
+const variants = hasMobileOnlyCut
+  ? [
+      { only: 'desktop', featured, more },
+      { only: 'mobile', featured: featured.filter((p) => !p.data.hideOnMobile), more: more.filter((p) => !p.data.hideOnMobile) },
+    ]
+  : [{ only: 'all', featured, more }];
+// Only one copy may load its first slide eagerly (eager media loads even when hidden). Phones are the priority;
+// if both copies start with the same item, both are eager (same file, downloaded once).
+const sameStart = variants.length === 2 && variants[0]!.featured[0]?.id === variants[1]!.featured[0]?.id;
+const slidesFor = (v: (typeof variants)[number]) => ({
+  ...v,
+  featuredSlides: fill(v.featured),
+  // Narrow cards: repeat to at least 12 so the loop always has more cards than fit on screen
+  // (Embla quietly turns looping off when there aren't enough).
+  moreSlides: fill(v.more, 12),
+  eager: v.only !== 'desktop' || sameStart,
+});
+const galleries = variants.map(slidesFor);
 ---
 
 {
-  featuredSlides.length > 0 && (
+  galleries.map(({ only, featured, featuredSlides, moreSlides, eager }) => featuredSlides.length > 0 && (
     <section
-      class="showcase"
+      class:list={['showcase', `showcase--${only}`]}
       aria-roledescription="carousel"
       aria-label="Showcase"
-      data-showcase
+      data-showcase={only}
       data-unique={featured.length}
     >
       <div class="showcase__row showcase__row--featured" data-reveal-group data-video-group>
@@ -47,8 +67,8 @@ const moreSlides = fill(more, 12);
                   media={p.data.media}
                   widths={[330, 660, 940, 1880]}
                   sizes="(min-width: 1024px) 940px, 330px"
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={i === 0 ? 'high' : undefined}
+                  loading={i === 0 && eager ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 && eager ? 'high' : undefined}
                 />
               </div>
             ))}
@@ -92,7 +112,7 @@ const moreSlides = fill(more, 12);
         </div>
       )}
     </section>
-  )
+  ))
 }
 
 <script>
@@ -101,7 +121,9 @@ const moreSlides = fill(more, 12);
 
   const HOLD = 4000; // 4s hold + ~1s slide ≈ one item every 5s
 
-  for (const root of document.querySelectorAll<HTMLElement>('[data-showcase]')) {
+  /** Set up one gallery copy. Returns a switch that pauses it while it's hidden (other screen size). */
+  function setup(root: HTMLElement) {
+    let shown = true;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const unique = Number(root.dataset.unique) || 1;
     const featuredEl = root.querySelector<HTMLElement>('[data-featured]')!;
@@ -174,7 +196,7 @@ const moreSlides = fill(more, 12);
     // ── Autoplay keeps running while hovered or scrolled (Emon, 2026-11-10).
     //    A row pauses only while it is being dragged and restarts as soon as it's let go.
     //    Arrow / dot clicks restart the 4s hold. Both pause while the browser tab is hidden. ──
-    const canPlay = () => !reduceMotion && !document.hidden;
+    const canPlay = () => shown && !reduceMotion && !document.hidden;
     function interacted() { if (!reduceMotion) { autoplayTop.reset(); autoplayBottom.reset(); } }
 
     // Native pointer events (reliable for mouse, touch and pen).
@@ -197,10 +219,39 @@ const moreSlides = fill(more, 12);
     document.addEventListener('visibilitychange', () => {
       for (const [, autoplay] of rows) document.hidden ? autoplay.stop() : canPlay() && autoplay.play();
     });
+
+    return (on: boolean) => {
+      shown = on;
+      for (const [api, autoplay] of rows) {
+        if (!api) continue;
+        if (on) api.reInit(); // it was measured while hidden (0 wide)
+        if (canPlay()) autoplay.play();
+        else autoplay.stop();
+      }
+    };
+  }
+
+  // One gallery for every screen size, or a desktop copy + a phone/tablet copy (Hide on phone & tablet).
+  // Each copy is started the first time its screen size is active, and paused while the other one shows.
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-showcase]')) {
+    const only = root.dataset.showcase;
+    const fits = () => only === 'all' || (only === 'desktop') === desktop.matches;
+    let toggle: ((on: boolean) => void) | null = null;
+    const sync = () => {
+      if (fits()) toggle ? toggle(true) : (toggle = setup(root));
+      else toggle?.(false);
+    };
+    sync();
+    if (only !== 'all') desktop.addEventListener('change', sync);
   }
 </script>
 
 <style>
+  /* Desktop copy below 1024px / phone copy from 1024px: hidden (only when some items are hidden on phones). */
+  @media (max-width: 1023px) { .showcase--desktop { display: none !important; } }
+  @media (min-width: 1024px) { .showcase--mobile { display: none !important; } }
+
   .showcase {
     background: var(--bg-primary);
     padding: 8px 0 72px;

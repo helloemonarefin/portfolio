@@ -244,7 +244,7 @@ export default config({
       slugField: 'title',
       path: 'src/content/showcase/*/',
       format: { data: 'yaml' },
-      columns: ['title', 'row', 'order'],
+      columns: ['title', 'row', 'order', 'hideOnMobile'],
       schema: {
         title: fields.slug({
           name: { label: 'Name', description: 'Only for you (not shown on the site), e.g. "Stillwater hero animation".' },
@@ -260,6 +260,11 @@ export default config({
         }),
         media: media('Media', 'showcase', 'A glimpse of your work: a hero, a card, an animation… Image (PNG, JPG, WebP, GIF) or video (MP4, WebM).'),
         order: fields.integer({ label: 'Order', description: 'Lowest number first.', defaultValue: 0 }),
+        hideOnMobile: fields.checkbox({
+          label: 'Hide on phone & tablet',
+          description: 'Tick to leave this item out below 1024px wide. Phones and tablets then never download it, so the page loads faster. Desktop still shows it.',
+          defaultValue: false,
+        }),
         draft: fields.checkbox({ label: 'Hidden', description: 'Tick to hide this item.', defaultValue: false }),
       },
     }),
