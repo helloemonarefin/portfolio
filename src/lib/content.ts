@@ -7,10 +7,16 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 export type Project = CollectionEntry<'projects'>;
 export type Photo = CollectionEntry<'photos'>;
 
-/** Non-draft projects, sorted by `order` (lowest first), then title. */
+/**
+ * Non-hidden projects in the order set in Keystatic → Content → Project order (drag list, top = 1st).
+ * Projects that aren't in that list come after, A → Z.
+ */
 export async function getProjects(): Promise<Project[]> {
   const all = await getCollection('projects', ({ data }) => !data.draft);
-  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+  const order = (await getEntry('projectOrder', 'projects'))?.data.projects ?? [];
+  const rank = new Map(order.filter(Boolean).map((slug, i) => [slug!, i] as const));
+  const pos = (p: Project) => rank.get(p.id) ?? Infinity;
+  return all.sort((a, b) => pos(a) - pos(b) || a.data.title.localeCompare(b.data.title));
 }
 
 /** Photos for Through My Lens, sorted by `order`. */

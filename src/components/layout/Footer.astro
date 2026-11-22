@@ -23,16 +23,9 @@ const navigate = [
   { label: 'Pricing', href: '/#pricing' },
   { label: 'Book a call', href: '/#book' },
 ];
-// No destinations are specified for these yet, so they render as plain text.
-const services = ['Website design', 'Framer development', 'Monthly subscription', 'Framer templates'];
-const { socials } = settings;
-const connect = [
-  { label: 'LinkedIn', href: socials.linkedin },
-  { label: 'X / Twitter', href: socials.x },
-  { label: 'Dribbble', href: socials.dribbble },
-  { label: 'Behance', href: socials.behance },
-  { label: 'Resume', href: socials.resumeUrl },
-];
+// Industries column + Social column: Keystatic → Settings (add / remove / reorder). Items without a link are plain text.
+const { industries } = settings;
+const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }));
 ---
 
 <footer class="footer">
@@ -81,9 +74,19 @@ const connect = [
         </ul>
       </div>
       <div class="footer__col">
-        <h2 class="t-caption t-medium" data-reveal>Services</h2>
+        <h2 class="t-caption t-medium" data-reveal>{industries.heading}</h2>
         <ul role="list">
-          {services.map((s) => <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text={s} /></span></li>)}
+          {
+            industries.items.map((it) => (
+              <li data-reveal>
+                {it.url ? (
+                  <a class="footer__link t-label roll-trigger" href={it.url}><RollText text={it.label} /></a>
+                ) : (
+                  <span class="footer__link footer__link--static t-label roll-trigger"><RollText text={it.label} /></span>
+                )}
+              </li>
+            ))
+          }
         </ul>
       </div>
       <div class="footer__col">

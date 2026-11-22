@@ -25,13 +25,10 @@ const links = [
   { label: 'Pricing', href: '/#pricing' },
   { label: 'About', href: '/about' },
 ] as { label: string; href: string; count?: string }[]; // order + no Works count: Emon, 2026-11-22
-const { socials } = await getSettings();
-const socialLinks = [
-  { label: 'LinkedIn', href: socials.linkedin },
-  { label: 'X / Twitter', href: socials.x },
-  { label: 'Dribbble', href: socials.dribbble },
-  { label: 'Behance', href: socials.behance },
-];
+// Keystatic → Settings → Social links (the ones ticked "Show in the mobile menu").
+const socialLinks = (await getSettings()).socialLinks.filter((l) => l.showInMenu).map((l) => ({ label: l.label, href: l.url }));
+// Equal boxes in one row (up to 4 per row); phones under 390px: 2 per row.
+const socialCols = Math.min(Math.max(socialLinks.length, 1), 4);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
@@ -89,7 +86,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
     </nav>
     <div class="nav__panel-foot">
-      <ul class="nav__socials" role="list" aria-label="Social links">
+      {socialLinks.length > 0 && <ul class="nav__socials" role="list" aria-label="Social links" style={`--cols:${socialCols}`}>
         {
           socialLinks.map((l, j) => (
             <li class="nav__social-item nav__anim nav__anim--up" style={`--i:${links.length + 1 + j}`}>
@@ -105,7 +102,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             </li>
           ))
         }
-      </ul>
+      </ul>}
       <p class="nav__copyright t-caption nav__anim nav__anim--up" style={`--i:${links.length + 1 + socialLinks.length}`}>© 2026 Emon Arefin. All rights reserved.</p>
     </div>
   </div>
@@ -321,7 +318,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
      Phones narrower than 390px: 2 × 2, so "X / Twitter" still fits. */
   .nav__socials {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -329,7 +326,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     border-left: var(--border-width, 1px) solid var(--border-primary);
   }
   @media (max-width: 389px) {
-    .nav__socials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav__socials { grid-template-columns: repeat(min(var(--cols, 4), 2), minmax(0, 1fr)); }
   }
   .nav__social {
     display: flex;

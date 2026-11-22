@@ -130,7 +130,7 @@ export default config({
   ui: {
     brand: { name: 'Emon Arefin' },
     navigation: {
-      Content: ['projects', 'categories', 'showcase', 'photos'],
+      Content: ['projects', 'projectOrder', 'categories', 'showcase', 'photos'],
       Settings: ['settings', 'pricing'],
       Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
       Motion: ['motionHero', 'motionParallax', 'motionNav', 'motionReveal', 'motionButtons', 'motionCards', 'motionTextRoll', 'motionModal', 'motionMenu'],
@@ -144,7 +144,7 @@ export default config({
       slugField: 'title',
       path: 'src/content/projects/*/',
       format: { data: 'yaml' },
-      columns: ['title', 'category', 'order'],
+      columns: ['title', 'category'],
       schema: {
         title: fields.slug({
           name: { label: 'Title', description: 'e.g. "Portfolio for American Banker"' },
@@ -205,11 +205,6 @@ export default config({
         duration: fields.text({ label: 'Duration', description: 'e.g. "7 – 10 days"' }),
         scope: fields.text({ label: 'Scope', description: 'e.g. "Design + Framer build"' }),
         year: fields.integer({ label: 'Year' }),
-        order: fields.integer({
-          label: 'Order',
-          description: 'Manual sort — lowest number first.',
-          defaultValue: 0,
-        }),
         draft: fields.checkbox({
           label: 'Draft',
           description: 'Tick to hide this project everywhere on the site.',
@@ -304,6 +299,24 @@ export default config({
   },
 
   singletons: {
+    // ─── Project order (sidebar → Content): drag to reorder the Work grid ──
+    projectOrder: singleton({
+      label: 'Project order',
+      path: 'src/content/order/projects',
+      format: { data: 'yaml' },
+      schema: {
+        projects: fields.array(
+          fields.relationship({ label: 'Project', collection: 'projects', validation: { isRequired: true } }),
+          {
+            label: 'Projects (drag to reorder)',
+            description:
+              'Top = 1st on the site, then 2nd, 3rd… Drag the handle on the left to move a project, then Save. New projects you don’t add here appear after these (A → Z). Hidden projects stay hidden wherever they are.',
+            itemLabel: (props) => props.value ?? 'Choose a project',
+          },
+        ),
+      },
+    }),
+
     // ─── Design (sidebar → Design) ──────────────────────────────────────────
     designColors: singleton({
       label: 'Colours',
@@ -546,15 +559,30 @@ export default config({
           description: 'Shown by Google and when the link is shared.',
           multiline: true,
         }),
-        socials: fields.object(
+        socialLinks: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Name', description: 'e.g. "LinkedIn"', validation: { isRequired: true } }),
+            url: fields.url({ label: 'Link', description: 'Leave empty to show the name as plain text.' }),
+            showInMenu: fields.checkbox({ label: 'Show in the mobile menu', defaultValue: true }),
+          }),
           {
-            linkedin: fields.url({ label: 'LinkedIn' }),
-            x: fields.url({ label: 'X / Twitter' }),
-            dribbble: fields.url({ label: 'Dribbble' }),
-            behance: fields.url({ label: 'Behance' }),
-            resumeUrl: fields.url({ label: 'Resume' }),
+            label: 'Social links',
+            description: 'Footer "Social" column (all of them) and the mobile menu (the ticked ones). Add, remove or drag to reorder.',
+            itemLabel: (props) => props.fields.label.value || 'Social link',
           },
-          { label: 'Social links', description: 'Used in the footer "Social" column and the mobile menu. Empty ones show as plain text.' },
+        ),
+        industries: fields.object(
+          {
+            heading: fields.text({ label: 'Column heading', defaultValue: 'Industries' }),
+            items: fields.array(
+              fields.object({
+                label: fields.text({ label: 'Text', validation: { isRequired: true } }),
+                url: fields.url({ label: 'Link (optional)', description: 'Leave empty for plain text.' }),
+              }),
+              { label: 'Items', description: 'Add, remove or drag to reorder.', itemLabel: (props) => props.fields.label.value || 'Item' },
+            ),
+          },
+          { label: 'Footer: Industries column' },
         ),
         aiSummary: fields.array(
           fields.object({

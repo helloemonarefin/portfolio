@@ -18,5 +18,4 @@ showPriceRange: true
 priceRange: ""
 duration: ""
 scope: "Design + Astro build (Netlify)"
-order: 4
 draft: false

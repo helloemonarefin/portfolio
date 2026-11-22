@@ -18,5 +18,4 @@ showPriceRange: true
 priceRange: ""
 duration: ""
 scope: "Design + Framer build"
-order: 1
 draft: false

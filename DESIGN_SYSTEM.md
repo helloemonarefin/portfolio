@@ -422,6 +422,7 @@ Sidebar → **Motion**: one page per component (Hero intro, Nav intro, Scroll re
 **Media fields** (decided 2026-11-08): every project/photo media slot is an Image / Video switch. Images (PNG, JPG, WebP, AVIF) save to `src/assets/<projects|photos>/<slug>/` and are optimised by Astro. Videos (MP4/WebM recommended; MOV plays in Safari only) save to `public/media/<projects|photos>/<slug>/` and play muted, looped and inline (no autoplay under reduced motion), with an optional poster image.
 
 ### `settings` (singleton)
+- 2026-11-23: `socialLinks` (list: name, link, show in mobile menu) and `industries` (footer column: heading + items with optional link) are editable lists. Project order lives in the `Project order` singleton (drag list), not on each project.
 `email`, `calLink` (Cal.com `username/event`), `socials` (linkedin, x, dribbble, behance, resumeUrl), `stats` (years, projects), `currentRole` (title "Product Designer", company "Rubik", summary — the one-line sub under the About "Now" statement), `milestones[]` (`year`, `title`), `aboutBio` (2 paragraphs), `siteDescription` (SEO).
 
 ### `pricing` (singleton)

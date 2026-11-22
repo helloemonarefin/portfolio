@@ -55,9 +55,14 @@ const projects = defineCollection({
       duration: optionalText,
       scope: optionalText,
       year: z.number().int().nullish(),
-      order: z.number().int().nullish().transform((v) => v ?? 0),
       draft: z.boolean().default(false),
     }),
+});
+
+// ─── Project order (singleton): the Work grid order, top = 1st ───────────────
+const projectOrder = defineCollection({
+  loader: glob({ pattern: 'projects.yaml', base: './src/content/order' }),
+  schema: z.object({ projects: z.array(z.string().nullish()).default([]) }),
 });
 
 // ─── Categories: Work filter chips ──────────────────────────────────────────
@@ -88,13 +93,15 @@ const settings = defineCollection({
     email: optionalText,
     calLink: optionalText,
     siteDescription: optionalText,
-    socials: z.object({
-      linkedin: optionalUrl,
-      x: optionalUrl,
-      dribbble: optionalUrl,
-      behance: optionalUrl,
-      resumeUrl: optionalUrl,
-    }),
+    socialLinks: z
+      .array(z.object({ label: z.string(), url: optionalUrl, showInMenu: z.boolean().default(true) }))
+      .default([]),
+    industries: z
+      .object({
+        heading: z.string().nullish().transform((v) => v?.trim() || 'Industries'),
+        items: z.array(z.object({ label: z.string(), url: optionalUrl })).default([]),
+      })
+      .default({ heading: 'Industries', items: [] }),
     stats: z.object({
       years: optionalText,
       projects: optionalText,
@@ -200,4 +207,4 @@ const showcase = defineCollection({
     }),
 });
 
-export const collections = { projects, categories, photos, settings, pricing, motion, design, showcase };
+export const collections = { projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase };

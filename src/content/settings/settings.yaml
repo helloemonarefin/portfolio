@@ -3,7 +3,24 @@ calLink: helloemonarefin/30min
 siteDescription: >-
   Framer designer and developer crafting fast, considered websites for startups,
   studios and creators.
-socials: {}
+socialLinks:
+  - label: LinkedIn
+    showInMenu: true
+  - label: X / Twitter
+    showInMenu: true
+  - label: Dribbble
+    showInMenu: true
+  - label: Behance
+    showInMenu: true
+  - label: Resume
+    showInMenu: false
+industries:
+  heading: Industries
+  items:
+    - label: Website design
+    - label: Framer development
+    - label: Monthly subscription
+    - label: Framer templates
 stats:
   years: 5+
   projects: 100+

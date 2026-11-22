@@ -18,5 +18,4 @@ showPriceRange: true
 priceRange: ""
 duration: ""
 scope: "Redesign + Framer build + CMS setup"
-order: 2
 draft: false
