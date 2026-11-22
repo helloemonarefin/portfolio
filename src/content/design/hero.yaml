@@ -3,6 +3,6 @@ desktop:
   gapBelowNav: 69
   spaceBelowButtons: 100
 mobile:
-  portraitSize: 120
+  portraitSize: 140
   gapBelowNav: 40
   spaceBelowButtons: 48

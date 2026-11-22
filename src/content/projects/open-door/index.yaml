@@ -1,21 +1,24 @@
-title: "Open Door — Nonprofit Website"
+title: Open Door — Nonprofit Website
 category: business
 tags:
-  - "Nonprofit"
-  - "Framer"
-  - "CMS"
-summary: "A community nonprofit needed a site that made its four year-round projects and its impact easy to understand, and that made volunteering the obvious next step. I redesigned it from scratch in Figma and built it in Framer, with a CMS for project pages and a news feed the team can update on their own."
+  - Nonprofit
+  - Framer
+  - CMS
+summary: >-
+  A community nonprofit needed a site that made its four year-round projects and
+  its impact easy to understand, and that made volunteering the obvious next
+  step. I redesigned it from scratch in Figma and built it in Framer, with a CMS
+  for project pages and a news feed the team can update on their own.
 thumbnail:
-  discriminant: image
-  value: ../../../assets/projects/open-door/thumbnail.png
+  discriminant: video
+  value:
+    file: /media/projects/open-door/thumbnail/value/file.webm
 gallery: []
 liveSite:
   show: true
   label: View live site
-  url: "https://open-door.framer.website/"
+  url: https://open-door.framer.website/
   newTab: true
 showPriceRange: true
-priceRange: ""
-duration: ""
-scope: "Redesign + Framer build + CMS setup"
+scope: Redesign + Framer build + CMS setup
 draft: false

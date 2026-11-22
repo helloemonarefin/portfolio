@@ -5,4 +5,5 @@ media:
   value:
     file: /media/showcase/bottom-5/media/value/file.webm
 order: 5
+hideOnMobile: true
 draft: false

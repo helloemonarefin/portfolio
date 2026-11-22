@@ -1,22 +1,25 @@
-title: "amperfilm® — EV Paint Protection Studio"
+title: amperfilm® — EV Paint Protection Studio
 category: business
 tags:
-  - "Landing Page"
-  - "Conversion"
-  - "Astro"
-summary: "An EV-only paint protection studio in Austin needed a site built around one goal: get the visitor to a price fast. It has a 3-step \"choose your EV, see one price\" selector, a featured package offer, a delivery-week booking calendar and a sticky \"Get my price\" button, all designed in Figma and hand-built in code."
+  - Landing Page
+  - Conversion
+  - Astro
+summary: >-
+  An EV-only paint protection studio in Austin needed a site built around one
+  goal: get the visitor to a price fast. It has a 3-step "choose your EV, see
+  one price" selector, a featured package offer, a delivery-week booking
+  calendar and a sticky "Get my price" button, all designed in Figma and
+  hand-built in code.
 thumbnail:
-  discriminant: image
-  value: ../../../assets/projects/amperfilm/thumbnail.png
+  discriminant: video
+  value:
+    file: /media/projects/amperfilm/thumbnail/value/file.webm
 gallery: []
 liveSite:
   show: true
   label: View live site
-  url: "https://amperfilm.netlify.app/"
+  url: https://amperfilm.netlify.app/
   newTab: true
 showPriceRange: true
-priceRange: ""
-duration: ""
-scope: "Design + Astro build (Netlify)"
-order: 3
+scope: Design + Astro build (Netlify)
 draft: false

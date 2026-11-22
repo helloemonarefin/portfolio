@@ -1,0 +1,15 @@
+title: 7th Project
+category: portfolio
+tags: []
+summary: Adssasd
+thumbnail:
+  discriminant: video
+  value:
+    file: /media/projects/7th-project/thumbnail/value/file.webm
+gallery: []
+liveSite:
+  show: true
+  label: View live site
+  newTab: true
+showPriceRange: true
+draft: false
