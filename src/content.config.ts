@@ -88,6 +88,7 @@ const settings = defineCollection({
     email: optionalText,
     calLink: optionalText,
     siteDescription: optionalText,
+    modalLabel: z.string().nullish().transform((v) => v?.trim() || 'Case study'),
     socials: z.object({
       linkedin: optionalUrl,
       x: optionalUrl,

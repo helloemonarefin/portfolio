@@ -250,6 +250,7 @@ Each maps to a Figma component of the same name (page "Portfolio Website", right
 - Below: "Prefer email? **{email}**" (`mailto:` link, underlined; hello@emonarefin.com is a placeholder).
 
 ### 5.10 Project Modal (light)
+- **Counter + project arrows (2026-11-22):** top-left `‹  <label> · 01 / 03  ›`. Label from Keystatic → Settings → Project modal label (default "Case study"). Arrows = 36px round `--bg-secondary` buttons (same as Close), hover/focus `--bg-tertiary` 200ms, `aria-label` "Previous/Next project: <title>"; they loop (last → first) and switch project inside the modal (panel fades in, backdrop stays, URL hash updates). Hidden when there is only one project.
 - Native **`<dialog>`** with `showModal()`; **one dialog per project**, rendered at build time, images `loading="lazy"`. `aria-labelledby` → the title.
 - **Backdrop** (`::backdrop`): `--surface-scrim` + `backdrop-filter: blur(12px)`; clicking it closes.
 - **Desktop ≥1024 — Split** (Figma updated 2026-11-10, second pass): panel `--bg-primary`, **radius 0**, padding 24, gap 32, `max-height: calc(100dvh - 64px)`, centred. Target width `min(max(900px, 86.875vw), 1600px, 100vw - 64px)` (Figma: 1251 at 1440 → gallery 799 | details 372). Details column = `clamp(372px, 30% of inner width, 460px)`; gallery = the rest, capped so the modal never gets taller than the screen — the modal shrinks with it (no empty gap). Strip arrows only appear when there are more than 5 items.

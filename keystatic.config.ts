@@ -541,6 +541,11 @@ export default config({
           label: 'Cal.com link',
           description: 'Username/event, e.g. "emonarefin/30min".',
         }),
+        modalLabel: fields.text({
+          label: 'Project modal label',
+          description: 'Text before the project number at the top of the project modal, e.g. "Case study" → "Case study · 01 / 03". Empty = "Case study".',
+          defaultValue: 'Case study',
+        }),
         siteDescription: fields.text({
           label: 'Site description (SEO)',
           description: 'Shown by Google and when the link is shared.',
