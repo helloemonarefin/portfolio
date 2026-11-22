@@ -16,10 +16,6 @@ import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import portrait from '../../assets/brand/portrait.jpg';
 
-interface Props {
-  worksCount: string;
-}
-const { worksCount } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -44,7 +40,7 @@ const { worksCount } = Astro.props;
       <p class="hero__sub t-body-lg">I design digital experiences that connect and solve problems.</p>
     </div>
     <div class="hero__ctas">
-      <span class="hero__cta hero__cta--1"><Button label="See works" count={worksCount} variant="secondary" href="#work" /></span>
+      <span class="hero__cta hero__cta--1"><Button label="See works" variant="secondary" href="#work" /></span>
       <span class="hero__cta hero__cta--2"><Button label="Book a call" href="#book" /></span>
     </div>
   </div>

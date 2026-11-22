@@ -1,0 +1,21 @@
+title: "Quill — AI Writing SaaS"
+category: saas
+tags:
+  - "SaaS"
+  - "Landing Page"
+  - "Dashboard"
+summary: "Quill is an AI writing tool for solopreneurs. I designed both the marketing landing page (a clean, architectural hairline-grid layout with pricing and FAQ) and the product dashboard in Figma. The dashboard keeps lots of white space and very little colour, so the writing stays the focus."
+thumbnail:
+  discriminant: image
+  value: ../../../assets/projects/quill/thumbnail.png
+gallery: []
+liveSite:
+  show: false
+  label: View live site
+  newTab: true
+showPriceRange: true
+priceRange: ""
+duration: ""
+scope: "Landing page + product dashboard design"
+order: 6
+draft: false

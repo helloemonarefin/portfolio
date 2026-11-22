@@ -1,0 +1,37 @@
+---
+/**
+ * Project modal buttons (desktop details column + phone sticky bar). Emon, 2026-11-22 (experiment):
+ *  - live site → "Start your project" (secondary, left) + live-site button (primary, right), equal widths, gap 8
+ *  - no live site → "Start your project" alone, as the full-width primary button
+ * "Start your project" closes the modal and scrolls to Book a call (handled in ProjectModal's script via data-book).
+ */
+import Button from '../ui/Button.astro';
+
+interface Props {
+  live: { label: string; url: string; newTab?: boolean } | null;
+}
+const { live } = Astro.props;
+const START = 'Start your project';
+---
+
+<div class="actions">
+  {
+    live ? (
+      <>
+        <Button label={START} variant="secondary" layout="fill" href="/#book" data-book />
+        <Button label={live.label} layout="fill" href={live.url} external={live.newTab !== false} />
+      </>
+    ) : (
+      <Button label={START} layout="fill" href="/#book" data-book />
+    )
+  }
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+  /* Two buttons = exactly equal halves, 8px apart (Emon, 2026-11-22). */
+  .actions > :global(.btn) { flex: 1 1 0; min-width: 0; }
+</style>

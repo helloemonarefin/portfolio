@@ -11,7 +11,7 @@
  */
 import Media from '../ui/Media.astro';
 import Icon from '../ui/Icon.astro';
-import Button from '../ui/Button.astro';
+import ModalActions from './ModalActions.astro';
 import { padCount, type Project } from '../../lib/content';
 
 interface Props {
@@ -34,7 +34,7 @@ const stats = [
 ---
 
 <dialog
-  class:list={['modal', { 'modal--no-bar': !live }]}
+  class="modal"
   id={id}
   aria-labelledby={titleId}
   data-project-modal={project.id}
@@ -43,7 +43,7 @@ const stats = [
   <div class="modal__grabber" aria-hidden="true"></div>
 
   <div class="modal__top">
-    <p class="modal__counter t-caption">Case study · {padCount(index)} / {padCount(total)}</p>
+    <p class="modal__counter t-caption">{padCount(index)} / {padCount(total)}</p>
     <button class="modal__close" type="button" aria-label="Close" data-close autofocus>
       <Icon name="close" />
     </button>
@@ -130,30 +130,22 @@ const stats = [
       )
     }
 
-    {
-      live && (
-        <div class="modal__cta-desktop">
-          <Button label={live.label} layout="fill" href={live.url} external={live.newTab !== false} />
-        </div>
-      )
-    }
+    <div class="modal__cta-desktop">
+      <ModalActions live={live} />
+    </div>
   </div>
 
-  {
-    live && (
-      <div class="modal__bar">
-        <div class="modal__bar-fade" aria-hidden="true"></div>
-        <div class="modal__bar-body">
-          <Button label={live.label} layout="fill" href={live.url} external={live.newTab !== false} />
-        </div>
-      </div>
-    )
-  }
+  <div class="modal__bar">
+    <div class="modal__bar-fade" aria-hidden="true"></div>
+    <div class="modal__bar-body">
+      <ModalActions live={live} />
+    </div>
+  </div>
 </dialog>
 
 <script>
   import EmblaCarousel, { type EmblaCarouselType } from 'embla-carousel';
-  import { lockScroll } from '../../scripts/scroll';
+  import { lockScroll, scrollToTarget } from '../../scripts/scroll';
 
   const SLIDE_EVERY = 3000; // main image advances every 3s (Emon, 2026-11-10)
   const VISIBLE_THUMBS = 5; // the strip shows 5; more → drag / arrows
@@ -270,9 +262,26 @@ const stats = [
     window.setTimeout(() => dialog.classList.contains('is-closing') && done(), ms + 100); // safety net
   };
 
+  // Videos on the page behind pause while a modal is open (less distraction, less data) and carry on
+  // from the same moment when it closes. Only the ones that were actually playing are resumed.
+  const pausePageVideos = () => {
+    document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+      if (v.closest('dialog') || v.paused) return;
+      v.pause();
+      v.dataset.modalPaused = '';
+    });
+  };
+  const resumePageVideos = () => {
+    document.querySelectorAll<HTMLVideoElement>('video[data-modal-paused]').forEach((v) => {
+      v.removeAttribute('data-modal-paused');
+      v.play().catch(() => {});
+    });
+  };
+
   const open = (slug: string) => {
     const dialog = modals.get(slug);
     if (!dialog || dialog.open) return;
+    pausePageVideos();
     dialog.showModal();
     lockScroll(true);
     history.replaceState(null, '', `#project-${slug}`);
@@ -297,8 +306,22 @@ const stats = [
     });
     // After any close: unlock scroll, clear the hash, stop the slideshow and videos.
     // (The browser returns focus to the card that opened the dialog.)
+    // "Start your project": close the modal, then glide down to Book a call.
+    dialog.querySelectorAll<HTMLAnchorElement>('[data-book]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        dialog.dataset.afterClose = a.hash || '#book';
+        closeAnimated(dialog);
+      }),
+    );
     dialog.addEventListener('close', () => {
       lockScroll(false);
+      resumePageVideos();
+      const target = dialog.dataset.afterClose;
+      if (target) {
+        delete dialog.dataset.afterClose;
+        requestAnimationFrame(() => scrollToTarget(target));
+      }
       if (location.hash === `#${dialog.id}`) history.replaceState(null, '', location.pathname + location.search);
       galleries.get(dialog)?.stop();
     });
@@ -436,6 +459,8 @@ const stats = [
   /* Details */
   .modal__body { grid-area: body; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .modal__info { display: flex; flex-direction: column; gap: 12px; }
+  /* Summary → tags: 12px more than title → summary, so the tags read as their own group (Emon, 2026-11-22). */
+  .modal__tags { margin-top: 12px; }
   .modal__summary { color: var(--text-secondary); }
 
   .modal__tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -504,7 +529,6 @@ const stats = [
     row-gap: 16px;
     padding: 12px 20px 0;
   }
-  .modal--no-bar[open] { padding-bottom: 32px; }
   .modal__grabber {
     grid-area: grabber;
     justify-self: center;
@@ -556,8 +580,7 @@ const stats = [
       border-radius: 0;
       overflow: hidden;
     }
-    .modal[open],
-    .modal--no-bar[open] {
+    .modal[open] {
       /* Gallery takes the extra width; the details column stays readable (Figma: 799 | 372 at 1440). */
       grid-template-columns: var(--gallery-w) var(--side-w);
       grid-template-rows: auto minmax(0, 1fr);

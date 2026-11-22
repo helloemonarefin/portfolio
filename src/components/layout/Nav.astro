@@ -15,17 +15,16 @@ import Icon from '../ui/Icon.astro';
 import { getSettings } from '../../lib/content';
 
 interface Props {
-  worksCount: string;
   overlay?: boolean;
 }
-const { worksCount, overlay = false } = Astro.props;
+const { overlay = false } = Astro.props;
 
 const links = [
   { label: 'Home', href: '/' },
-  { label: 'Works', href: '/#work', count: worksCount },
-  { label: 'About', href: '/about' },
+  { label: 'Works', href: '/#work' },
   { label: 'Pricing', href: '/#pricing' },
-];
+  { label: 'About', href: '/about' },
+] as { label: string; href: string; count?: string }[]; // order + no Works count: Emon, 2026-11-22
 const { socials } = await getSettings();
 const socialLinks = [
   { label: 'LinkedIn', href: socials.linkedin },

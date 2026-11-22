@@ -9,15 +9,14 @@ import Footer from '../components/layout/Footer.astro';
 import AboutIntro from '../components/about/AboutIntro.astro';
 import NowTimeline from '../components/about/NowTimeline.astro';
 import PhotoGrid from '../components/about/PhotoGrid.astro';
-import { getProjects, getPhotos, getSettings, padCount } from '../lib/content';
+import { getPhotos, getSettings } from '../lib/content';
 
-const projects = await getProjects();
 const photos = await getPhotos();
 const settings = await getSettings();
 ---
 
 <Base title="About — Emon Arefin" description={settings.siteDescription}>
-  <Nav worksCount={padCount(projects.length)} />
+  <Nav />
   <main>
     <AboutIntro bio={settings.aboutBio} years={settings.stats.years} projects={settings.stats.projects} />
     <NowTimeline role={settings.currentRole} milestones={settings.milestones} />

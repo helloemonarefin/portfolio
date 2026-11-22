@@ -1,0 +1,18 @@
+title: "Leadwise"
+category: business
+tags: []
+summary: "Placeholder: what Leadwise is, who it is for, and what you designed and built. Fill in the category, tags and details, then untick Hidden."
+thumbnail:
+  discriminant: image
+  value: ../../../assets/projects/leadwise/thumbnail.png
+gallery: []
+liveSite:
+  show: false
+  label: View live site
+  newTab: true
+showPriceRange: true
+priceRange: ""
+duration: ""
+scope: ""
+order: 7
+draft: true

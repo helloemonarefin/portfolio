@@ -27,3 +27,11 @@ export function lockScroll(locked: boolean) {
   if (locked) lenis?.stop();
   else lenis?.start();
 }
+
+/** Smooth-scroll to an element (e.g. '#book'), landing below the sticky nav. */
+export function scrollToTarget(selector: string) {
+  const el = document.querySelector<HTMLElement>(selector);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el); // Lenis already respects html scroll-padding-top (= nav height)
+  else el.scrollIntoView({ behavior: 'smooth' });
+}
