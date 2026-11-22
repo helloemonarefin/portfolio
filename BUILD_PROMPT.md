@@ -86,7 +86,7 @@ The goal is a **Framer-CMS-like experience**: I open `/keystatic`, fill in a for
 | Field | Keystatic field | Notes |
 |---|---|---|
 | `title` | slug field (title + auto slug) | e.g. "Portfolio for American Banker"; the slug is used in the URL hash `#project-<slug>` |
-| `category` | select: Agency, SaaS, Portfolio, Templates | drives the filter chips |
+| `category` | relationship → `categories` collection (editable in Keystatic → Content → Categories) | drives the filter chips; only categories in use get a chip |
 | `tags` | array of text (max 3) | shown as `Portfolio \| AI \| Framer` |
 | `summary` | multiline text | 2–3 sentences, shown in the modal |
 | `thumbnail` | media (Image or Video) | Work card image; ~4:3, at least 1400px wide; cropped from the **top** |
@@ -215,7 +215,7 @@ Props: `variant` (`primary` | `secondary` | `secondary-chip`), `size` (`md` 40px
 
 ### 6.6 Work section (`home/WorkSection.astro`, `home/WorkCard.astro`)
 - Header row: "Real work. Real impact." left; filter chips right (desktop). Mobile: chips under the heading, **wrapping** onto new lines, left-aligned.
-- **Filter chips:** All, Agency, SaaS, Portfolio, Templates; height 36, padding `0 16`, radius 6, `label`. Active = `--button-primary-bg` / `--button-primary-text`; inactive = `--bg-secondary` / `--text-primary`; 200ms colour transition. Clicking filters the grid client-side by `data-category`. Hidden cards fade out (opacity, 200ms) and are removed from the layout; visible ones fade in. Use `aria-pressed` on the chips. "All" is active by default.
+- **Filter chips:** All + every category from Keystatic → Content → Categories that at least one project uses (sorted by `order`); height 36, padding `0 16`, radius 6, `label`. Active = `--button-primary-bg` / `--button-primary-text`; inactive = `--bg-secondary` / `--text-primary`; 200ms colour transition. Clicking filters the grid client-side by `data-category`. Hidden cards fade out (opacity, 200ms) and are removed from the layout; visible ones fade in. Use `aria-pressed` on the chips. "All" is active by default.
 - **Grid:** 2 columns desktop, gap 24 (column) × 40 (row); 1 column mobile, gap 32.
 - **Card anatomy:**
   - Tile: `--bg-secondary`, padding **32 (top/bottom) × 24 (left/right)** desktop, **16 × 12** mobile, aspect ratio 676:485; the image fills the inner area (`object-fit: cover; object-position: top`).

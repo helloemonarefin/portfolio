@@ -386,7 +386,7 @@ Managed with **Astro content collections** + **Keystatic** (visual admin at `/ke
 | Field | Keystatic field | Notes |
 |---|---|---|
 | `title` | slug field (title + auto slug) | "Portfolio for American Banker"; slug used in `#project-<slug>` |
-| `category` | select: Agency · SaaS · Portfolio · Templates | drives filters |
+| `category` | relationship → `categories` collection (Keystatic → Content → Categories: name + order; add/remove freely, 2026-11-22) | drives filters; a chip shows only if ≥1 visible project uses it; a project whose category was deleted shows under All only (build warns) |
 | `tags` | array of text (max 3) | e.g. Portfolio, AI, Framer |
 | `summary` | multiline text | 2–3 sentences, modal body |
 | `thumbnail` | **media**: Image or Video switch (see below) | Work card + Showcase (≈ 4:3, ≥1400px wide, cropped from the top) |

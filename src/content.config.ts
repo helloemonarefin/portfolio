@@ -36,7 +36,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      category: z.enum(['agency', 'saas', 'portfolio', 'templates']),
+      // Slug of an entry in the categories collection (it may point to a deleted one — see getCategories).
+      category: z.string().nullish().transform((v) => v ?? ''),
       tags: z.array(z.string()).max(3).default([]),
       summary: z.string(),
       thumbnail: media(image),
@@ -57,6 +58,15 @@ const projects = defineCollection({
       order: z.number().int().nullish().transform((v) => v ?? 0),
       draft: z.boolean().default(false),
     }),
+});
+
+// ─── Categories: Work filter chips ──────────────────────────────────────────
+const categories = defineCollection({
+  loader: glob({ pattern: '*/index.yaml', base: './src/content/categories', generateId: folderId }),
+  schema: z.object({
+    name: z.string().min(1),
+    order: z.number().int().nullish().transform((v) => v ?? 0),
+  }),
 });
 
 // ─── Photos: About → Through My Lens ────────────────────────────────────────
@@ -189,4 +199,4 @@ const showcase = defineCollection({
     }),
 });
 
-export const collections = { projects, photos, settings, pricing, motion, design, showcase };
+export const collections = { projects, categories, photos, settings, pricing, motion, design, showcase };

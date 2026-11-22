@@ -5,7 +5,7 @@
  */
 import SectionHeader from '../ui/SectionHeader.astro';
 import WorkCard from './WorkCard.astro';
-import { categoryLabels, type Project } from '../../lib/content';
+import { getCategories, type Project } from '../../lib/content';
 
 interface Props {
   projects: Project[];
@@ -18,7 +18,9 @@ interface Props {
 }
 const { projects, id = 'work', fullWidth = false, columns = 2 } = Astro.props;
 
-const filters = [{ value: 'all', label: 'All' }, ...Object.entries(categoryLabels).map(([value, label]) => ({ value, label }))];
+// Categories from Keystatic → Content → Categories; only the ones at least one project uses.
+const categories = await getCategories(projects);
+const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, label }) => ({ value, label }))];
 ---
 
 <section id={id} class="section work" aria-labelledby={`${id}-title`} data-work-section>

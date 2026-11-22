@@ -41,10 +41,20 @@ export async function getPricing() {
 /** "Works 08" / "View Projects 08": count zero-padded to 2 digits. */
 export const padCount = (n: number) => String(n).padStart(2, '0');
 
-/** Display label for a category value, e.g. "saas" → "SaaS". */
-export const categoryLabels = {
-  agency: 'Agency',
-  saas: 'SaaS',
-  portfolio: 'Portfolio',
-  templates: 'Templates',
-} as const;
+/**
+ * Work filter categories (Keystatic → Content → Categories), sorted by `order`, each with how many of the
+ * given projects use it. Categories no project uses are left out, so no filter chip ever shows an empty grid.
+ * A project whose category was deleted still shows under "All"; the build prints a warning naming it.
+ */
+export async function getCategories(projects: Project[]) {
+  const all = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+  const ids = new Set(all.map((c) => c.id));
+  for (const p of projects) {
+    if (!ids.has(p.data.category)) {
+      console.warn(`[categories] Project "${p.data.title}" uses category "${p.data.category || '(none)'}", which doesn't exist — it only shows under "All". Pick a category in Keystatic → Projects.`);
+    }
+  }
+  return all
+    .map((c) => ({ value: c.id, label: c.data.name, count: projects.filter((p) => p.data.category === c.id).length }))
+    .filter((c) => c.count > 0);
+}

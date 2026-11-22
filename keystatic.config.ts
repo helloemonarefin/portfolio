@@ -130,7 +130,7 @@ export default config({
   ui: {
     brand: { name: 'Emon Arefin' },
     navigation: {
-      Content: ['projects', 'showcase', 'photos'],
+      Content: ['projects', 'categories', 'showcase', 'photos'],
       Settings: ['settings', 'pricing'],
       Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
       Motion: ['motionHero', 'motionParallax', 'motionNav', 'motionReveal', 'motionButtons', 'motionCards', 'motionTextRoll', 'motionModal', 'motionMenu'],
@@ -153,16 +153,11 @@ export default config({
             description: 'Used in the link that opens this project: emonarefin.com/#project-<slug>',
           },
         }),
-        category: fields.select({
+        category: fields.relationship({
           label: 'Category',
-          description: 'Drives the filter chips on the Work section.',
-          options: [
-            { label: 'Agency', value: 'agency' },
-            { label: 'SaaS', value: 'saas' },
-            { label: 'Portfolio', value: 'portfolio' },
-            { label: 'Templates', value: 'templates' },
-          ],
-          defaultValue: 'portfolio',
+          description: 'Drives the filter chips on the Work section. Add, rename or remove categories in Content → Categories.',
+          collection: 'categories',
+          validation: { isRequired: true },
         }),
         tags: fields.array(fields.text({ label: 'Tag' }), {
           label: 'Tags',
@@ -224,6 +219,26 @@ export default config({
     }),
 
     // ─── Showcase gallery: the two rows under the hero ──────────────────────
+    // ─── Categories: the Work filter chips (a chip only shows when a visible project uses it) ─
+    categories: collection({
+      label: 'Categories',
+      slugField: 'name',
+      path: 'src/content/categories/*/',
+      format: { data: 'yaml' },
+      columns: ['name', 'order'],
+      schema: {
+        name: fields.slug({
+          name: {
+            label: 'Name',
+            description:
+              'Shown on the filter chip, e.g. "SaaS". ⚠ Before deleting a category, open Projects and check the Category column: projects that still use it lose their category (they stay visible under "All" only).',
+          },
+          slug: { label: 'Slug', description: 'Internal id that projects point to. Don’t change it once projects use this category.' },
+        }),
+        order: fields.integer({ label: 'Order', description: 'Filter chip order, lowest first ("All" is always first).', defaultValue: 0 }),
+      },
+    }),
+
     showcase: collection({
       label: 'Showcase gallery',
       slugField: 'title',
