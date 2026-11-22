@@ -8,7 +8,6 @@
  * advances every 3s in an endless loop; the thumbnail strip shows 5 at a time, can be dragged when there
  * are more, and has prev / next arrows. Live-site button: show / label / link from Keystatic.
  * Open/close: desktop fades in with an 8px rise; mobile sheet slides up; closing reverses. None under reduced motion.
- * Previous / next arrows beside the counter switch straight to the neighbouring project (looping), with a quick fade.
  */
 import Media from '../ui/Media.astro';
 import Icon from '../ui/Icon.astro';
@@ -19,14 +18,8 @@ interface Props {
   project: Project;
   index: number;
   total: number;
-  /** Text before the counter (Keystatic → Settings → Project modal label). */
-  label?: string;
-  /** Neighbouring projects for the previous / next arrows (only shown when there are 2+ projects). */
-  prev?: Project;
-  next?: Project;
 }
-const { project, index, total, label = 'Case study', prev, next } = Astro.props;
-const stepper = total > 1 && prev && next;
+const { project, index, total } = Astro.props;
 const { title, summary, thumbnail, gallery, liveSite, showPriceRange, priceRange, duration, scope, tags } = project.data;
 const items = [thumbnail, ...gallery];
 const live = liveSite.show && liveSite.url ? liveSite : null;
@@ -50,23 +43,7 @@ const stats = [
   <div class="modal__grabber" aria-hidden="true"></div>
 
   <div class="modal__top">
-    <div class="modal__nav">
-      {
-        stepper && (
-          <button class="modal__step" type="button" aria-label={`Previous project: ${prev.data.title}`} data-goto={prev.id} data-step="prev">
-            <Icon name="arrow-left" />
-          </button>
-        )
-      }
-      <p class="modal__counter t-caption">{label} · {padCount(index)} / {padCount(total)}</p>
-      {
-        stepper && (
-          <button class="modal__step" type="button" aria-label={`Next project: ${next.data.title}`} data-goto={next.id} data-step="next">
-            <Icon name="arrow-right" />
-          </button>
-        )
-      }
-    </div>
+    <p class="modal__counter t-caption">Case study · {padCount(index)} / {padCount(total)}</p>
     <button class="modal__close" type="button" aria-label="Close" data-close autofocus>
       <Icon name="close" />
     </button>
@@ -293,29 +270,6 @@ const stats = [
     window.setTimeout(() => dialog.classList.contains('is-closing') && done(), ms + 100); // safety net
   };
 
-  /** Set when the visitor used previous / next: on the final close, focus goes back to that project's card. */
-  let switched = false;
-
-  /** Go from one open modal straight to another (previous / next arrows). */
-  const goTo = (from: HTMLDialogElement, slug: string, step: string) => {
-    const to = modals.get(slug);
-    if (!to || to === from) return;
-    switched = true;
-    // The old modal's `close` event fires a moment later: mark it so it doesn't unlock the page.
-    from.dataset.handover = '';
-    to.classList.add('is-switching'); // quick fade instead of the full open animation; backdrop stays put
-    to.scrollTop = 0;
-    to.querySelector<HTMLElement>('.modal__body')?.scrollTo(0, 0);
-    to.showModal();
-    from.close(); // same frame: the two backdrops never show together
-    history.replaceState(null, '', `#project-${slug}`);
-    galleries.get(to)?.start();
-    // Keep focus on the same arrow, so keyboard users can keep stepping.
-    to.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus();
-    const ms = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m-modal-time')) || 0.3) * 1000;
-    window.setTimeout(() => to.classList.remove('is-switching'), ms + 50);
-  };
-
   const open = (slug: string) => {
     const dialog = modals.get(slug);
     if (!dialog || dialog.open) return;
@@ -343,23 +297,10 @@ const stats = [
     });
     // After any close: unlock scroll, clear the hash, stop the slideshow and videos.
     // (The browser returns focus to the card that opened the dialog.)
-    // Previous / next project
-    dialog.querySelectorAll<HTMLButtonElement>('[data-goto]').forEach((btn) =>
-      btn.addEventListener('click', () => goTo(dialog, btn.dataset.goto!, btn.dataset.step!)),
-    );
     dialog.addEventListener('close', () => {
-      galleries.get(dialog)?.stop();
-      if (dialog.hasAttribute('data-handover')) {
-        dialog.removeAttribute('data-handover'); // handed over to another project: keep the page locked
-        return;
-      }
-      // After stepping through projects, the browser would return focus to the old (closed) modal — use the card.
-      if (switched) {
-        switched = false;
-        document.querySelector<HTMLElement>(`[data-open-project="${dialog.dataset.projectModal}"]`)?.focus({ preventScroll: true });
-      }
       lockScroll(false);
       if (location.hash === `#${dialog.id}`) history.replaceState(null, '', location.pathname + location.search);
+      galleries.get(dialog)?.stop();
     });
   });
 
@@ -398,24 +339,7 @@ const stats = [
     align-items: center;
     justify-content: space-between;
   }
-  /* Counter with previous / next project arrows on either side (same round grey buttons as Close). */
-  .modal__nav { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .modal__counter { color: var(--text-secondary); white-space: nowrap; }
-  .modal__step {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    transition: background-color 200ms ease;
-  }
-  .modal__step:focus-visible { background: var(--bg-tertiary); }
-  @media (hover: hover) and (pointer: fine) {
-    .modal__step:hover { background: var(--bg-tertiary); }
-  }
+  .modal__counter { color: var(--text-secondary); }
   .modal__close {
     display: grid;
     place-items: center;
@@ -552,9 +476,6 @@ const stats = [
     .modal[open] { animation-name: modal-pop-in; }
     .modal.is-closing { animation-name: modal-pop-out; }
   }
-  /* Switching to the previous / next project: the new panel just fades in over the old one; the backdrop stays. */
-  .modal.is-switching[open] { animation: modal-fade-in var(--m-modal-time, 300ms) var(--m-modal-ease, cubic-bezier(.22, 1, .36, 1)); }
-  .modal.is-switching[open]::backdrop { animation: none; }
   @keyframes modal-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes modal-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
   @keyframes modal-pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

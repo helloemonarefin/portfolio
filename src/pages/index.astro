@@ -34,18 +34,6 @@ const { top: featured, bottom: more } = await getShowcase();
     <Pricing plans={pricing.plans} />
     <BookCall email={settings.email} calLink={settings.calLink} />
   </main>
-  {/* Previous / next arrows in each modal go round in a loop (after the last comes the first). */}
-  {
-    projects.map((p, i) => (
-      <ProjectModal
-        project={p}
-        index={i + 1}
-        total={projects.length}
-        label={settings.modalLabel}
-        prev={projects[(i - 1 + projects.length) % projects.length]}
-        next={projects[(i + 1) % projects.length]}
-      />
-    ))
-  }
+  {projects.map((p, i) => <ProjectModal project={p} index={i + 1} total={projects.length} />)}
   <Footer />
 </Base>
