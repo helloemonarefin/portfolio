@@ -14,10 +14,29 @@ export function initScroll() {
   if (lenis) return lenis;
   lenis = new Lenis({
     autoRaf: true,
-    anchors: { offset: -navHeight() }, // land below the sticky nav
+    // In-page links (#work, #pricing, #book, #top) are handled below instead of by Lenis.
     allowNestedScroll: true,
     stopInertiaOnNavigate: true,
   });
+
+  // Same-page anchor links → smooth scroll with scrollToTarget.
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+    const url = new URL(a.href);
+    if (url.pathname !== location.pathname || url.hash.length < 2) return;
+    const el = document.querySelector(url.hash);
+    if (!el || el.closest('dialog')) return;
+    e.preventDefault();
+    scrollToTarget(url.hash);
+  });
+
+  // Arriving from another page with a hash (e.g. /about → /#pricing): settle on it once everything has loaded.
+  const hash = location.hash;
+  if (hash.length > 1 && !hash.startsWith('#project-') && document.querySelector(hash)) {
+    window.addEventListener('load', () => scrollToTarget(hash, true), { once: true });
+  }
   return lenis;
 }
 
@@ -28,10 +47,26 @@ export function lockScroll(locked: boolean) {
   else lenis?.start();
 }
 
-/** Smooth-scroll to an element (e.g. '#book'), landing below the sticky nav. */
-export function scrollToTarget(selector: string) {
+/**
+ * Smooth-scroll to an element (e.g. '#book'), landing below the sticky nav.
+ * Lenis already keeps html's scroll-padding-top (= nav height) free. On desktop the section's own 128px top
+ * padding is trimmed by 16, so the heading sits ~112px under the nav (Emon asked for ~100–120, 2026-11-23).
+ * Media above the target (Showcase videos/images) can still be loading while we scroll and push the target
+ * down, so when the scroll ends we check again and correct (up to twice).
+ */
+export function scrollToTarget(selector: string, immediate = false) {
   const el = document.querySelector<HTMLElement>(selector);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el); // Lenis already respects html scroll-padding-top (= nav height)
-  else el.scrollIntoView({ behavior: 'smooth' });
+  if (!lenis) return el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
+  const trim = () => (el.matches('section') && window.matchMedia('(min-width: 1024px)').matches ? 16 : 0);
+  const go = (tries: number, fast: boolean) =>
+    lenis!.scrollTo(el, {
+      offset: trim(),
+      immediate: fast && immediate,
+      duration: fast ? 0.4 : undefined,
+      onComplete: () => {
+        if (tries > 0) requestAnimationFrame(() => go(tries - 1, true)); // no-op if it's already in place
+      },
+    });
+  go(2, immediate);
 }

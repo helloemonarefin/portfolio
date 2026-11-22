@@ -28,10 +28,17 @@ const START = 'Start your project';
 </div>
 
 <style>
+  /* Two buttons = exactly equal halves, 8px apart (Emon, 2026-11-22). A grid, not flex: flex would add each
+     button's own padding on top of its share, and the primary button has more padding (the chip). */
   .actions {
-    display: flex;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 8px;
   }
-  /* Two buttons = exactly equal halves, 8px apart (Emon, 2026-11-22). */
-  .actions > :global(.btn) { flex: 1 1 0; min-width: 0; }
+  /* Phones/tablets: a half-width primary button is narrow, so centre its label in the space right of the chip
+     (no hover there, so the chip never moves across the label). */
+  @media (max-width: 1023px) {
+    .actions > :global(.btn--primary:not(:only-child)) { padding-inline: 40px 8px; }
+  }
 </style>
