@@ -310,7 +310,7 @@ export default config({
           {
             label: 'Projects (drag to reorder)',
             description:
-              'Top = 1st on the site, then 2nd, 3rd… Drag the handle on the left to move a project, then Save. New projects you don’t add here appear after these (A → Z). Hidden projects stay hidden wherever they are.',
+              'Top = 1st on the site, then 2nd, 3rd… Drag the handle on the left to move a project, then Save. This list fills itself from Projects (new ones join at the bottom, deleted ones disappear), so please don’t use Add here. Hidden projects stay hidden wherever they are.',
             itemLabel: (props) => props.value ?? 'Choose a project',
           },
         ),

@@ -2,8 +2,10 @@
 /**
  * Work section — DESIGN_SYSTEM.md §5.6–5.7 / BUILD_PROMPT.md §6.6. Figma: Work.
  * Filter chips filter the grid client-side by data-category (fade 200ms, then leave the layout).
+ * "All" shows the first 6 projects plus a "See all projects" button; a category shows all its projects (Emon, 2026-11-23).
  */
 import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
 import WorkCard from './WorkCard.astro';
 import { getCategories, type Project } from '../../lib/content';
 
@@ -20,10 +22,13 @@ const { projects, id = 'work', fullWidth = false, columns = 2 } = Astro.props;
 
 // Categories from Keystatic → Content → Categories; only the ones at least one project uses.
 const categories = await getCategories(projects);
+// "All" shows the first 6; "See all projects" reveals the rest. A category filter always shows all its projects.
+const LIMIT = 6;
+const hasMore = projects.length > LIMIT;
 const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, label }) => ({ value, label }))];
 ---
 
-<section id={id} class="section work" aria-labelledby={`${id}-title`} data-work-section>
+<section id={id} class="section work" aria-labelledby={`${id}-title`} data-work-section data-filter-state="all">
   <div class:list={['container', 'section__inner', { 'container--full': fullWidth }]}>
     <SectionHeader title="Real work. Real impact." id={`${id}-title`} stackUntilXl>
       <div class="filters" role="group" aria-label="Filter projects">
@@ -39,13 +44,21 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
 
     <ul class:list={['work__grid', { 'work__grid--3': columns === 3 }]} role="list">
       {
-        projects.map((p) => (
-          <li class="work__item" data-category={p.data.category}>
+        projects.map((p, i) => (
+          <li class:list={['work__item', { 'work__item--extra': i >= LIMIT }]} data-category={p.data.category}>
             <WorkCard project={p} />
           </li>
         ))
       }
     </ul>
+
+    {
+      hasMore && (
+        <div class="work__more">
+          <Button label="See all projects" variant="secondary" data-show-all />
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -59,6 +72,7 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
 
     const apply = (filter: string) => {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+      section.dataset.filterState = filter === 'all' ? 'all' : 'category';
       const show = (el: HTMLElement) => filter === 'all' || el.dataset.category === filter;
       window.clearTimeout(timer);
 
@@ -76,6 +90,13 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
     };
 
     chips.forEach((chip) => chip.addEventListener('click', () => apply(chip.dataset.filter ?? 'all')));
+
+    // "See all projects": show the rest (they fade/rise in through the scroll reveal) and move keyboard focus
+    // to the first new card, since the button itself disappears.
+    section.querySelector('[data-show-all]')?.addEventListener('click', () => {
+      section.classList.add('is-expanded');
+      section.querySelector<HTMLElement>('.work__item--extra:not([hidden]) .work-card')?.focus({ preventScroll: true });
+    });
   }
 </script>
 
@@ -107,6 +128,12 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
   @media (hover: hover) and (pointer: fine) {
     .chip[aria-pressed='false']:hover { background: var(--bg-tertiary); }
   }
+
+  /* First 6 only, until "See all projects" (only while the filter is "All"). */
+  .work:not(.is-expanded)[data-filter-state='all'] .work__item--extra,
+  .work.is-expanded .work__more,
+  .work:not([data-filter-state='all']) .work__more { display: none; }
+  .work__more { display: flex; justify-content: center; }
 
   .work__grid {
     display: grid;

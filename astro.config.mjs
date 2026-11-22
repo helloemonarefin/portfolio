@@ -58,6 +58,55 @@ function cleanStaleContentAssets() {
   };
 }
 
+/**
+ * Dev-only: keeps Keystatic → Content → Project order in step with the Projects section (Emon, 2026-11-23).
+ * Every project folder (hidden ones too) appears exactly once in src/content/order/projects.yaml:
+ * new projects are added at the bottom, deleted ones and duplicates are removed, the rest keep their order.
+ * Runs when the dev server starts and whenever a project or the order file changes. No effect on builds.
+ * @returns {import('vite').Plugin}
+ */
+function syncProjectOrder() {
+  return {
+    name: 'sync-project-order',
+    apply: 'serve',
+    configureServer(server) {
+      const root = server.config.root;
+      const projectsDir = path.join(root, 'src', 'content', 'projects');
+      const orderFile = path.join(root, 'src', 'content', 'order', 'projects.yaml');
+      /** @type {ReturnType<typeof setTimeout> | undefined} */
+      let timer;
+
+      const sync = () => {
+        if (!fs.existsSync(projectsDir)) return;
+        const existing = fs
+          .readdirSync(projectsDir, { withFileTypes: true })
+          .filter((d) => d.isDirectory() && fs.existsSync(path.join(projectsDir, d.name, 'index.yaml')))
+          .map((d) => d.name)
+          .sort();
+        const current = fs.existsSync(orderFile) ? fs.readFileSync(orderFile, 'utf8') : '';
+        // Keystatic writes a plain list: "projects:\n  - slug\n  - slug\n" (or "projects: []").
+        const listed = [...current.matchAll(/^\s*-\s*['"]?([^'"\s#]+)['"]?\s*$/gm)].map((m) => m[1]);
+        const keep = [...new Set(listed)].filter((slug) => existing.includes(slug));
+        const next = [...keep, ...existing.filter((slug) => !keep.includes(slug))];
+        const text = next.length ? `projects:\n${next.map((s) => `  - ${s}`).join('\n')}\n` : 'projects: []\n';
+        if (text === current) return;
+        fs.mkdirSync(path.dirname(orderFile), { recursive: true });
+        fs.writeFileSync(orderFile, text);
+        server.config.logger.info('[sync-project-order] Project order updated to match the Projects list');
+      };
+
+      sync();
+      const onChange = (/** @type {string} */ file) => {
+        const f = file.replaceAll('\\', '/');
+        if (!f.includes('/src/content/projects/') && !f.endsWith('/src/content/order/projects.yaml')) return;
+        clearTimeout(timer);
+        timer = setTimeout(sync, 400);
+      };
+      for (const ev of ['add', 'unlink', 'addDir', 'unlinkDir', 'change']) server.watcher.on(ev, onChange);
+    },
+  };
+}
+
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: 'https://emonarefin.com',
@@ -93,6 +142,6 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [cleanStaleContentAssets()],
+    plugins: [cleanStaleContentAssets(), syncProjectOrder()],
   },
 });
