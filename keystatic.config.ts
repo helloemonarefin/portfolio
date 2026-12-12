@@ -133,7 +133,7 @@ export default config({
       'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
       'Work page': ['workHero'],
       'About page': ['aboutHero', 'aboutStats', 'aboutTimeline', 'aboutLens'],
-      'Services page': ['servicesHero', 'servicesCards'],
+      'Services page': ['servicesHero', 'servicesCards', 'servicePages'],
       'Free audit page': ['auditPage'],
       'Resources page': ['resourcesPage', 'guides'],
       'Thank you page': ['thanksPage'],
@@ -645,6 +645,11 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         linkLabel: fields.text({ label: 'Link text on each card', description: 'e.g. "Learn more →"' }),
+        otherTitle: fields.text({
+          label: '"Other services" heading',
+          description: 'Shown near the bottom of each service page, above the other services (cards below that have a link).',
+          defaultValue: 'Other services',
+        }),
         items: fields.array(
           fields.object({
             title: fields.text({ label: 'Service', validation: { isRequired: true } }),
@@ -653,6 +658,64 @@ export default config({
           }),
           { label: 'Cards (numbered 01, 02… in this order)', itemLabel: (props) => props.fields.title.value || 'Service' },
         ),
+      },
+    }),
+
+    // ─── Service pages (/services/<slug>) — Figma 693:32245 (design), 693:32719 (redesign),
+    //     693:32951 (migration), 693:33102 (conversion). How it works, Pricing, Testimonials, FAQ and
+    //     Book a call are the Home page entries.
+    servicePages: collection({
+      label: 'Service pages',
+      slugField: 'name',
+      path: 'src/content/service-pages/*/',
+      format: { data: 'yaml' },
+      columns: ['name'],
+      schema: {
+        name: fields.slug({
+          name: { label: 'Service name', description: 'e.g. "Website design". Also makes the address: /services/website-design.', validation: { isRequired: true } },
+        }),
+        metaDescription: fields.text({ label: 'Search description', multiline: true, description: 'One or two sentences for Google. Empty = the hero subheading.' }),
+        hero: fields.object(
+          {
+            tag: fields.text({ label: 'Badge — red part', description: 'e.g. "SERVICE"' }),
+            label: fields.text({ label: 'Badge — grey part', description: 'e.g. "WEBSITE DESIGN"' }),
+            titleMuted: fields.text({ label: 'Heading — grey start (optional)', description: 'Shown in grey before the heading, e.g. "I help".' }),
+            title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+            subtitle: fields.text({ label: 'Subheading', multiline: true }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Opens the booking window.' }),
+            note: fields.text({ label: 'Small text under the button (optional)' }),
+            titleWidth: fields.integer({ label: 'Heading width on desktop (px)', defaultValue: 900, description: 'Controls where the heading wraps. Figma: 820 for Website design, 900 for the others.' }),
+          },
+          { label: 'Hero' },
+        ),
+        who: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHO IT’S FOR"' }),
+            title: fields.text({ label: 'Heading', multiline: true }),
+            items: fields.array(fields.text({ label: 'Point' }), { label: 'Check list', itemLabel: (props) => props.value || 'Point' }),
+          },
+          { label: 'Who it’s for' },
+        ),
+        included: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHAT’S INCLUDED"' }),
+            title: fields.text({ label: 'Heading', multiline: true }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+                text: fields.text({ label: 'Text', multiline: true }),
+              }),
+              { label: 'Cards (3 per row on desktop)', itemLabel: (props) => props.fields.title.value || 'Card' },
+            ),
+          },
+          { label: 'What’s included' },
+        ),
+        showPricing: fields.checkbox({
+          label: 'Show the Pricing section',
+          description: 'The Home page Pricing (plans + "Not sure yet" box), after How it works.',
+          defaultValue: false,
+        }),
+        draft: fields.checkbox({ label: 'Hidden', description: 'Hidden pages are not built.', defaultValue: false }),
       },
     }),
 
@@ -720,6 +783,9 @@ export default config({
         ctaText: fields.text({ label: 'Bottom box — text', multiline: true }),
         ctaLabel: fields.text({ label: 'Bottom box — button label', description: 'e.g. "Get a free audit"' }),
         ctaUrl: fields.text({ label: 'Bottom box — button link', description: 'e.g. /audit' }),
+        guideTag: fields.text({ label: 'Guide pages — badge red part', description: 'e.g. "GUIDE". The grey part is the guide’s category + reading time.', defaultValue: 'GUIDE' }),
+        byline: fields.text({ label: 'Guide pages — author line', description: 'e.g. "By Emon Arefin". Reading time and date follow it.', defaultValue: 'By Emon Arefin' }),
+        relatedTitle: fields.text({ label: 'Guide pages — heading above other guides', defaultValue: 'Keep reading' }),
       },
     }),
     guides: collection({
@@ -740,7 +806,40 @@ export default config({
           publicPath: '../../../assets/guides/',
         }),
         featured: fields.checkbox({ label: 'Featured', description: 'Shown big at the top. Tick only one.', defaultValue: false }),
-        url: fields.text({ label: 'Link (optional)', description: 'The guide’s page (/resources/…) or a full address. Empty = not clickable yet.' }),
+        url: fields.text({
+          label: 'Outside link (optional)',
+          description: 'Only for a guide that lives on another site. When the Article below has content, the guide gets its own page (/resources/<slug>) and links there instead.',
+        }),
+        date: fields.date({ label: 'Date (optional)', description: 'Shown under the title on the guide page. Empty = no date.' }),
+        related: fields.array(fields.relationship({ label: 'Guide', collection: 'guides' }), {
+          label: '"Keep reading" guides (optional)',
+          description: 'Up to 3 shown at the bottom of the guide page. Empty = the next guides in order.',
+          itemLabel: (props) => props.value || 'Guide',
+        }),
+        body: fields.blocks(
+          {
+            heading: { label: 'Heading', schema: fields.text({ label: 'Heading' }), itemLabel: (props) => `H · ${props.value}` },
+            paragraph: { label: 'Paragraph', schema: fields.text({ label: 'Text', multiline: true }), itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph' },
+            list: {
+              label: 'Bullet list',
+              schema: fields.array(fields.text({ label: 'Point' }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
+              itemLabel: (props) => `• ${props.elements.length} points`,
+            },
+            cta: {
+              label: 'Call box (grey box + "Book a Free Call" button)',
+              schema: fields.object({
+                title: fields.text({ label: 'Title' }),
+                text: fields.text({ label: 'Text', multiline: true }),
+                buttonLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
+              }),
+              itemLabel: (props) => `Box · ${props.fields.title.value}`,
+            },
+          },
+          {
+            label: 'Article',
+            description: 'The guide page, block by block. Empty = no page yet (the card on Resources is not clickable, unless it has an outside link).',
+          },
+        ),
         order: fields.integer({ label: 'Order', description: 'Lowest first.', defaultValue: 0 }),
         draft: fields.checkbox({ label: 'Hidden', defaultValue: false }),
       },

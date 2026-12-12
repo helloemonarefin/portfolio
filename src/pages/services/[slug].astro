@@ -1,0 +1,56 @@
+---
+/**
+ * Service pages — /services/<slug>. One template for every entry in Keystatic → Services page → Service pages.
+ * Figma "Agency Approach": website-design (693:32245), website-redesign (693:32719),
+ * website-migration (693:32951), conversion-improvement (693:33102).
+ * Hero · Who it's for · What's included · How it works · Pricing (when ticked) · Testimonials · FAQ
+ * · Other services · Book a call · Footer.
+ * How it works, Pricing, Testimonials, FAQ and Book a call are the Home page sections (same copy).
+ * Entry points: footer → Services, /services cards ("Learn more →"), and Other services on each page.
+ */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/layout/Nav.astro';
+import Footer from '../../components/layout/Footer.astro';
+import PpfHero from '../../components/ppf/PpfHero.astro';
+import CardSection from '../../components/ppf/CardSection.astro';
+import WhoFor from '../../components/services/WhoFor.astro';
+import OtherServices from '../../components/services/OtherServices.astro';
+import HowItWorks from '../../components/home/HowItWorks.astro';
+import Pricing from '../../components/home/Pricing.astro';
+import Testimonials from '../../components/home/Testimonials.astro';
+import Faq from '../../components/home/Faq.astro';
+import BookCall from '../../components/home/BookCall.astro';
+import { getServicePages, getSettings, type ServicePage } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const pages = await getServicePages();
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: ServicePage };
+const { name, hero, who, included, showPricing } = page.data;
+const settings = await getSettings();
+---
+
+<Base
+  title={`${name} for PPF & detailing studios — Emon Arefin`}
+  description={page.data.metaDescription || hero.subtitle || undefined}
+>
+  <Nav />
+  <main>
+    <PpfHero hero={hero} titleWidth={hero.titleWidth} />
+    <WhoFor eyebrow={who.eyebrow} title={who.title} items={who.items} />
+    {
+      included.items.length > 0 && (
+        <CardSection id="included" spacing="flush" eyebrow={included.eyebrow} title={included.title} items={included.items} />
+      )
+    }
+    <HowItWorks />
+    {showPricing && <Pricing />}
+    <Testimonials />
+    <Faq />
+    <OtherServices current={`/services/${page.id}`} />
+    <BookCall calLink={settings.calLink} />
+  </main>
+  <Footer />
+</Base>

@@ -9,6 +9,7 @@
   --text-tertiary: #656E74;
   --text-inverse: #FFFFFF;
   --text-muted: #A0A6A9; /* hero "I help", step numbers (Figma "Agency Approach") */
+  --text-article: #424245; /* guide page body text (Figma 693:32593) */
 
   --bg-primary: #FFFFFF;
   --bg-secondary: #F5F5F7;

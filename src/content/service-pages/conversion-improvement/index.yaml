@@ -1,0 +1,37 @@
+name: Conversion improvement
+hero:
+  tag: SERVICE
+  label: CONVERSION IMPROVEMENT
+  titleMuted: I help
+  title: studios get more quote requests from the visitors they already have.
+  subtitle: >-
+    No full redesign needed. I find where visitors drop off and fix the pages,
+    forms and buttons that cost you bookings.
+  ctaLabel: Book a Free Call
+  titleWidth: 900
+who:
+  eyebrow: WHO IT’S FOR
+  title: You get visitors, but not enough calls.
+  items:
+    - People visit but don’t request a quote
+    - Your quote form is long or confusing
+    - Packages and prices are hard to find
+    - You run ads, but they don’t turn into bookings
+included:
+  eyebrow: WHAT’S INCLUDED
+  title: Fixes that bring in more quotes.
+  items:
+    - title: A video review of your site
+      text: Where visitors get stuck, shown on your own pages.
+    - title: Fixes, in order of impact
+      text: The changes that bring in the most quotes, first.
+    - title: A better quote form
+      text: Shorter, clearer and easier to finish on a phone.
+    - title: Clearer packages and prices
+      text: So buyers see what they get before they call.
+    - title: Stronger calls to action
+      text: One clear next step on every page.
+    - title: A 30-day check
+      text: We look at what changed after the fixes go live.
+showPricing: false
+draft: false

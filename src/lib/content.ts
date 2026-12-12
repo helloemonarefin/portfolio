@@ -91,3 +91,18 @@ export async function getGuides(): Promise<Guide[]> {
   const all = await getCollection('guides', ({ data }) => !data.draft);
   return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }
+
+/**
+ * Where a guide card links to: its own page (/resources/<slug>) when the Article has content,
+ * otherwise the outside link (if any). '' = not clickable.
+ */
+export const guideHref = (g: Guide) => (g.data.body.length > 0 ? `/resources/${g.id}` : g.data.url);
+
+/** "Pricing · 6 min read" (optionally prefixed, e.g. "Featured · …"). */
+export const guideMeta = (g: Guide, prefix?: string) => [prefix, g.data.category, g.data.readTime].filter(Boolean).join(' · ');
+
+/** Service detail pages (Keystatic → Services page → Service pages), not hidden. */
+export type ServicePage = CollectionEntry<'servicePages'>;
+export async function getServicePages(): Promise<ServicePage[]> {
+  return getCollection('servicePages', ({ data }) => !data.draft);
+}

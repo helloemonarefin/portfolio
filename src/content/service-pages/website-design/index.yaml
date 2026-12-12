@@ -1,0 +1,36 @@
+name: Website design
+hero:
+  tag: SERVICE
+  label: WEBSITE DESIGN
+  title: A website that books more installs, done for you.
+  subtitle: >-
+    Design, copy and build for PPF, ceramic coating and tint studios. $1,000
+    one-time, and you see your homepage before you pay anything.
+  ctaLabel: Book a Free Call
+  titleWidth: 820
+who:
+  eyebrow: WHO IT’S FOR
+  title: Studios that do great work, but don’t show it online yet.
+  items:
+    - You sell PPF, ceramic coating or tint, and want more booked installs
+    - Your Instagram looks better than your website
+    - Buyers ask for a price, then go quiet
+    - You don’t have time to write copy or manage a website
+included:
+  eyebrow: WHAT’S INCLUDED
+  title: Everything you need to go live.
+  items:
+    - title: Your homepage, free
+      text: Designed first. You only pay if you want to go ahead.
+    - title: Up to 6 pages
+      text: Home, packages, gallery, about, reviews and contact.
+    - title: Copy written for you
+      text: From one short call and your notes. You approve every word.
+    - title: A quote form that filters
+      text: Asks for the car, the package and the timing.
+    - title: Fast on every phone
+      text: Mobile-first, so it looks right where your buyers are.
+    - title: Ready for Google and AI
+      text: Clean pages, titles and setup so search engines can find you.
+showPricing: true
+draft: false

@@ -1,7 +1,7 @@
 # Emon Arefin Portfolio — Project Handbook
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services, /audit, /resources, /privacy, /thank-you, 404; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -50,6 +50,7 @@ Defaults live in `src/styles/tokens.css`. **Keystatic → Design → Colours ove
 | `--text-secondary` | `#5F6A71` | Sub-headings, descriptions, eyebrows, footer links |
 | `--text-tertiary` | `#656E74` | Small meta (e.g. "Based in Bangladesh"), counts, hero note |
 | `--text-muted` | `#A0A6A9` | Hero "I help", step numbers (01/02/03). ⚠ Low contrast (see A9) |
+| `--text-article` | `#424245` | Guide page body text (paragraphs, bullet lists) |
 | `--text-inverse` | `#FFFFFF` | Text on dark/red |
 | `--text-accent` | `#FF280F` | Text-link roll: the copy that rolls in on hover |
 | `--bg-primary` | `#FFFFFF` | Page and section background |
@@ -261,9 +262,24 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 
 **/services** (Figma `693:32632`): `services/ServicesHero` (centred) + `ServiceCards` (2 columns, numbered; "Learn more" only when a card has a link), then Home How it works, Testimonials, Book a call.
 
+**Service pages `/services/<slug>`** (`src/pages/services/[slug].astro`, one template; Figma website-design `693:32245`, website-redesign `693:32719`, website-migration `693:32951`, conversion-improvement `693:33102`), top to bottom:
+1. Hero = `ppf/PpfHero` with the page's own `hero` + `titleWidth` (820 for design, 900 for the rest; grey "I help" optional).
+2. `services/WhoFor`: 12px label + 36/44 heading (440 wide) left, check list right; 40 above, 120 below.
+3. What's included = `ppf/CardSection` (`spacing="flush"`, 6 cards, 3 per row).
+4. Home How it works → Home Pricing (**only when "Show the Pricing section" is ticked**: design + redesign, as in Figma) → Testimonials → Home FAQ.
+5. `services/OtherServices`: "Other services" + 3 grey link cards (title, text, →). Cards = Services page → Service cards that have a link, minus the current page.
+6. Book a call, footer.
+- Content: Keystatic → Services page → **Service pages** (collection, `src/content/service-pages/<slug>/index.yaml`; the folder name is the address). A new entry = a new page; also give it a Service card link + footer link.
+
+**Guide pages `/resources/<slug>`** (`src/pages/resources/[slug].astro`, one template; Figma `693:32582`):
+- Header (HeroBadge "GUIDE" + "CATEGORY · N MIN READ", 52/60 title, byline "By Emon Arefin · 6 min read · date"), cover = the guide's thumbnail (1200 × 560), article in a centred 720 column (18/30 `--text-article`, headings 28/36, bullet lists, grey call box with the photo button → booking modal), "Keep reading" (3 guide cards), footer. No Book a call section (as in Figma).
+- A guide gets a page **only when its Article (Keystatic → Resources page → Guides → Article, a blocks field: Heading / Paragraph / Bullet list / Call box) has content**. `guideHref()` in `lib/content.ts`: Article → `/resources/<slug>`, else the outside link, else not clickable. Only "What does a PPF studio website cost?" has an Article (copy from Figma); the other 6 guides have no Figma copy yet.
+- "Keep reading" = the guide's `related` picks (Figma's three for the cost guide), else the next guides in order. Labels (GUIDE, byline, "Keep reading"): Resources page → Page.
+- The guide card is shared: `resources/GuideCard.astro` (Resources grid + Keep reading).
+
 **/audit** (Figma `693:32477`): text + check list left, grey form card right (Netlify Form `audit`: name, email, website required; sell, goal optional; honeypot). JS posts it in the background and swaps in the success message. **Netlify → Forms → form detection must be enabled** for submissions to arrive. Then Home Testimonials.
 
-**/resources** (Figma `693:32532`): hero with filter pills, featured guide, 3-column guide grid, "Want a review?" box (photo button → /audit). Guides = `guides` collection (`getGuides()`), thumbnails in `src/assets/guides/<slug>/`. Guide pages don't exist yet (empty link = not clickable).
+**/resources** (Figma `693:32532`): hero with filter pills, featured guide, 3-column guide grid (`GuideCard`), "Want a review?" box (photo button → /audit). Guides = `guides` collection (`getGuides()`), thumbnails in `src/assets/guides/<slug>/`. Cards link via `guideHref()` (see Guide pages).
 
 **Project Modal:** width ~87vw on desktop, gallery 799 | details 372. Contents:
 - slideshow + draggable thumbnail strip;
@@ -321,7 +337,7 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
-| **Services page** · **Free audit page** · **Resources page** (Page + Guides) · **Privacy page** | | `src/content/services/{hero,cards}.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
+| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page + Guides, incl. each guide's Article) · **Privacy page** | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
 | **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
@@ -403,12 +419,12 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, services.astro, audit.astro, resources.astro, styleguide.astro (private reference, noindex, not linked)
+src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, services.astro, services/[slug].astro, audit.astro, resources.astro, resources/[slug].astro, styleguide.astro (private reference, noindex, not linked)
 src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, WhatsAppIcon, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall, BookHead, CalEmbed, BookModal
 src/components/work/    WorkHero
-src/components/services/ ServicesHero, ServiceCards
-src/components/resources/ GuideThumb
+src/components/services/ ServicesHero, ServiceCards, WhoFor, OtherServices
+src/components/resources/ GuideThumb, GuideCard
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutHero, AboutStats, AboutTimeline, AboutLens
 src/components/layout/  Nav, Footer
@@ -426,6 +442,7 @@ netlify.toml            build command, NODE_VERSION 24
   - Booking modal + FAQ card buttons (`2a22afc`)
   - About, Thank you, 404 (`f6241fe`)
   - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
+  - Four service pages + guide page template (this session's commit, after `bfe2aff`)
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
 | Page | Figma | Entry point |
@@ -435,6 +452,8 @@ netlify.toml            build command, NODE_VERSION 24
 | `/ppf-studios` | `693:31623` | footer → Services → "PPF studio websites" |
 | `/about` | `693:32075` | nav + footer "About" |
 | `/services` | `693:32632` | footer → Services → "All services" |
+| `/services/website-design` · `-redesign` · `-migration` · `/services/conversion-improvement` | `693:32245` · `693:32719` · `693:32951` · `693:33102` | footer → Services; /services cards ("Learn more →"); Other services on each service page |
+| `/resources/what-does-a-ppf-studio-website-cost` | `693:32582` | its card on /resources (featured); Keep reading on future guides |
 | `/audit` | `693:32477` | footer → Services → "Free website audit"; Resources CTA box |
 | `/resources` | `693:32532` | footer "Resources" |
 | `/privacy` | `693:32218` | footer "Privacy Policy" |
@@ -449,12 +468,8 @@ netlify.toml            build command, NODE_VERSION 24
   4. Page file `src/pages/<slug>.astro`: `Base` + `Nav` (no `overlay`; that is Home only) + sections + `Footer`. Page heroes: `ui/HeroBadge` + title 32/38 → 44/52 (≥768) → 56/64 (≥1024), padding-top `calc(64px + 48px)` → `calc(85px + 75px)`, the same fade-in keyframes as the other heroes.
   5. **Link it from an entry point.** If none fits, ask Emon.
   6. `npm run build`, screenshot desktop 1440 + phone 390 (C3), update CLAUDE.md log + this file, commit (only your files, never Emon's dashboard edits).
-- **Remaining Figma pages:** Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Guide "PPF website cost" `693:32582` · an unnamed frame `693:33253` (check what it is). (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
-- **Next:** build the four service detail pages and the guide page. When one exists, link it from:
-  - the footer Services item (Keystatic → Settings → Services, `url`);
-  - the service card (Keystatic → Services page → Service cards, `url`; then "Learn more →" appears);
-  - for the guide: the guide's `url` in Keystatic → Resources page → Guides (then it becomes clickable).
-  Suggested paths: `/services/website-design` etc. and `/resources/<slug>`. Confirm with Emon if unsure.
+- **All Figma "Agency Approach" pages are built** (2026-12-12). Frame `693:33253` is only the component library (Footer, Check row, FAQ item, Step card, Guide card…), not a page. (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
+- **Next:** Emon's feedback on the new pages; the other 6 guides need their article copy (Keystatic → Resources page → Guides → Article) before they get pages; then push / deploy when Emon says so.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
 ## C6. Open questions for Emon
@@ -466,6 +481,8 @@ netlify.toml            build command, NODE_VERSION 24
 6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
 7. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
 8. "Terms & Conditions" (footer) has no page or Figma frame.
+15. Guide page: Figma has "[Date]" and "[Add your own price ranges here.]" placeholders. Date left empty (hidden) until Emon sets one in Keystatic; the price-range placeholder is still in the article text.
+16. The other 6 guides: write their articles (or send copy) so they get pages too.
 9. Testimonial dots: one per card (9). Figma showed 3.
 10. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
 11. Keystatic GitHub App setup for production editing (env vars in Netlify).

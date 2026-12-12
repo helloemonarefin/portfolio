@@ -12,7 +12,8 @@ import Footer from '../components/layout/Footer.astro';
 import HeroBadge from '../components/ui/HeroBadge.astro';
 import Button from '../components/ui/Button.astro';
 import GuideThumb from '../components/resources/GuideThumb.astro';
-import { getGuides, getHomeSection } from '../lib/content';
+import GuideCard from '../components/resources/GuideCard.astro';
+import { getGuides, getHomeSection, guideHref, guideMeta } from '../lib/content';
 
 const page = await getHomeSection('resourcesPage');
 const guides = await getGuides();
@@ -20,8 +21,7 @@ const featured = guides.find((g) => g.data.featured);
 const rest = guides.filter((g) => g !== featured);
 const used = new Set(guides.map((g) => g.data.category));
 const filters = page.filters.filter((c) => used.has(c));
-const meta = (g: (typeof guides)[number], prefix?: string) =>
-  [prefix, g.data.category, g.data.readTime].filter(Boolean).join(' · ');
+const featuredHref = featured ? guideHref(featured) : '';
 ---
 
 <Base
@@ -53,15 +53,15 @@ const meta = (g: (typeof guides)[number], prefix?: string) =>
         <section class="feat" aria-label="Featured guide" data-guide={featured.data.category}>
           <div class="container container--narrow">
             {(() => {
-              const Tag = featured.data.url ? 'a' : 'div';
+              const Tag = featuredHref ? 'a' : 'div';
               return (
-                <Tag class:list={['feat__card', { 'feat__card--link': featured.data.url }]} {...(featured.data.url ? { href: featured.data.url } : {})} data-reveal>
+                <Tag class:list={['feat__card', { 'feat__card--link': featuredHref }]} {...(featuredHref ? { href: featuredHref } : {})} data-reveal>
                   <GuideThumb guide={featured} class="feat__thumb" sizes="(min-width: 1024px) 560px, 100vw" eager />
                   <div class="feat__text">
-                    <p class="guide__meta">{meta(featured, 'Featured')}</p>
+                    <p class="feat__meta">{guideMeta(featured, 'Featured')}</p>
                     <h2 class="feat__title">{featured.data.title}</h2>
                     {featured.data.excerpt && <p class="feat__excerpt">{featured.data.excerpt}</p>}
-                    {featured.data.url && <span class="feat__more">{page.readLabel}</span>}
+                    {featuredHref && <span class="feat__more">{page.readLabel}</span>}
                   </div>
                 </Tag>
               );
@@ -76,18 +76,11 @@ const meta = (g: (typeof guides)[number], prefix?: string) =>
         <section class="guides" aria-label="All guides">
           <div class="container container--narrow">
             <ul class="guides__grid" role="list">
-              {rest.map((g) => {
-                const Tag = g.data.url ? 'a' : 'div';
-                return (
-                  <li data-guide={g.data.category} data-reveal>
-                    <Tag class:list={['guide', { 'guide--link': g.data.url }]} {...(g.data.url ? { href: g.data.url } : {})}>
-                      <GuideThumb guide={g} class="guide__thumb" sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
-                      <p class="guide__meta">{meta(g)}</p>
-                      <h2 class="guide__title">{g.data.title}</h2>
-                    </Tag>
-                  </li>
-                );
-              })}
+              {rest.map((g) => (
+                <li data-guide={g.data.category} data-reveal>
+                  <GuideCard guide={g} />
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -206,26 +199,9 @@ const meta = (g: (typeof guides)[number], prefix?: string) =>
     padding: 0;
   }
   .guides__grid > li[hidden] { display: none; }
-  .guide {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    color: inherit;
-    text-decoration: none;
-  }
-  .guide :global(.guide__thumb) { aspect-ratio: 384 / 220; }
-  .guide__meta { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
-  .guide__title {
-    font-size: 18px;
-    line-height: 25px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-  .guide--link :global(img),
+  .feat__meta { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
   .feat__card--link :global(img) { transition: scale 600ms cubic-bezier(.22, 1, .36, 1); }
   @media (hover: hover) and (pointer: fine) {
-    .guide--link:hover :global(img),
     .feat__card--link:hover :global(img) { scale: 1.04; }
   }
 
@@ -261,8 +237,6 @@ const meta = (g: (typeof guides)[number], prefix?: string) =>
 
     .guides { padding-bottom: 96px; }
     .guides__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
-    .guide :global(.guide__thumb) { aspect-ratio: auto; height: 220px; }
-    .guide__title { font-size: 19px; line-height: 26px; }
 
     .rcta { padding-bottom: 120px; }
     .rcta__box { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 32px; }

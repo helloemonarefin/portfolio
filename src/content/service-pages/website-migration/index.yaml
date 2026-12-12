@@ -1,0 +1,37 @@
+name: Website migration
+hero:
+  tag: SERVICE
+  label: WEBSITE MIGRATION
+  titleMuted: I help
+  title: studios move from Wix, Squarespace or WordPress to a faster site they own.
+  subtitle: >-
+    Same content, same domain, a faster site, and no lost Google rankings. I
+    handle the whole move for you.
+  ctaLabel: Book a Free Call
+  titleWidth: 900
+who:
+  eyebrow: WHO IT’S FOR
+  title: Your current platform is holding you back.
+  items:
+    - Your site is slow or hard to update
+    - You pay for plugins and themes you don’t need
+    - You want a site that’s faster and easier to edit
+    - You’re worried about losing your Google rankings
+included:
+  eyebrow: WHAT’S INCLUDED
+  title: Everything moved, nothing lost.
+  items:
+    - title: Full content move
+      text: Pages, images, reviews and forms, all carried over.
+    - title: Your domain, kept
+      text: Same address. Your customers won’t notice a thing.
+    - title: Every old link redirected
+      text: So Google keeps sending people to the right pages.
+    - title: A design refresh
+      text: Cleaner and faster while we move, if you want it.
+    - title: Tested on every device
+      text: Phones, tablets and desktop, before we switch over.
+    - title: Easy to edit yourself
+      text: A short walkthrough so you can update text and photos.
+showPricing: false
+draft: false

@@ -331,7 +331,36 @@ const servicesCards = defineCollection({
   loader: glob({ pattern: 'cards.yaml', base: './src/content/services' }),
   schema: z.object({
     linkLabel: z.string().nullish().transform((v) => v || 'Learn more →'),
+    otherTitle: z.string().nullish().transform((v) => v || 'Other services'),
     items: z.array(z.object({ title: z.string(), text: optionalText, url: optionalLink })).default([]),
+  }),
+});
+
+// ─── Service pages (/services/<slug>) — Figma 693:32245 · 693:32719 · 693:32951 · 693:33102 ─
+// One folder per service; the folder name is the address (website-design → /services/website-design).
+const servicePages = defineCollection({
+  loader: glob({ pattern: '*/index.yaml', base: './src/content/service-pages', generateId: folderId }),
+  schema: z.object({
+    name: z.string(),
+    metaDescription: optionalText,
+    hero: z.object({
+      tag: optionalText,
+      label: optionalText,
+      titleMuted: optionalText,
+      title: z.string(),
+      subtitle: optionalText,
+      ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call'),
+      note: optionalText,
+      titleWidth: z.number().nullish().transform((v) => v ?? 900),
+    }),
+    who: z.object({ eyebrow: optionalText, title: optionalText, items: z.array(z.string()).default([]) }),
+    included: z.object({
+      eyebrow: optionalText,
+      title: optionalText,
+      items: z.array(z.object({ title: z.string(), text: optionalText })).default([]),
+    }),
+    showPricing: z.boolean().default(false),
+    draft: z.boolean().default(false),
   }),
 });
 
@@ -368,8 +397,22 @@ const resourcesPage = defineCollection({
     ctaText: optionalText,
     ctaLabel: optionalText,
     ctaUrl: optionalLink,
+    // Guide pages (/resources/<slug>) — Figma 693:32582
+    guideTag: z.string().nullish().transform((v) => v || 'GUIDE'),
+    byline: optionalText,
+    relatedTitle: z.string().nullish().transform((v) => v || 'Keep reading'),
   }),
 });
+/** A guide's article, block by block (matches `body` in keystatic.config.ts). */
+const guideBlock = z.discriminatedUnion('discriminant', [
+  z.object({ discriminant: z.literal('heading'), value: z.string().nullish().transform((v) => v ?? '') }),
+  z.object({ discriminant: z.literal('paragraph'), value: z.string().nullish().transform((v) => v ?? '') }),
+  z.object({ discriminant: z.literal('list'), value: z.array(z.string()).default([]) }),
+  z.object({
+    discriminant: z.literal('cta'),
+    value: z.object({ title: optionalText, text: optionalText, buttonLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') }),
+  }),
+]);
 const guides = defineCollection({
   loader: glob({ pattern: '*/index.yaml', base: './src/content/guides', generateId: folderId }),
   schema: ({ image }) =>
@@ -381,6 +424,9 @@ const guides = defineCollection({
       thumbnail: image().nullish(),
       featured: z.boolean().default(false),
       url: optionalLink,
+      date: optionalText,
+      related: z.array(z.string().nullish()).default([]).transform((a) => a.filter((v): v is string => !!v)),
+      body: z.array(guideBlock).default([]),
       order: z.number().int().nullish().transform((v) => v ?? 0),
       draft: z.boolean().default(false),
     }),
@@ -474,5 +520,5 @@ export const collections = {
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
   workHero, aboutHero, aboutStats, aboutTimeline, aboutLens, thanksPage, notFoundPage,
-  privacyPage, servicesHero, servicesCards, auditPage, resourcesPage, guides,
+  privacyPage, servicesHero, servicesCards, servicePages, auditPage, resourcesPage, guides,
 };

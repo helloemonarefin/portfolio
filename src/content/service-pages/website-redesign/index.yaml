@@ -1,0 +1,37 @@
+name: Website redesign
+hero:
+  tag: SERVICE
+  label: WEBSITE REDESIGN
+  titleMuted: I help
+  title: studios turn an outdated website into one that books more jobs.
+  subtitle: >-
+    Keep what works: your domain, your reviews, your best photos. I rebuild the
+    rest so it’s clear, fast and built to bring in quote requests.
+  ctaLabel: Book a Free Call
+  titleWidth: 900
+who:
+  eyebrow: WHO IT’S FOR
+  title: Your website looks older than your work.
+  items:
+    - Your site was built years ago and looks dated
+    - It’s slow or breaks on phones
+    - You don’t like sending people to it
+    - It doesn’t show your current packages or prices
+included:
+  eyebrow: WHAT’S INCLUDED
+  title: Everything in a full redesign.
+  items:
+    - title: A review of your current site
+      text: What to keep, what to fix and what to drop.
+    - title: Your new homepage, free
+      text: Designed first. You only pay if you want to go ahead.
+    - title: Up to 6 pages rebuilt
+      text: Home, packages, gallery, about, reviews and contact.
+    - title: Copy refreshed for you
+      text: Clearer words, written from one short call.
+    - title: Old links redirected
+      text: So you keep the Google rankings you already have.
+    - title: Fast on every phone
+      text: Mobile-first, so it looks right where your buyers are.
+showPricing: true
+draft: false

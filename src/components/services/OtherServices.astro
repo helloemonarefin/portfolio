@@ -1,0 +1,109 @@
+---
+/**
+ * Other services — service pages, Figma 693:32442. Heading 28/36, 48 below it, then 3 grey cards
+ * (24 apart, padding 28): title 20/28 + grey text (max 260 wide) on the left, a 24px "→" on the right.
+ * The whole card links to that service. No top padding (follows the FAQ band), 120 below.
+ * Cards = Keystatic → Services page → Service cards (those with a link), minus the page you are on.
+ */
+import { getHomeSection } from '../../lib/content';
+
+interface Props {
+  /** Address of the current page, e.g. "/services/website-design" (left out of the list). */
+  current: string;
+}
+const { current } = Astro.props;
+const { items, otherTitle } = await getHomeSection('servicesCards');
+const others = items.filter((s) => s.url && s.url.replace(/\/$/, '') !== current);
+---
+
+{
+  others.length > 0 && (
+    <section class="others" aria-labelledby="others-title">
+      <div class="container container--narrow others__inner">
+        <h2 class="others__title" id="others-title" data-reveal>{otherTitle}</h2>
+        <ul class="others__grid" role="list">
+          {others.map((s) => (
+            <li data-reveal>
+              <a class="ocard" href={s.url}>
+                <span class="ocard__text">
+                  <span class="ocard__name">{s.title}</span>
+                  {s.text && <span class="ocard__desc">{s.text}</span>}
+                </span>
+                <span class="ocard__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .others { padding-bottom: 72px; }
+  .others__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .others__title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .others__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .others__grid > li { display: flex; }
+  .ocard {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    background: var(--bg-secondary);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+  }
+  .ocard__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 260px;
+  }
+  .ocard__name {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .ocard__desc { font-size: 15px; line-height: 23px; color: var(--text-secondary); }
+  .ocard__arrow {
+    flex: none;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    transition: translate 300ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .ocard:focus-visible { background: var(--bg-tertiary); }
+  .ocard:focus-visible .ocard__arrow { translate: 4px 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .ocard:hover { background: var(--bg-tertiary); }
+    .ocard:hover .ocard__arrow { translate: 4px 0; }
+  }
+  @media (min-width: 1024px) {
+    .others { padding-bottom: 120px; }
+    .others__inner { gap: 48px; }
+    .others__title { font-size: 28px; line-height: 36px; }
+    .others__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .ocard { padding: 28px; }
+  }
+</style>

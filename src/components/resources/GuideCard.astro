@@ -1,0 +1,52 @@
+---
+/**
+ * Guide card — Figma "Resources / Guide card" (693:35279): image 220 tall (384 × 220 on phones),
+ * 14 gap, meta 13/18 grey ("Pricing · 6 min read"), title 19/26 (18/25 on phones).
+ * Links to the guide's page when it has one (see guideHref); otherwise not clickable.
+ * Used on /resources (grid) and on guide pages ("Keep reading").
+ */
+import GuideThumb from './GuideThumb.astro';
+import { guideHref, guideMeta, type Guide } from '../../lib/content';
+
+interface Props {
+  guide: Guide;
+  /** Heading level: h2 in the Resources grid, h3 under "Keep reading". */
+  as?: 'h2' | 'h3';
+}
+const { guide, as: H = 'h2' } = Astro.props;
+const href = guideHref(guide);
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['guide', { 'guide--link': href }]} {...(href ? { href } : {})}>
+  <GuideThumb guide={guide} class="guide__thumb" sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
+  <p class="guide__meta">{guideMeta(guide)}</p>
+  <H class="guide__title">{guide.data.title}</H>
+</Tag>
+
+<style>
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .guide :global(.guide__thumb) { aspect-ratio: 384 / 220; }
+  .guide__meta { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+  .guide__title {
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .guide--link :global(img) { transition: scale 600ms cubic-bezier(.22, 1, .36, 1); }
+  @media (hover: hover) and (pointer: fine) {
+    .guide--link:hover :global(img) { scale: 1.04; }
+  }
+  @media (min-width: 1024px) {
+    .guide :global(.guide__thumb) { aspect-ratio: auto; height: 220px; }
+    .guide__title { font-size: 19px; line-height: 26px; }
+  }
+</style>

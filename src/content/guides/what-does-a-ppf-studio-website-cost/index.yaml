@@ -6,3 +6,50 @@ thumbnail: ../../../assets/guides/what-does-a-ppf-studio-website-cost/thumbnail.
 featured: true
 order: 0
 draft: false
+related:
+  - what-should-a-ppf-studio-website-include
+  - how-to-show-your-ppf-packages-and-prices-online
+  - how-ppf-studios-get-found-on-google-maps-and-chatgpt
+body:
+  - discriminant: paragraph
+    value: >-
+      If you run a PPF or ceramic coating studio, your website is often the
+      first place a buyer checks before a four-figure install. So what should
+      it cost, and what should you get for the money?
+  - discriminant: heading
+    value: The short answer
+  - discriminant: paragraph
+    value: >-
+      It depends less on the number of pages and more on who writes the copy,
+      who takes the photos, and whether the site is built to bring in quote
+      requests. [Add your own price ranges here.]
+  - discriminant: heading
+    value: What changes the price
+  - discriminant: list
+    value:
+      - 'Who writes the words: you, or the designer'
+      - How many packages and services you need to explain
+      - Whether you need a quote or booking form
+      - Ongoing updates after launch
+  - discriminant: cta
+    value:
+      title: See your homepage before you pay
+      text: >-
+        My Studio Website is $1,000, one-time. I design your homepage first,
+        for free. You only pay if you want to go ahead.
+      buttonLabel: Book a Free Call
+  - discriminant: heading
+    value: What you should get for the money
+  - discriminant: list
+    value:
+      - Clear packages with what’s included and a starting price
+      - A gallery that shows your work on real cars
+      - A quote form that asks the right questions
+      - A site that loads fast on a phone
+  - discriminant: heading
+    value: The bottom line
+  - discriminant: paragraph
+    value: >-
+      Pay for a site that brings in bookings, not just one that looks nice. Ask
+      any designer how their site will turn visitors into quote requests before
+      you sign.

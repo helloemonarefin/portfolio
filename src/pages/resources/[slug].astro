@@ -1,0 +1,281 @@
+---
+/**
+ * Guide pages — /resources/<slug>. One template for every guide whose Article (Keystatic → Resources page →
+ * Guides → Article) has content. Figma "Agency Approach" → "Guide — /resources/ppf-website-cost" (693:32582).
+ * Header (badge, 52/60 title, byline) · cover (the guide's thumbnail, 1200 × 560) · article (720 column:
+ * paragraphs, headings, bullet lists, grey call box with the photo button) · Keep reading (3 guide cards) · Footer.
+ * Entry point: the guide's card on /resources (and Keep reading on other guides).
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/layout/Nav.astro';
+import Footer from '../../components/layout/Footer.astro';
+import HeroBadge from '../../components/ui/HeroBadge.astro';
+import Button from '../../components/ui/Button.astro';
+import GuideCard from '../../components/resources/GuideCard.astro';
+import { getGuides, getHomeSection, type Guide } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.filter((g) => g.data.body.length > 0).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: Guide };
+const { title, category, readTime, excerpt, thumbnail, date, body, related } = guide.data;
+const page = await getHomeSection('resourcesPage');
+
+// Keep reading: the guides picked in Keystatic, else the next ones in order (never this guide).
+const all = await getGuides();
+const others = all.filter((g) => g.id !== guide.id);
+const picked = related.map((id) => others.find((g) => g.id === id)).filter((g): g is Guide => !!g);
+const more = (picked.length > 0 ? picked : others).slice(0, 3);
+
+const badgeLabel = [category, readTime].filter(Boolean).join(' · ').toUpperCase();
+const dateText = date
+  ? new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
+const byline = [page.byline, readTime].filter(Boolean);
+---
+
+<Base title={`${title} — Emon Arefin`} description={excerpt || undefined}>
+  <Nav />
+  <main>
+    <article>
+      <header class="ghead">
+        <div class="container container--narrow">
+          <div class="ghead__inner">
+            {(page.guideTag || badgeLabel) && <div class="ghead__in ghead__in--1"><HeroBadge tag={page.guideTag} label={badgeLabel} /></div>}
+            <h1 class="ghead__title ghead__in ghead__in--2">{title}</h1>
+            {
+              (byline.length > 0 || dateText) && (
+                <p class="ghead__byline ghead__in ghead__in--3">
+                  {byline.map((part, i) => (
+                    <>
+                      {i > 0 && <span aria-hidden="true">·</span>}
+                      <span>{part}</span>
+                    </>
+                  ))}
+                  {dateText && (
+                    <>
+                      {byline.length > 0 && <span aria-hidden="true">·</span>}
+                      <time datetime={date}>{dateText}</time>
+                    </>
+                  )}
+                </p>
+              )
+            }
+          </div>
+        </div>
+      </header>
+
+      {
+        thumbnail && (
+          <div class="gcover">
+            <div class="container container--narrow">
+              <div class="gcover__box ghead__in ghead__in--4">
+                <Image src={thumbnail} alt="" widths={[390, 780, 1200, 1800]} sizes="(min-width: 1280px) 1200px, 100vw" loading="eager" fetchpriority="high" />
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      <div class="gbody">
+        <div class="container container--narrow">
+          <div class="gbody__col">
+            {
+              body.map((block) => {
+                switch (block.discriminant) {
+                  case 'heading':
+                    return block.value && <h2 class="gbody__h" data-reveal>{block.value}</h2>;
+                  case 'paragraph':
+                    return block.value && <p class="gbody__p" data-reveal>{block.value}</p>;
+                  case 'list':
+                    return (
+                      block.value.length > 0 && (
+                        <ul class="gbody__list" data-reveal>
+                          {block.value.map((item) => <li>{item}</li>)}
+                        </ul>
+                      )
+                    );
+                  case 'cta':
+                    return (
+                      <aside class="gcta" data-reveal>
+                        <div class="gcta__text">
+                          {block.value.title && <p class="gcta__title">{block.value.title}</p>}
+                          {block.value.text && <p class="gcta__sub">{block.value.text}</p>}
+                        </div>
+                        <Button label={block.value.buttonLabel} variant="photo" href="#book" />
+                      </aside>
+                    );
+                }
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </article>
+
+    {
+      more.length > 0 && (
+        <section class="grel" aria-labelledby="grel-title">
+          <div class="container container--narrow grel__inner">
+            <h2 class="grel__title" id="grel-title" data-reveal>{page.relatedTitle}</h2>
+            <ul class="grel__grid" role="list">
+              {more.map((g) => (
+                <li data-reveal>
+                  <GuideCard guide={g} as="h3" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Header — Figma: 160 top (nav 85 + 75), 80 bottom; 720 column, left-aligned, items 20 apart. */
+  .ghead { padding: calc(64px + 48px) 0 40px; }
+  .ghead__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 720px;
+  }
+  .ghead__title {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .ghead__byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+  .ghead__in { animation: ghead-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .ghead__in--1 { animation-delay: 0.1s; }
+  .ghead__in--2 { animation-delay: 0.17s; }
+  .ghead__in--3 { animation-delay: 0.24s; }
+  .ghead__in--4 { animation-delay: 0.31s; }
+  @keyframes ghead-in {
+    from { opacity: 0.001; transform: translateY(20px); } /* 0.001: still counts for LCP */
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover — full container width (1200), 560 tall, 64 below. */
+  .gcover { padding-bottom: 40px; }
+  .gcover__box {
+    position: relative;
+    aspect-ratio: 1200 / 560;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+  }
+  .gcover__box :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Article — 720 column centred, every block 24 apart; 96 below. */
+  .gbody { padding-bottom: 72px; }
+  .gbody__col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .gbody__p,
+  .gbody__list {
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--text-article);
+    white-space: pre-line;
+  }
+  .gbody__h {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .gbody__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gbody__list li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .gbody__list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+  }
+
+  /* Call box — grey, padding 28, 20 between text and button; title 20/28, text 16/25. */
+  .gcta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: var(--bg-secondary);
+  }
+  .gcta__text { display: flex; flex-direction: column; gap: 12px; }
+  .gcta__title { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-primary); }
+  .gcta__sub { font-size: 15px; line-height: 23px; color: var(--text-secondary); }
+
+  /* Keep reading — heading 28/36, 48 below, 3 guide cards 24 apart; 120 below. */
+  .grel { padding-bottom: 72px; }
+  .grel__inner { display: flex; flex-direction: column; gap: 28px; }
+  .grel__title { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--text-primary); }
+  .grel__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 16px;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .ghead__title { font-size: 44px; line-height: 52px; }
+    .grel__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  }
+  @media (min-width: 1024px) {
+    .ghead { padding: calc(85px + 75px) 0 80px; }
+    .ghead__inner { gap: 20px; }
+    .ghead__title { font-size: 52px; line-height: 60px; }
+    .gcover { padding-bottom: 64px; }
+    .gcover__box { aspect-ratio: auto; height: 560px; }
+    .gbody { padding-bottom: 96px; }
+    .gbody__col { gap: 24px; }
+    .gbody__p,
+    .gbody__list { font-size: 18px; line-height: 30px; }
+    .gbody__list li { padding-left: 22px; }
+    .gbody__h { font-size: 28px; line-height: 36px; }
+    .gcta { padding: 28px; }
+    .gcta__text { gap: 16px; }
+    .gcta__sub { font-size: 16px; line-height: 25px; }
+    .grel { padding-bottom: 120px; }
+    .grel__inner { gap: 48px; }
+    .grel__title { font-size: 28px; line-height: 36px; }
+    .grel__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+</style>

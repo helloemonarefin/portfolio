@@ -3,15 +3,24 @@
  * PPF Studios hero — Figma "Agency Approach" → PPF Studios → Hero (693:31625).
  * Centred: badge (red tag + grey label), title with grey "I help", subtitle, photo button, small note.
  * No portrait/arc here (that is Home only). Copy: Keystatic → PPF Studios page → Hero.
+ * Also the hero of the service pages (/services/<slug>, Figma 693:32247): they pass their own `hero`.
  */
 import Button from '../ui/Button.astro';
 import HeroBadge from '../ui/HeroBadge.astro';
 import { getHomeSection } from '../../lib/content';
 
-const hero = await getHomeSection('ppfHero');
+type Hero = { tag: string; label: string; titleMuted: string; title: string; subtitle: string; ctaLabel: string; note: string };
+interface Props {
+  /** Copy to show; default = Keystatic → PPF Studios page → Hero. */
+  hero?: Hero;
+  /** Heading max width on desktop in px (Figma text box width). */
+  titleWidth?: number;
+}
+const hero = Astro.props.hero ?? (await getHomeSection('ppfHero'));
+const { titleWidth } = Astro.props;
 ---
 
-<section class="phero" aria-labelledby="phero-title">
+<section class="phero" aria-labelledby="phero-title" style={titleWidth ? `--phero-title-w:${titleWidth}px` : undefined}>
   <div class="container container--narrow phero__inner">
     {(hero.tag || hero.label) && <div class="phero__in phero__in--1"><HeroBadge tag={hero.tag} label={hero.label} /></div>}
     <h1 id="phero-title" class="phero__title phero__in phero__in--2">
@@ -38,7 +47,7 @@ const hero = await getHomeSection('ppfHero');
     text-align: center;
   }
   .phero__title {
-    max-width: 960px;
+    max-width: var(--phero-title-w, 960px);
     font-size: 32px;
     line-height: 38px;
     font-weight: 500;

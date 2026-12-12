@@ -21,9 +21,13 @@ industries:
     - label: All services
       url: /services
     - label: Website design
+      url: /services/website-design
     - label: Website redesign
+      url: /services/website-redesign
     - label: Website migration
+      url: /services/website-migration
     - label: Conversion improvement
+      url: /services/conversion-improvement
     - label: PPF studio websites
       url: /ppf-studios
     - label: Free website audit
