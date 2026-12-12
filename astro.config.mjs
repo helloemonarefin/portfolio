@@ -126,6 +126,16 @@ export default defineConfig({
       subsets: ['latin'],
       display: 'swap',
     },
+    {
+      // Small mono caption under the hero button ("20 MINUTES · NO PITCH") — Figma "Agency Approach".
+      name: 'DM Mono',
+      cssVariable: '--font-dm-mono',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+      display: 'swap',
+    },
   ],
 
   // Netlify: every page is still pre-built as static HTML. Only the Keystatic admin (/keystatic and its

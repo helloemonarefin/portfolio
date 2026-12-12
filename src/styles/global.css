@@ -61,6 +61,38 @@ html.is-locked { overflow: hidden; }
   .container--full { padding-inline: 48px; }
 }
 
+/* Narrow variant: content max 1200, side padding 20 / 40 (Figma "Agency Approach" sections + footer). */
+.container.container--narrow { max-width: calc(1200px + 2 * 40px); }
+@media (min-width: 1024px) {
+  .container.container--narrow { padding-inline: 40px; }
+}
+
+/* Agency sections (Testimonials, How it works, Pricing, FAQ, Book a call): padding 72 / 120. */
+.band { padding-block: 72px; background: var(--bg-primary); }
+@media (min-width: 1024px) {
+  .band { padding-block: 120px; }
+}
+
+/* Red-tinted tag with a small red square (How it works, Pricing) — Figma "Payment". */
+.tag-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--accent-tint);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.tag-red__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--button-primary-bg-hover);
+}
+
 /* ---------- Sections (§4) ---------- */
 /* Padding 72 / 128; section header → content gap 32 / 56. */
 .section { padding-block: 72px; }

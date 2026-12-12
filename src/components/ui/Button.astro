@@ -3,17 +3,21 @@
  * Button — "Chip Sweep". DESIGN_SYSTEM.md §5.1, BUILD_PROMPT.md §6.1.
  * Figma component: Button (Style × Size × State × Layout).
  *
- * variant  primary | secondary | secondary-chip
+ * variant  primary | secondary | secondary-chip | photo | accent
+ *          photo  = red "Book a Free Call" with Emon's photo in the chip (Figma "Agency Approach", 2026-12-12)
+ *          accent = same red, no chip (FAQ card)
  * size     md (40px) | sm (36px)
  * layout   hug | fill (fill = full width, label centred)
  * href     renders <a>; otherwise <button>
  * count    small grey number after the label, e.g. "08" (secondary variants)
  */
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import portrait from '../../assets/brand/portrait.jpg';
 
 interface Props {
   label: string;
-  variant?: 'primary' | 'secondary' | 'secondary-chip';
+  variant?: 'primary' | 'secondary' | 'secondary-chip' | 'photo' | 'accent';
   size?: 'md' | 'sm';
   layout?: 'hug' | 'fill';
   count?: string;
@@ -38,6 +42,7 @@ const {
 } = Astro.props;
 
 const hasChip = variant === 'primary' || variant === 'secondary-chip';
+const hasPhoto = variant === 'photo';
 const classes = ['btn', `btn--${variant}`, `btn--${size}`, `btn--${layout}`, className];
 const Tag = href ? 'a' : 'button';
 const tagProps = href
@@ -53,6 +58,13 @@ const tagProps = href
       </span>
     )
   }
+  {
+    hasPhoto && (
+      <span class="btn__chip btn__chip--photo" aria-hidden="true">
+        <Image src={portrait} alt="" widths={[32, 64]} sizes="29px" class="btn__photo" />
+      </span>
+    )
+  }
   <span class="btn__label">{label}</span>
   {count && <span class="btn__count">{count}</span>}
 </Tag>
@@ -65,7 +77,7 @@ const tagProps = href
     justify-content: center;
     gap: 8px;
     height: 40px;
-    border-radius: 6px;
+    border-radius: 0; /* sharp corners everywhere (Figma "Agency Approach", 2026-12-12) */
     font-family: var(--font-sans);
     font-size: var(--font-size-label);
     line-height: var(--line-height-label);
@@ -99,7 +111,7 @@ const tagProps = href
     bottom: 4px;
     left: 4px;
     width: 32px;
-    border-radius: 3px;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end; /* the chevron rides on the chip's right edge */
@@ -161,7 +173,43 @@ const tagProps = href
   }
   .btn--secondary .btn__count { transition: color var(--m-button-time, 450ms) var(--m-button-ease, cubic-bezier(.22, 1, .36, 1)); }
 
+  /* ---------- Photo + Accent (red, 40px, 16px label) — Figma "Button/Primary/Large" ---------- */
+  .btn--photo,
+  .btn--accent {
+    height: 40px;
+    background: var(--button-primary-bg-hover);
+    color: var(--button-primary-text);
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    transition: background-color var(--m-button-time, 450ms) var(--m-button-ease, cubic-bezier(.22, 1, .36, 1));
+  }
+  .btn--photo { padding: 0 14px 0 44px; }
+  .btn--photo.btn--fill { padding-inline: 44px; }
+  .btn--accent { padding: 0 14px; }
+  /* The chip: a light 32px square with Emon's silhouette standing on its bottom edge. */
+  .btn__chip--photo {
+    width: 32px;
+    padding: 0;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--bg-secondary);
+    overflow: hidden;
+    transition: left var(--m-button-time, 450ms) var(--m-button-ease, cubic-bezier(.22, 1, .36, 1));
+  }
+  .btn__chip--photo :global(.btn__photo) {
+    width: 28.5px;
+    height: 28.5px;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* the photo's white background takes the chip colour */
+    filter: brightness(1.012);
+  }
+
   /* ---------- Hover (real pointers only) + keyboard focus ---------- */
+  /* Photo button: same move as Primary — the photo chip travels to the right edge and the label
+     slides left; the red background turns dark. Accent: red → dark. */
+  :is(.btn--photo, .btn--accent):focus-visible { background: var(--button-primary-bg); }
+  .btn--photo:focus-visible .btn__chip { left: calc(100% - 36px); }
+  .btn--photo.btn--hug:focus-visible .btn__label { translate: -30px 0; }
   /* Primary (Figma "Primary · Medium · Hover · Hug", 2026-11-09): background turns
      --button-primary-bg-hover, the square chip moves to the right edge (4px inset) and, on hug
      buttons, the label slides left to 12px from the edge. Full-width buttons keep the label centred.
@@ -182,6 +230,9 @@ const tagProps = href
   .btn--secondary:focus-visible .btn__count { color: var(--button-primary-text); opacity: 0.72; }
 
   @media (hover: hover) and (pointer: fine) {
+    :is(.btn--photo, .btn--accent):hover { background: var(--button-primary-bg); }
+    .btn--photo:hover .btn__chip { left: calc(100% - 36px); }
+    .btn--photo.btn--hug:hover .btn__label { translate: -30px 0; }
     .btn--primary:hover { background: var(--button-primary-bg-hover); }
     .btn--primary:hover .btn__chip { left: calc(100% - 36px); }
     .btn--primary.btn--sm:hover .btn__chip { left: calc(100% - 32px); }

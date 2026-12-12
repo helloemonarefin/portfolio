@@ -64,3 +64,18 @@ export async function getCategories(projects: Project[]) {
     .map((c) => ({ value: c.id, label: c.data.name, count: projects.filter((p) => p.data.category === c.id).length }))
     .filter((c) => c.count > 0);
 }
+
+/** Home page sections (Keystatic → Home page). Each lives in src/content/home/<file>.yaml. */
+type HomeSection = 'homeHero' | 'homeTestimonials' | 'homeHow' | 'homeFaq' | 'homeBook';
+export async function getHomeSection<C extends HomeSection>(collection: C) {
+  const [entry] = await getCollection(collection);
+  if (!entry) throw new Error(`Missing ${collection} — open /keystatic → Home page and save it once.`);
+  return entry.data as CollectionEntry<C>['data'];
+}
+
+/** Testimonials (not hidden), sorted by `order`. */
+export type Testimonial = CollectionEntry<'testimonials'>;
+export async function getTestimonials(): Promise<Testimonial[]> {
+  const all = await getCollection('testimonials', ({ data }) => !data.draft);
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}

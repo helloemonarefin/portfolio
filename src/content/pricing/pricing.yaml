@@ -1,29 +1,50 @@
+eyebrow: Pricing
+title: Simple pricing. No surprises.
 plans:
-  - name: Full Website
-    description: A complete website, designed in Figma and built in Framer — ready to launch.
-    price: $0,000
-    unit: one-time, starting at
-    badge: ''
+  - name: Studio Website
+    badge: Homepage first, free
+    description: A complete website for your studio, designed, written and built for you.
+    price: $1,000
+    unit: one-time
+    note: 50% when you approve your homepage · 50% at launch.
+    ctaLabel: Book a free call
+    featuresHeading: What’s included
+    featuresHeadingStrong: false
     features:
-      - Custom design, made for your brand
-      - Responsive Framer build
-      - CMS setup for blog or projects
-      - Interactions and animations
-      - On-page SEO and performance basics
-      - Two rounds of revisions
-      - 14 days of post-launch support
-    ctaLabel: Book a call
-  - name: Monthly Subscription
-    description: Ongoing design and development for teams that ship often.
-    price: $0,000
+      - Homepage designed first, free
+      - 'Up to 6 pages: home, packages, gallery, about, reviews, contact'
+      - Copy written for you from one short call
+      - Quote form that asks for the car, package and timing
+      - Fast, mobile-first build, set up for Google
+      - 14 days of fixes after launch
+      - 'Bonus: AI visibility check for your studio'
+    testimonial: precilia-babin
+    quote: >-
+      “I absolutely loved my new website. He is faster than I expected. Emon did
+      a incredible job.”
+  - name: Care Plan
+    badge: Monthly · Cancel anytime
+    description: >-
+      Your website, fully handled. I build it, then run it for you every month
+      after launch.
+    price: $200
     unit: / month
-    badge: Pause or cancel anytime
+    note: After your $1,000 Studio Website goes live.
+    ctaLabel: Book a free call
+    featuresHeading: 'Everything in Studio Website, plus:'
+    featuresHeadingStrong: true
     features:
-      - Unlimited design and dev requests
-      - One active request at a time
-      - Average 48-hour turnaround
-      - New pages, landing pages and updates
-      - Framer maintenance and fixes
-      - Async updates via Slack or email
-      - Pause or cancel anytime
-    ctaLabel: Book a call
+      - Domain and hosting, set up and managed for you
+      - Copy and photos prepared for every page
+      - New work, packages and offers added every month
+      - Updates, backups and speed checks
+      - Changes done within 48 hours
+    testimonial: nathanael-moge
+    quote: ''
+custom:
+  title: Not sure yet, or need something different?
+  text: >-
+    A redesign, one landing page or a custom scope? Let’s talk it through.
+    Either way, your homepage comes first, and you only pay if you want to go
+    ahead.
+  ctaLabel: Book a Free Call

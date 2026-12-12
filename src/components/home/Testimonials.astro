@@ -1,0 +1,223 @@
+---
+/**
+ * Testimonials — Figma "Agency Approach" → 3b · Testimonials (2026-12-12).
+ * Centred heading, then a slider of grey cards that starts on the 1200px column's left edge and
+ * runs off the right side of the screen. Arrows + square dots underneath. Embla (already used by
+ * the Showcase), no autoplay. Copy: Keystatic → Home page → Testimonials; cards: Content → Testimonials.
+ */
+import { Image } from 'astro:assets';
+import SectionIntro from '../ui/SectionIntro.astro';
+import Icon from '../ui/Icon.astro';
+import { getHomeSection, getTestimonials } from '../../lib/content';
+
+const intro = await getHomeSection('homeTestimonials');
+const items = await getTestimonials();
+---
+
+{
+  items.length > 0 && (
+    <section class="band testimonials" aria-labelledby="testimonials-title" data-testimonials>
+      <div class="container container--narrow">
+        <SectionIntro eyebrow={intro.eyebrow} title={intro.title || 'What clients say.'} id="testimonials-title" align="center" />
+      </div>
+
+      <div class="t__viewport" data-t-viewport data-reveal>
+        <ul class="t__track" role="list">
+          {items.map((t) => (
+            <li class="t__slide">
+              <figure class="t__card">
+                {t.data.tag && <span class="t__tag">{t.data.tag}</span>}
+                <blockquote class="t__quote">{t.data.quote}</blockquote>
+                <figcaption class="t__author">
+                  {t.data.avatar ? (
+                    <Image class="t__avatar" src={t.data.avatar} alt="" width={40} height={40} densities={[1, 2]} />
+                  ) : (
+                    <span class="t__avatar t__avatar--empty" aria-hidden="true" />
+                  )}
+                  <span class="t__who">
+                    <span class="t__name">{t.data.name}</span>
+                    {t.data.role && <span class="t__role">{t.data.role}</span>}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="t__controls" data-reveal>
+        <button class="t__arrow" type="button" data-t-prev aria-label="Previous testimonials">
+          <Icon name="arrow-long-left" />
+        </button>
+        <div class="t__dots" data-t-dots />
+        <button class="t__arrow" type="button" data-t-next aria-label="Next testimonials">
+          <Icon name="arrow-long-right" />
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-testimonials]')) {
+    const viewport = root.querySelector<HTMLElement>('[data-t-viewport]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-t-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-t-next]')!;
+    const dotsEl = root.querySelector<HTMLElement>('[data-t-dots]')!;
+
+    const embla = EmblaCarousel(viewport, {
+      align: 'start',
+      containScroll: 'trimSnaps',
+      slidesToScroll: 'auto', // one "page" of cards per arrow click / dot
+      duration: 30,
+    });
+
+    let dots: HTMLButtonElement[] = [];
+    const buildDots = () => {
+      const n = embla.scrollSnapList().length;
+      dotsEl.replaceChildren();
+      dots = Array.from({ length: n }, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 't__dot';
+        b.setAttribute('aria-label', `Go to page ${i + 1} of ${n}`);
+        b.addEventListener('click', () => embla.scrollTo(i));
+        dotsEl.append(b);
+        return b;
+      });
+      root.classList.toggle('is-static', n < 2);
+    };
+    const update = () => {
+      const i = embla.selectedScrollSnap();
+      dots.forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
+      prev.disabled = !embla.canScrollPrev();
+      next.disabled = !embla.canScrollNext();
+    };
+
+    prev.addEventListener('click', () => embla.scrollPrev());
+    next.addEventListener('click', () => embla.scrollNext());
+    embla.on('init', () => { buildDots(); update(); });
+    embla.on('reInit', () => { buildDots(); update(); });
+    embla.on('select', update);
+    buildDots();
+    update();
+  }
+</script>
+
+<style>
+  .testimonials {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .testimonials { gap: 48px; }
+  }
+
+  /* Cards start on the content column's left edge (20px on phones, (screen − 1200) / 2 on desktop). */
+  .t__viewport {
+    overflow: hidden;
+    cursor: grab;
+  }
+  .t__viewport:active { cursor: grabbing; }
+  .t__track {
+    --edge: 20px;
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0 var(--edge);
+    touch-action: pan-y pinch-zoom;
+  }
+  @media (min-width: 1024px) {
+    .t__track { --edge: max(40px, calc((100% - 1200px) / 2)); gap: 16px; }
+  }
+  .t__slide {
+    flex: 0 0 min(529px, calc(100vw - 56px));
+    min-width: 0;
+  }
+
+  .t__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    height: 100%;
+    min-height: 280px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    user-select: none;
+  }
+  @media (min-width: 1024px) {
+    .t__card { min-height: 344px; padding: 24px; }
+  }
+  .t__tag {
+    padding: 2px 6px;
+    background: var(--bg-chip);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-secondary);
+  }
+  .t__quote {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-primary);
+  }
+  @media (min-width: 1024px) {
+    .t__quote { font-size: 16px; line-height: 24px; }
+  }
+  .t__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto; /* pinned to the bottom of the card */
+    padding-top: 10px;
+  }
+  .t__avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    object-position: 50% 20%;
+    background: var(--bg-tertiary);
+  }
+  .t__who { display: flex; flex-direction: column; gap: 2px; }
+  .t__name { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--text-primary); }
+  .t__role { font-size: 14px; line-height: 18px; color: var(--text-secondary); }
+
+  /* Controls: 40px square arrows, square dots (active = dark). */
+  .t__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .is-static .t__controls { display: none; }
+  .t__arrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border: var(--border-width, 1px) solid var(--border-primary);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, opacity 200ms ease;
+  }
+  .t__arrow:disabled { opacity: 0.4; cursor: default; }
+  .t__arrow:not(:disabled):focus-visible { background: var(--bg-tertiary); }
+  @media (hover: hover) and (pointer: fine) {
+    .t__arrow:not(:disabled):hover { background: var(--bg-tertiary); }
+  }
+  .t__dots { display: flex; align-items: center; gap: 8px; }
+  .t__dots :global(.t__dot) {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    background: var(--dot-inactive);
+    transition: background-color 200ms ease;
+  }
+  /* Bigger invisible hit area (fills the gaps). */
+  .t__dots :global(.t__dot)::after { content: ""; position: absolute; inset: -9px -4px; }
+  .t__dots :global(.t__dot[aria-current='true']) { background: var(--text-primary); }
+</style>

@@ -6,8 +6,8 @@ text:
   tertiary: '#656E74'
   inverse: '#FFFFFF'
 background:
-  primary: '#FCFDFF'
-  secondary: '#F2F3F8'
+  primary: '#FFFFFF'
+  secondary: '#FAFAFA'
   tertiary: '#E8E8ED'
 border:
   primary: '#E3E5E8'

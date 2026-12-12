@@ -15,7 +15,10 @@
 import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import portrait from '../../assets/brand/portrait.jpg';
+import { getHomeSection } from '../../lib/content';
 
+// Copy + logos: Keystatic → Home page → Hero (Figma "Agency Approach" → Hero 2, 2026-12-12).
+const hero = await getHomeSection('homeHero');
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -35,19 +38,43 @@ import portrait from '../../assets/brand/portrait.jpg';
 
   <div class="hero__content">
     <div class="hero__intro">
-      <p class="hero__pill t-body">I'm Emon Arefin</p>
-      <h1 id="hero-title" class="hero__title t-display">Product Designer &amp;<br />Photographer</h1>
-      <p class="hero__sub t-body-lg">I design digital experiences that connect and solve problems.</p>
+      <h1 id="hero-title" class="hero__title">
+        {hero.titleMuted && <span class="hero__muted">{hero.titleMuted} </span>}{hero.title}
+      </h1>
+      {hero.subtitle && <p class="hero__sub">{hero.subtitle}</p>}
+      <div class="hero__cta-group">
+        <span class="hero__cta hero__cta--1"><Button label={hero.ctaLabel} variant="photo" href="#book" /></span>
+        {hero.ctaNote.length > 0 && <p class="hero__note hero__cta--2">{hero.ctaNote.join(' · ')}</p>}
+      </div>
     </div>
-    <div class="hero__ctas">
-      <span class="hero__cta hero__cta--1"><Button label="See works" variant="secondary" href="#work" /></span>
-      <span class="hero__cta hero__cta--2"><Button label="Book a call" href="#book" /></span>
-    </div>
+
+    {
+      hero.logos.length > 0 && (
+        <div class="hero__logos">
+          {hero.logosLabel && <p class="hero__logos-label">{hero.logosLabel}</p>}
+          <ul class="hero__logo-bar" role="list" style={`--logos:${hero.logos.length}`}>
+            {hero.logos.map((l) => (
+              <li class="hero__logo">
+                <Image src={l.logo} alt={l.name} class="hero__logo-img" loading="eager" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </div>
 </section>
 
 <script>
   const hero = document.querySelector<HTMLElement>('.hero');
+  // The hero is sticky. When it is taller than the window, let it scroll up until its bottom edge
+  // (the logo strip) is in view, and only then pin it — otherwise the strip would stay hidden.
+  if (hero) {
+    const pin = () => { hero.style.top = `${Math.min(0, window.innerHeight - hero.offsetHeight)}px`; };
+    pin();
+    new ResizeObserver(pin).observe(hero);
+    window.addEventListener('resize', pin, { passive: true });
+  }
   if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     const update = () => {
@@ -123,35 +150,97 @@ import portrait from '../../assets/brand/portrait.jpg';
     clip-path: ellipse(var(--arc-rx) var(--arc-ry) at 50% calc(var(--nav-h) + var(--hero-gap-top) + var(--hero-portrait) + var(--arc-ry)));
   }
 
-  /* 3 — Content */
+  /* 3 — Content (Figma "Hero 2": title 56/64, sub 20/28, gaps 20; button + mono note 12 apart) */
   .hero__content {
     position: relative;
     z-index: 3;
     width: 100%;
-    max-width: 350px;
+    max-width: 906px;
+    padding-inline: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
     text-align: center;
   }
   .hero__intro {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 16px;
   }
-  .hero__pill {
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: var(--button-secondary-bg);
-    color: var(--button-secondary-text);
-    white-space: nowrap;
+  .hero__title {
+    max-width: 766px;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
   }
-  .hero__sub { color: var(--text-secondary); }
-  .hero__ctas {
+  .hero__muted { color: var(--text-muted); }
+  .hero__sub {
+    max-width: 514px;
+    font-size: var(--font-size-body-lg);
+    line-height: var(--line-height-body-lg);
+    color: var(--text-secondary);
+  }
+  .hero__cta-group {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 12px;
+    padding-top: 4px;
+  }
+  .hero__note {
+    font-family: var(--font-dm-mono, ui-monospace), ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  /* Logo strip: label + a bordered bar of equal cells (Figma "Proof bar"). */
+  .hero__logos {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 40px;
+  }
+  .hero__logos-label {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--text-secondary);
+  }
+  /* Hairlines between cells = the bar's background showing through 1px gaps. */
+  .hero__logo-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--border-width, 1px);
+    margin: 0;
+    padding: 0;
+    border: var(--border-width, 1px) solid var(--border-primary);
+    background: var(--border-primary);
+  }
+  .hero__logo {
+    display: grid;
+    place-items: center;
+    height: 56px;
+    background: var(--bg-secondary);
+  }
+  /* Odd count on phones: the last logo takes the whole row. */
+  .hero__logo:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hero__logo :global(.hero__logo-img) {
+    width: auto;
+    max-width: 78%;
+    height: auto;
+    max-height: 26px;
+  }
+  @media (min-width: 640px) {
+    .hero__logo-bar { grid-template-columns: repeat(var(--logos, 5), minmax(0, 1fr)); }
+    .hero__logo:last-child:nth-child(odd) { grid-column: auto; }
   }
 
   /* ── Scroll parallax (values from Keystatic → Motion → Hero parallax) ─────── */
@@ -178,11 +267,11 @@ import portrait from '../../assets/brand/portrait.jpg';
   .hero__portrait {
     animation: hero-portrait var(--m-hero-portrait-time, 1.4s) var(--m-hero-portrait-ease, var(--ease-arc)) var(--m-hero-portrait-delay, 0.1s) both;
   }
-  .hero__pill { animation: hero-text var(--m-hero-pill-time, 0.7s) var(--m-hero-pill-ease, var(--ease-text)) var(--m-hero-pill-delay, 0.45s) both; }
   .hero__title { animation: hero-text var(--m-hero-title-time, 0.7s) var(--m-hero-title-ease, var(--ease-text)) var(--m-hero-title-delay, 0.52s) both; }
   .hero__sub { animation: hero-text var(--m-hero-sub-time, 0.7s) var(--m-hero-sub-ease, var(--ease-text)) var(--m-hero-sub-delay, 0.59s) both; }
   .hero__cta--1 { animation: hero-text var(--m-hero-cta1-time, 0.7s) var(--m-hero-cta1-ease, var(--ease-text)) var(--m-hero-cta1-delay, 0.66s) both; }
   .hero__cta--2 { animation: hero-text var(--m-hero-cta2-time, 0.7s) var(--m-hero-cta2-ease, var(--ease-text)) var(--m-hero-cta2-delay, 0.73s) both; }
+  .hero__logos { animation: hero-text var(--m-hero-cta2-time, 0.7s) var(--m-hero-cta2-ease, var(--ease-text)) calc(var(--m-hero-cta2-delay, 0.73s) + 0.07s) both; }
   .hero__cta { display: inline-flex; }
 
   @keyframes hero-arc-mobile {
@@ -215,14 +304,20 @@ import portrait from '../../assets/brand/portrait.jpg';
     .hero__arc { animation-name: hero-arc-desktop; }
   }
 
+  @media (min-width: 768px) {
+    .hero__title { font-size: 44px; line-height: 52px; }
+  }
   @media (min-width: 1024px) {
-    .hero {
-      gap: 40px;
-    }
-    .hero__portrait-clip {
-    }
-    .hero__arc {
-    }
-    .hero__content { max-width: 700px; }
+    .hero { gap: 40px; }
+    .hero__content { padding-top: 16px; }
+    .hero__intro { gap: 20px; }
+    .hero__title { font-size: 56px; line-height: 64px; }
+    .hero__sub { font-size: 20px; line-height: 28px; }
+    .hero__cta-group { padding-top: 0; }
+    .hero__note { font-size: 14px; letter-spacing: 0.043em; }
+    .hero__logos { gap: 20px; padding-top: 52px; }
+    .hero__logo { height: 62px; }
+    /* Bar = 1120 wide at 1440 (Figma), wider than the text column. */
+    .hero__logos { width: min(1120px, calc(100vw - 80px)); }
   }
 </style>

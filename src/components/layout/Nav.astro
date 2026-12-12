@@ -21,7 +21,7 @@ const { overlay = false } = Astro.props;
 
 const links = [
   { label: 'Home', href: '/' },
-  { label: 'Works', href: '/#work' },
+  { label: 'Work', href: '/#work' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'About', href: '/about' },
 ] as { label: string; href: string; count?: string }[]; // order + no Works count: Emon, 2026-11-22
@@ -52,7 +52,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
 
     <div class="nav__actions">
-      <Button label="Book a call" size="sm" href="/#book" />
+      <Button label="Book a free call" size="sm" href="/#book" />
     </div>
 
     <button
@@ -82,7 +82,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         }
       </ul>
       <div class="nav__panel-cta nav__anim nav__anim--up" style={`--i:${links.length}`}>
-        <Button label="Book a call" layout="fill" href="/#book" />
+        <Button label="Book a free call" layout="fill" href="/#book" />
       </div>
     </nav>
     <div class="nav__panel-foot">
@@ -225,7 +225,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 6px;
+    border-radius: 0; /* sharp corners everywhere (Figma "Agency Approach", 2026-12-12) */
     background: var(--bg-secondary);
     color: var(--text-primary);
   }
@@ -377,7 +377,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       gap: 4px;
       height: 32px;
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 0;
       /* 16px / 24px, regular (Emon, 2026-11-16) — bigger than the shared label style. */
       font-size: 16px;
       line-height: 24px;

@@ -15,12 +15,15 @@ socialLinks:
   - label: Resume
     showInMenu: false
 industries:
-  heading: Industries
+  heading: Services
   items:
+    - label: All services
     - label: Website design
-    - label: Framer development
-    - label: Monthly subscription
-    - label: Framer templates
+    - label: Website redesign
+    - label: Website migration
+    - label: Conversion improvement
+    - label: PPF studio websites
+    - label: Free website audit
 stats:
   years: 5+
   projects: 100+
@@ -49,10 +52,14 @@ aboutBio:
     in Framer, and a photographer’s eye for light and detail.
 aiSummary:
   - name: ChatGPT
+    icon: ../../assets/brand/ai/chatgpt.svg
     url: https://chatgpt.com/?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
   - name: Gemini
+    icon: ../../assets/brand/ai/gemini.svg
     url: https://gemini.google.com/app?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
   - name: Claude
+    icon: ../../assets/brand/ai/claude.svg
     url: https://claude.ai/new?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
   - name: Perplexity
+    icon: ../../assets/brand/ai/perplexity.svg
     url: https://www.perplexity.ai/search?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com

@@ -16,20 +16,22 @@ const settings = await getSettings();
 // Items without a link are skipped; items without an icon show a dashed placeholder.
 const assistants = settings.aiSummary.filter((a) => a.url);
 
-const navigate = [
+// Figma "Agency Approach" footer (2026-12-12). "Resources" has no page yet → plain text.
+const navigate: { label: string; href?: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'Book a call', href: '/#book' },
+  { label: 'Resources' },
 ];
-// Industries column + Social column: Keystatic → Settings (add / remove / reorder). Items without a link are plain text.
+// Services column + Social column: Keystatic → Settings (add / remove / reorder). Items without a link are plain text.
 const { industries } = settings;
 const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }));
 ---
 
 <footer class="footer">
-  <div class="container footer__content">
+  <div class="container container--narrow footer__content">
     <div class="footer__brand">
       <div class="footer__identity">
         <span data-reveal><Logo href="/" /></span>
@@ -70,7 +72,17 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
       <div class="footer__col">
         <h2 class="t-caption t-medium" data-reveal>Navigate</h2>
         <ul role="list">
-          {navigate.map((l) => <li data-reveal><a class="footer__link t-label roll-trigger" href={l.href}><RollText text={l.label} /></a></li>)}
+          {
+            navigate.map((l) => (
+              <li data-reveal>
+                {l.href ? (
+                  <a class="footer__link t-label roll-trigger" href={l.href}><RollText text={l.label} /></a>
+                ) : (
+                  <span class="footer__link footer__link--static t-label roll-trigger"><RollText text={l.label} /></span>
+                )}
+              </li>
+            ))
+          }
         </ul>
       </div>
       <div class="footer__col">
@@ -110,19 +122,18 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     </nav>
   </div>
 
-  <div class="container footer__dotted" aria-hidden="true" data-reveal>
+  <div class="container container--narrow footer__dotted" aria-hidden="true" data-reveal>
     <picture>
       <source media="(min-width: 1024px)" srcset={dottedDesktop} width="1376" height="272" />
       <img src={dottedMobile} width="350" height="70" alt="" loading="lazy" decoding="async" />
     </picture>
   </div>
 
-  <div class="container footer__bottom">
+  <div class="container container--narrow footer__bottom">
     <p class="t-caption" data-reveal>© 2026 Emon Arefin. All rights reserved.</p>
     <ul class="footer__legal" role="list">
-      <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Privacy" /></span></li>
-      <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Terms" /></span></li>
-      <li data-reveal><a class="footer__link t-label roll-trigger" href="#top"><RollText text="Back to top" /> ↑</a></li>
+      <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Privacy Policy" /></span></li>
+      <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Terms & Conditions" /></span></li>
     </ul>
   </div>
 </footer>
@@ -167,7 +178,7 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     background: var(--bg-secondary);
     transition: background-color 200ms ease;
   }
-  .footer__ai-icon { width: 20px; height: 20px; object-fit: contain; }
+  .footer__ai-icon { width: 22px; height: 22px; object-fit: contain; } /* Figma: 22px */
   .footer__ai-placeholder {
     width: 18px;
     height: 18px;
@@ -239,7 +250,7 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
       justify-content: space-between;
       margin-top: 64px;
     }
-    .footer__bottom::before { left: 32px; right: 32px; }
+    .footer__bottom::before { left: 40px; right: 40px; }
   }
   .footer__legal { display: flex; gap: 24px; margin: 0; }
 

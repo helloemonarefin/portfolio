@@ -8,10 +8,13 @@
   --text-secondary: #5F6A71;
   --text-tertiary: #656E74;
   --text-inverse: #FFFFFF;
+  --text-muted: #A0A6A9; /* hero "I help", step numbers (Figma "Agency Approach") */
 
   --bg-primary: #FFFFFF;
   --bg-secondary: #F5F5F7;
   --bg-tertiary: #E8E8ED;
+  --bg-chip: #F0F1F3;  /* small tags + FAQ plus box on grey cards */
+  --dot-inactive: #C8CCCF; /* testimonial slider dots */
 
   --border-primary: #E3E5E8;
   --border-secondary: #D5D9DD;
@@ -22,6 +25,7 @@
   --button-primary-chip: rgba(255, 255, 255, .16);
   --button-primary-bg-hover: #FF280F; /* Figma Button · Primary · Hover (2026-11-09) */
   --text-accent: #FF280F; /* text-link roll: the copy that rolls in on hover (same red as button hover) */
+  --accent-tint: rgba(255, 40, 15, .06); /* red-tinted tags (How it works, Pricing) — Figma "Agency Approach" */
 
   --button-secondary-bg: #FFFFFF;
   --button-secondary-bg-hover: #F5F5F7;

@@ -1,7 +1,7 @@
 desktop:
-  portraitSize: 220
-  gapBelowNav: 69
-  spaceBelowButtons: 100
+  portraitSize: 216
+  gapBelowNav: 99
+  spaceBelowButtons: 64
 mobile:
   portraitSize: 140
   gapBelowNav: 40

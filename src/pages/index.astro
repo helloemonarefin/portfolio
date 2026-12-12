@@ -1,7 +1,8 @@
 ---
 /**
  * Home — DESIGN_SYSTEM.md §8.
- * Nav · Hero · Showcase · Work · Pricing · Book a Call · Footer.
+ * Nav · Hero · Showcase · Work · Testimonials · How it works · Pricing · FAQ · Book a Call · Footer
+ * (Figma "Agency Approach" → Home — v2, 2026-12-12).
  * Phase 4: static layout. Interactivity (Phase 6) and motion (Phase 7) come next.
  */
 import Base from '../layouts/Base.astro';
@@ -10,14 +11,16 @@ import Footer from '../components/layout/Footer.astro';
 import Hero from '../components/home/Hero.astro';
 import ShowcaseGallery from '../components/home/ShowcaseGallery.astro';
 import WorkSection from '../components/home/WorkSection.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
 import Pricing from '../components/home/Pricing.astro';
+import Faq from '../components/home/Faq.astro';
 import BookCall from '../components/home/BookCall.astro';
 import ProjectModal from '../components/home/ProjectModal.astro';
-import { getProjects, getSettings, getPricing, getShowcase } from '../lib/content';
+import { getProjects, getSettings, getShowcase } from '../lib/content';
 
 const projects = await getProjects();
 const settings = await getSettings();
-const pricing = await getPricing();
 
 // Showcase gallery has its own collection (Keystatic → Showcase gallery): top + bottom rows.
 const { top: featured, bottom: more } = await getShowcase();
@@ -30,7 +33,10 @@ const { top: featured, bottom: more } = await getShowcase();
     <ShowcaseGallery featured={featured} more={more} />
     {/* Work: full width (side padding = nav), 1 / 2 / 3 columns at <810 / 810–1600 / >1600 (Emon, 2026-11-09). */}
     <WorkSection projects={projects} fullWidth columns={3} />
-    <Pricing plans={pricing.plans} />
+    <Testimonials />
+    <HowItWorks />
+    <Pricing />
+    <Faq />
     <BookCall email={settings.email} calLink={settings.calLink} />
   </main>
   {projects.map((p, i) => <ProjectModal project={p} index={i + 1} total={projects.length} />)}

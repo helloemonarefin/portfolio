@@ -1,0 +1,65 @@
+---
+/**
+ * Section intro — small uppercase label, big heading, optional subheading.
+ * Figma "Agency Approach" (2026-12-12): Testimonials, How it works, Pricing, FAQ, Book a call.
+ * Label 14/16 medium +0.08em, heading 48/56 −0.04em (desktop), subheading 18/27 grey.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  id?: string;
+  align?: 'left' | 'center';
+  /** Max width of the heading itself (Figma text box width), e.g. "542px". The subheading may run wider. */
+  width?: string;
+  /** Max width of the subheading (default 613px). */
+  subWidth?: string;
+}
+const { eyebrow, title, subtitle, id, align = 'left', width, subWidth } = Astro.props;
+const vars = [width && `--intro-w:${width}`, subWidth && `--intro-sub-w:${subWidth}`].filter(Boolean).join(';');
+---
+
+<div class:list={['intro', `intro--${align}`]} style={vars || undefined}>
+  {eyebrow && <p class="intro__eyebrow" data-reveal>{eyebrow}</p>}
+  <h2 class="intro__title" id={id} data-reveal>{title}</h2>
+  {subtitle && <p class="intro__sub" data-reveal>{subtitle}</p>}
+</div>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .intro__title { max-width: var(--intro-w, none); }
+  .intro--center { align-items: center; text-align: center; margin-inline: auto; }
+  .intro__eyebrow {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .intro__title {
+    font-size: var(--font-size-display);
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line; /* line breaks typed in Keystatic are kept */
+  }
+  .intro__sub {
+    max-width: var(--intro-sub-w, 613px);
+    font-size: var(--font-size-body-lg);
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .intro--center .intro__sub { margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .intro { gap: 16px; }
+    .intro__eyebrow { font-size: 14px; }
+    .intro__title { line-height: 56px; }
+  }
+</style>

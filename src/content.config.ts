@@ -98,10 +98,10 @@ const settings = defineCollection({
       .default([]),
     industries: z
       .object({
-        heading: z.string().nullish().transform((v) => v?.trim() || 'Industries'),
+        heading: z.string().nullish().transform((v) => v?.trim() || 'Services'),
         items: z.array(z.object({ label: z.string(), url: optionalUrl })).default([]),
       })
-      .default({ heading: 'Industries', items: [] }),
+      .default({ heading: 'Services', items: [] }),
     stats: z.object({
       years: optionalText,
       projects: optionalText,
@@ -119,24 +119,103 @@ const settings = defineCollection({
   }),
 });
 
-// ─── Pricing (singleton) ────────────────────────────────────────────────────
+// ─── Pricing (singleton) — Home page → Pricing ──────────────────────────────
 const pricing = defineCollection({
   loader: glob({ pattern: 'pricing.yaml', base: './src/content/pricing' }),
   schema: z.object({
+    eyebrow: z.string().nullish().transform((v) => v ?? 'Pricing'),
+    title: z.string().nullish().transform((v) => v || 'Simple pricing. No surprises.'),
     plans: z
       .array(
         z.object({
           name: z.string(),
+          badge: optionalText,
           description: optionalText,
           price: optionalText,
           unit: optionalText,
-          badge: optionalText,
+          note: optionalText,
+          ctaLabel: z.string().nullish().transform((v) => v || 'Book a free call'),
+          featuresHeading: optionalText,
+          featuresHeadingStrong: z.boolean().default(false),
           features: z.array(z.string()).default([]),
-          ctaLabel: z.string().nullish().transform((v) => v || 'Book a call'),
+          // Mini testimonial at the bottom of the card: a person from Testimonials + an optional own quote.
+          testimonial: z.string().nullish().transform((v) => v ?? ''),
+          quote: optionalText,
         }),
       )
       .length(2),
+    custom: z
+      .object({ title: optionalText, text: optionalText, ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') })
+      .default({ title: '', text: '', ctaLabel: 'Book a Free Call' }),
   }),
+});
+
+// ─── Home page sections (one file each in src/content/home/) — Keystatic → Home page ─
+const homeHero = defineCollection({
+  loader: glob({ pattern: 'hero.yaml', base: './src/content/home' }),
+  schema: ({ image }) =>
+    z.object({
+      titleMuted: optionalText,
+      title: z.string(),
+      subtitle: optionalText,
+      ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call'),
+      ctaNote: z.array(z.string()).default([]),
+      logosLabel: optionalText,
+      logos: z.array(z.object({ name: z.string(), logo: image() })).default([]),
+    }),
+});
+
+const homeTestimonials = defineCollection({
+  loader: glob({ pattern: 'testimonials.yaml', base: './src/content/home' }),
+  schema: z.object({ eyebrow: optionalText, title: optionalText }),
+});
+
+const homeHow = defineCollection({
+  loader: glob({ pattern: 'how-it-works.yaml', base: './src/content/home' }),
+  schema: z.object({
+    eyebrow: optionalText,
+    title: optionalText,
+    subtitle: optionalText,
+    steps: z.array(z.object({ title: z.string(), text: optionalText, tag: optionalText })).default([]),
+  }),
+});
+
+const homeFaq = defineCollection({
+  loader: glob({ pattern: 'faq.yaml', base: './src/content/home' }),
+  schema: z.object({
+    eyebrow: optionalText,
+    title: optionalText,
+    items: z.array(z.object({ question: z.string(), answer: optionalText })).default([]),
+    card: z
+      .object({ title: optionalText, text: optionalText, ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') })
+      .default({ title: '', text: '', ctaLabel: 'Book a Free Call' }),
+  }),
+});
+
+const homeBook = defineCollection({
+  loader: glob({ pattern: 'book.yaml', base: './src/content/home' }),
+  schema: z.object({
+    eyebrow: optionalText,
+    title: optionalText,
+    subtitle: optionalText,
+    meta: z.array(z.string()).default([]),
+    whatsapp: optionalText,
+  }),
+});
+
+// ─── Testimonials (collection) — slider + pricing mini quotes ───────────────
+const testimonials = defineCollection({
+  loader: glob({ pattern: '*/index.yaml', base: './src/content/testimonials', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: optionalText,
+      tag: optionalText,
+      quote: z.string(),
+      avatar: image().nullish(),
+      order: z.number().int().nullish().transform((v) => v ?? 0),
+      draft: z.boolean().default(false),
+    }),
 });
 
 // ─── Motion (singleton) — matches `motion` in keystatic.config.ts ───────────
@@ -207,4 +286,7 @@ const showcase = defineCollection({
     }),
 });
 
-export const collections = { projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase };
+export const collections = {
+  projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase,
+  testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
+};

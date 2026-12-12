@@ -1,0 +1,110 @@
+---
+/**
+ * How it works — Figma "Agency Approach" → 4 · How it works (2026-12-12).
+ * Left-aligned intro, then three grey step cards (number, title, text, a hairline and a red tag
+ * pinned to the bottom). Copy: Keystatic → Home page → How it works.
+ */
+import SectionIntro from '../ui/SectionIntro.astro';
+import { getHomeSection, padCount } from '../../lib/content';
+
+const how = await getHomeSection('homeHow');
+---
+
+<section class="band how" aria-labelledby="how-title">
+  <div class="container container--narrow how__inner">
+    <SectionIntro eyebrow={how.eyebrow} title={how.title} subtitle={how.subtitle} id="how-title" width="560px" />
+
+    <ol class="how__steps" role="list">
+      {
+        how.steps.map((step, i) => (
+          <li class="step" data-reveal>
+            <span class="step__num">{padCount(i + 1)}</span>
+            <h3 class="step__title">{step.title}</h3>
+            {step.text && <p class="step__text">{step.text}</p>}
+            {step.tag && (
+              <div class="step__foot">
+                <hr class="step__rule" />
+                <p class="tag-red">
+                  <span class="tag-red__dot" aria-hidden="true" />
+                  {step.tag}
+                </p>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .how__inner { gap: 48px; }
+  }
+
+  .how__steps {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    background: var(--bg-secondary);
+  }
+  @media (min-width: 1024px) {
+    .step { padding: 32px 28px; }
+  }
+  .step__num {
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .step__title {
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .step__text {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--text-secondary);
+  }
+  @media (min-width: 1024px) {
+    .step__title { font-size: 22px; line-height: 28px; }
+    .step__text { font-size: 16px; line-height: 25px; }
+  }
+  /* Hairline + tag sit at the bottom of every card, so the three line up. */
+  .step__foot {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .step__rule {
+    width: 100%;
+    margin: 0 0 6px;
+    border: 0;
+    height: var(--border-width-thin, 0.5px);
+    background: var(--border-primary);
+  }
+</style>
+

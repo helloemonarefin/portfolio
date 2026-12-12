@@ -130,8 +130,9 @@ export default config({
   ui: {
     brand: { name: 'Emon Arefin' },
     navigation: {
-      Content: ['projects', 'projectOrder', 'categories', 'showcase', 'photos'],
-      Settings: ['settings', 'pricing'],
+      'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
+      Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
+      Settings: ['settings'],
       Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
       Motion: ['motionHero', 'motionParallax', 'motionNav', 'motionReveal', 'motionButtons', 'motionCards', 'motionTextRoll', 'motionModal', 'motionMenu'],
     },
@@ -265,6 +266,29 @@ export default config({
     }),
 
     // ─── Photos: About → Through My Lens ────────────────────────────────────
+    // ─── Testimonials: Home slider + the quotes on the pricing cards ────────
+    testimonials: collection({
+      label: 'Testimonials',
+      slugField: 'name',
+      path: 'src/content/testimonials/*/',
+      format: { data: 'yaml' },
+      columns: ['name', 'role', 'order'],
+      schema: {
+        name: fields.slug({ name: { label: 'Name', description: 'e.g. "Jessica Lee"' } }),
+        role: fields.text({ label: 'Role', description: 'e.g. "Visual Designer" or "Director, Spotcast Agency"' }),
+        tag: fields.text({ label: 'Tag', description: 'Small grey label on the card, e.g. "USA" or "Client".' }),
+        quote: fields.text({ label: 'Quote', description: 'With the quote marks, e.g. “Great work.”', multiline: true, validation: { isRequired: true } }),
+        avatar: fields.image({
+          label: 'Photo (optional)',
+          description: 'Square works best (shown at 40 × 40). Empty = grey square.',
+          directory: 'src/assets/testimonials',
+          publicPath: '../../../assets/testimonials/',
+        }),
+        order: fields.integer({ label: 'Order', description: 'Slider order, lowest first.', defaultValue: 0 }),
+        draft: fields.checkbox({ label: 'Hidden', description: 'Tick to hide it from the slider.', defaultValue: false }),
+      },
+    }),
+
     photos: collection({
       label: 'Photos',
       slugField: 'alt',
@@ -300,6 +324,109 @@ export default config({
 
   singletons: {
     // ─── Project order (sidebar → Content): drag to reorder the Work grid ──
+    // ─── Home page (one page per section, top to bottom) ────────────────────
+    homeHero: singleton({
+      label: 'Hero',
+      path: 'src/content/home/hero',
+      format: { data: 'yaml' },
+      schema: {
+        titleMuted: fields.text({ label: 'Heading — grey start', description: 'Shown in grey before the heading, e.g. "I help".' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Scrolls to Book a call.' }),
+        ctaNote: fields.array(fields.text({ label: 'Text' }), {
+          label: 'Small text under the button',
+          description: 'Joined with " · ", e.g. "20 minutes" · "No pitch".',
+          itemLabel: (props) => props.value || 'Text',
+        }),
+        logosLabel: fields.text({ label: 'Logo strip label', defaultValue: 'Trusted by 100+ clients worldwide' }),
+        logos: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Company name', description: 'For screen readers.', validation: { isRequired: true } }),
+            logo: fields.image({
+              label: 'Logo (SVG or PNG)',
+              description: 'Grey logo on a transparent background, about 24px tall.',
+              directory: 'src/assets/brand/logos',
+              publicPath: '../../assets/brand/logos/',
+              validation: { isRequired: true },
+            }),
+          }),
+          { label: 'Client logos', description: 'Five fit one row on desktop. Drag to reorder.', itemLabel: (props) => props.fields.name.value || 'Logo' },
+        ),
+      },
+    }),
+
+    homeTestimonials: singleton({
+      label: 'Testimonials',
+      path: 'src/content/home/testimonials',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Testimonials' }),
+        title: fields.text({ label: 'Heading', defaultValue: 'What clients say.' }),
+      },
+    }),
+
+    homeHow: singleton({
+      label: 'How it works',
+      path: 'src/content/home/how-it-works',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'How it works' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        steps: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+            text: fields.text({ label: 'Text', multiline: true }),
+            tag: fields.text({ label: 'Red tag', description: 'e.g. "Free · No commitment"' }),
+          }),
+          { label: 'Steps', description: 'Numbered 01, 02, 03… automatically.', itemLabel: (props) => props.fields.title.value || 'Step' },
+        ),
+      },
+    }),
+
+    homeFaq: singleton({
+      label: 'FAQ',
+      path: 'src/content/home/faq',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'FAQ' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        items: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Question', validation: { isRequired: true } }),
+            answer: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          { label: 'Questions', description: 'The first one starts open. Drag to reorder.', itemLabel: (props) => props.fields.question.value || 'Question' },
+        ),
+        card: fields.object(
+          {
+            title: fields.text({ label: 'Title', defaultValue: 'Can’t find your answer?' }),
+            text: fields.text({ label: 'Text', defaultValue: 'Book a free call and let’s talk it through.' }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
+          },
+          { label: 'Card under the heading', description: 'The email comes from Settings → Contact email.' },
+        ),
+      },
+    }),
+
+    homeBook: singleton({
+      label: 'Book a call',
+      path: 'src/content/home/book',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Book a call' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        meta: fields.array(fields.text({ label: 'Text' }), {
+          label: 'Details (right of the heading)',
+          description: 'e.g. "20 min · Google Meet", "GMT+6".',
+          itemLabel: (props) => props.value || 'Text',
+        }),
+        whatsapp: fields.text({ label: 'WhatsApp number', description: 'With country code, e.g. "+8801998192226". Empty = hidden.' }),
+      },
+    }),
+
     projectOrder: singleton({
       label: 'Project order',
       path: 'src/content/order/projects',
@@ -396,7 +523,7 @@ export default config({
           {
             portraitSize: fields.number({ label: 'Portrait size (px)', defaultValue: 168, step: 1 }),
             gapBelowNav: fields.number({ label: 'Gap: nav → portrait (px)', defaultValue: 79, step: 1 }),
-            spaceBelowButtons: fields.number({ label: 'Gap: buttons → hero bottom (px)', defaultValue: 44, step: 1 }),
+            spaceBelowButtons: fields.number({ label: 'Gap: logo strip → hero bottom (px)', defaultValue: 44, step: 1 }),
           },
           { label: 'Desktop (1024px and wider)', layout: [4, 4, 4] },
         ),
@@ -404,7 +531,7 @@ export default config({
           {
             portraitSize: fields.number({ label: 'Portrait size (px)', defaultValue: 120, step: 1 }),
             gapBelowNav: fields.number({ label: 'Gap: nav → portrait (px)', defaultValue: 40, step: 1 }),
-            spaceBelowButtons: fields.number({ label: 'Gap: buttons → hero bottom (px)', defaultValue: 48, step: 1 }),
+            spaceBelowButtons: fields.number({ label: 'Gap: logo strip → hero bottom (px)', defaultValue: 48, step: 1 }),
           },
           { label: 'Phone & tablet', layout: [4, 4, 4] },
         ),
@@ -573,7 +700,7 @@ export default config({
         ),
         industries: fields.object(
           {
-            heading: fields.text({ label: 'Column heading', defaultValue: 'Industries' }),
+            heading: fields.text({ label: 'Column heading', defaultValue: 'Services' }),
             items: fields.array(
               fields.object({
                 label: fields.text({ label: 'Text', validation: { isRequired: true } }),
@@ -582,14 +709,14 @@ export default config({
               { label: 'Items', description: 'Add, remove or drag to reorder.', itemLabel: (props) => props.fields.label.value || 'Item' },
             ),
           },
-          { label: 'Footer: Industries column' },
+          { label: 'Footer: middle column (Services)' },
         ),
         aiSummary: fields.array(
           fields.object({
             name: fields.text({ label: 'Name', description: 'e.g. "ChatGPT" — read out by screen readers and shown on hover.' }),
             icon: fields.image({
               label: 'Icon (PNG, WebP or SVG)',
-              description: 'Square works best; shown at 20 × 20 inside the 36px button.',
+              description: 'Square works best; shown at 22 × 22 inside the 36px button.',
               directory: 'src/assets/brand/ai',
               publicPath: '../../assets/brand/ai/',
             }),
@@ -640,24 +767,39 @@ export default config({
       },
     }),
 
-    // ─── Pricing ────────────────────────────────────────────────────────────
+    // ─── Pricing (Home page → Pricing) ──────────────────────────────────────
     pricing: singleton({
       label: 'Pricing',
       path: 'src/content/pricing/pricing',
       format: { data: 'yaml' },
       schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Pricing' }),
+        title: fields.text({ label: 'Heading', defaultValue: 'Simple pricing. No surprises.' }),
         plans: fields.array(
           fields.object({
             name: fields.text({ label: 'Plan name' }),
+            badge: fields.text({ label: 'Red tag (optional)', description: 'e.g. "Homepage first, free"' }),
             description: fields.text({ label: 'Description', multiline: true }),
-            price: fields.text({ label: 'Price', description: 'e.g. "$2,400"' }),
-            unit: fields.text({ label: 'Unit', description: 'e.g. "one-time, starting at" or "/ month"' }),
-            badge: fields.text({ label: 'Badge (optional)', description: 'e.g. "Pause or cancel anytime"' }),
+            price: fields.text({ label: 'Price', description: 'e.g. "$1,000"' }),
+            unit: fields.text({ label: 'Unit', description: 'e.g. "one-time" or "/ month"' }),
+            note: fields.text({ label: 'Small note under the price', description: 'e.g. "50% when you approve your homepage · 50% at launch."' }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a free call' }),
+            featuresHeading: fields.text({ label: 'List heading', defaultValue: 'What’s included' }),
+            featuresHeadingStrong: fields.checkbox({ label: 'Dark, bold list heading', description: 'Off = small grey heading.', defaultValue: false }),
             features: fields.array(fields.text({ label: 'Feature' }), {
-              label: 'What’s included',
+              label: 'List',
               itemLabel: (props) => props.value || 'Feature',
             }),
-            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a call' }),
+            testimonial: fields.relationship({
+              label: 'Quote at the bottom (person)',
+              collection: 'testimonials',
+              description: 'Name, role and photo come from Content → Testimonials. Empty = no quote.',
+            }),
+            quote: fields.text({
+              label: 'Quote text (optional)',
+              description: 'Leave empty to use the testimonial’s own quote.',
+              multiline: true,
+            }),
           }),
           {
             label: 'Plans',
@@ -665,6 +807,14 @@ export default config({
             itemLabel: (props) => props.fields.name.value || 'Plan',
             validation: { length: { min: 2, max: 2 } },
           },
+        ),
+        custom: fields.object(
+          {
+            title: fields.text({ label: 'Title', defaultValue: 'Not sure yet, or need something different?' }),
+            text: fields.text({ label: 'Text', multiline: true }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
+          },
+          { label: 'Box under the plans' },
         ),
       },
     }),

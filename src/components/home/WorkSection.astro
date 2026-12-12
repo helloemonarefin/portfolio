@@ -113,7 +113,7 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
   .chip {
     height: 36px;
     padding: 0 16px;
-    border-radius: 6px;
+    border-radius: 0; /* sharp corners everywhere (Figma "Agency Approach", 2026-12-12) */
     background: var(--bg-secondary);
     color: var(--text-primary);
     white-space: nowrap;

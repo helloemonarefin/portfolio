@@ -1,0 +1,43 @@
+eyebrow: FAQ
+title: Questions studio owners ask.
+items:
+  - question: How much does a website cost?
+    answer: >-
+      $1,000, one-time, for up to 6 pages. You pay nothing for the homepage,
+      then 50% when you approve it and 50% at launch.
+  - question: Do I really pay nothing for the homepage?
+    answer: >-
+      Yes. After our call, I design your homepage for free. If you don’t love
+      it, you walk away and owe nothing.
+  - question: What happens after I approve the homepage?
+    answer: >-
+      You pay 50% ($500) to start the build. I design and build the rest of the
+      site, then you pay the other 50% when it goes live.
+  - question: How does the Care Plan work?
+    answer: >-
+      It starts after launch. For $200 a month I host and maintain your site,
+      and add your new work, offers and photos every month. Cancel anytime.
+  - question: How long does it take?
+    answer: >-
+      About 21 days from our call to launch. Your homepage is ready to review in
+      about 5.
+  - question: What do I need to give you?
+    answer: >-
+      Your logo, photos of your work, your packages and prices, and one
+      30-minute call. I write the rest and you approve it.
+  - question: Can I change things myself later?
+    answer: >-
+      Yes. You can edit text, photos and prices yourself, or the Care Plan
+      covers edits for you.
+  - question: You’re in Bangladesh. How does that work?
+    answer: >-
+      I’m online during US and UK mornings, reply within 24 hours, and we talk
+      on Google Meet. Payment runs through Contra by card or bank transfer.
+  - question: Do you run ads or SEO?
+    answer: >-
+      No. I build the site so it’s fast, clear and set up for Google and AI
+      search. If you run ads, it gives them a page that converts.
+card:
+  title: Can’t find your answer?
+  text: Book a free call and let’s talk it through.
+  ctaLabel: Book a Free Call
