@@ -1,4 +1,5 @@
 email: emon@emonarefin.com
+whatsapp: '+8801998192226'
 calLink: helloemonarefin/30min
 siteDescription: >-
   Framer designer and developer crafting fast, considered websites for startups,
@@ -24,6 +25,23 @@ industries:
     - label: Conversion improvement
     - label: PPF studio websites
     - label: Free website audit
+aiSummary:
+  - name: ChatGPT
+    icon: ../../assets/brand/ai/aiSummary/0/icon.svg
+    url: >-
+      https://chatgpt.com/?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
+  - name: Claude
+    icon: ../../assets/brand/ai/aiSummary/1/icon.svg
+    url: >-
+      https://claude.ai/new?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
+  - name: Gemini
+    icon: ../../assets/brand/ai/aiSummary/2/icon.svg
+    url: >-
+      https://gemini.google.com/app?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
+  - name: Perplexity
+    icon: ../../assets/brand/ai/aiSummary/3/icon.svg
+    url: >-
+      https://www.perplexity.ai/search?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
 stats:
   years: 5+
   projects: 100+
@@ -50,16 +68,3 @@ aboutBio:
   - >-
     Second paragraph — your approach: simple, considered interfaces, built fast
     in Framer, and a photographer’s eye for light and detail.
-aiSummary:
-  - name: ChatGPT
-    icon: ../../assets/brand/ai/chatgpt.svg
-    url: https://chatgpt.com/?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
-  - name: Gemini
-    icon: ../../assets/brand/ai/gemini.svg
-    url: https://gemini.google.com/app?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
-  - name: Claude
-    icon: ../../assets/brand/ai/claude.svg
-    url: https://claude.ai/new?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com
-  - name: Perplexity
-    icon: ../../assets/brand/ai/perplexity.svg
-    url: https://www.perplexity.ai/search?q=Summarise%20who%20Emon%20Arefin%20is%20and%20what%20he%20offers%2C%20based%20on%20https%3A%2F%2Femonarefin.com

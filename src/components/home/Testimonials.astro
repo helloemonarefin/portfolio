@@ -2,8 +2,8 @@
 /**
  * Testimonials — Figma "Agency Approach" → 3b · Testimonials (2026-12-12).
  * Centred heading, then a slider of grey cards that starts on the 1200px column's left edge and
- * runs off the right side of the screen. Arrows + square dots underneath. Embla (already used by
- * the Showcase), no autoplay. Copy: Keystatic → Home page → Testimonials; cards: Content → Testimonials.
+ * runs off the right side of the screen. Arrows + square dots underneath. Embla + Autoplay (as the
+ * Showcase): endless loop, one card every 3 s. Copy: Keystatic → Home page → Testimonials; cards: Content → Testimonials.
  */
 import { Image } from 'astro:assets';
 import SectionIntro from '../ui/SectionIntro.astro';
@@ -60,6 +60,12 @@ const items = await getTestimonials();
 
 <script>
   import EmblaCarousel from 'embla-carousel';
+  import Autoplay from 'embla-carousel-autoplay';
+
+  // Endless loop: every 3 s the row moves one card to the left (Emon, 2026-12-12).
+  // Like the Showcase, it pauses only while dragging or when the tab is hidden.
+  const HOLD = 3000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-testimonials]')) {
     const viewport = root.querySelector<HTMLElement>('[data-t-viewport]')!;
@@ -67,12 +73,14 @@ const items = await getTestimonials();
     const next = root.querySelector<HTMLButtonElement>('[data-t-next]')!;
     const dotsEl = root.querySelector<HTMLElement>('[data-t-dots]')!;
 
-    const embla = EmblaCarousel(viewport, {
-      align: 'start',
-      containScroll: 'trimSnaps',
-      slidesToScroll: 'auto', // one "page" of cards per arrow click / dot
-      duration: 30,
+    const autoplay = Autoplay({
+      delay: HOLD,
+      playOnInit: !reduceMotion,
+      stopOnInteraction: false,
+      stopOnMouseEnter: false,
+      stopOnFocusIn: false,
     });
+    const embla = EmblaCarousel(viewport, { align: 'start', loop: true, duration: 30 }, [autoplay]);
 
     let dots: HTMLButtonElement[] = [];
     const buildDots = () => {
@@ -82,8 +90,8 @@ const items = await getTestimonials();
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 't__dot';
-        b.setAttribute('aria-label', `Go to page ${i + 1} of ${n}`);
-        b.addEventListener('click', () => embla.scrollTo(i));
+        b.setAttribute('aria-label', `Go to testimonial ${i + 1} of ${n}`);
+        b.addEventListener('click', () => { embla.scrollTo(i); restart(); });
         dotsEl.append(b);
         return b;
       });
@@ -92,17 +100,32 @@ const items = await getTestimonials();
     const update = () => {
       const i = embla.selectedScrollSnap();
       dots.forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
-      prev.disabled = !embla.canScrollPrev();
-      next.disabled = !embla.canScrollNext();
     };
+    // After a click the next automatic move waits a full 3 s again.
+    const restart = () => { if (!reduceMotion) autoplay.reset(); };
+    const canPlay = () => !reduceMotion && !document.hidden;
 
-    prev.addEventListener('click', () => embla.scrollPrev());
-    next.addEventListener('click', () => embla.scrollNext());
-    embla.on('init', () => { buildDots(); update(); });
+    prev.addEventListener('click', () => { embla.scrollPrev(); restart(); });
+    next.addEventListener('click', () => { embla.scrollNext(); restart(); });
     embla.on('reInit', () => { buildDots(); update(); });
     embla.on('select', update);
     buildDots();
     update();
+
+    viewport.addEventListener('pointerdown', () => {
+      autoplay.stop();
+      const end = () => {
+        if (canPlay()) autoplay.play();
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+      };
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) autoplay.stop();
+      else if (canPlay()) autoplay.play();
+    });
   }
 </script>
 
@@ -118,24 +141,29 @@ const items = await getTestimonials();
 
   /* Cards start on the content column's left edge (20px on phones, (screen − 1200) / 2 on desktop). */
   .t__viewport {
+    --edge: 20px;
     overflow: hidden;
+    margin-left: var(--edge);
     cursor: grab;
   }
+  @media (min-width: 1024px) {
+    .t__viewport { --edge: max(40px, calc((100% - 1200px) / 2)); }
+  }
   .t__viewport:active { cursor: grabbing; }
+  /* Gaps are slide padding (not flex gap) so Embla's loop spacing stays even. */
   .t__track {
-    --edge: 20px;
     display: flex;
-    gap: 12px;
     margin: 0;
-    padding: 0 var(--edge);
+    padding: 0;
     touch-action: pan-y pinch-zoom;
   }
-  @media (min-width: 1024px) {
-    .t__track { --edge: max(40px, calc((100% - 1200px) / 2)); gap: 16px; }
-  }
   .t__slide {
-    flex: 0 0 min(529px, calc(100vw - 56px));
+    flex: 0 0 calc(min(529px, 100vw - 56px) + 12px);
     min-width: 0;
+    padding-right: 12px;
+  }
+  @media (min-width: 1024px) {
+    .t__slide { flex-basis: calc(min(529px, 100vw - 56px) + 16px); padding-right: 16px; }
   }
 
   .t__card {

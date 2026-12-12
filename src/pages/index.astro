@@ -37,7 +37,7 @@ const { top: featured, bottom: more } = await getShowcase();
     <HowItWorks />
     <Pricing />
     <Faq />
-    <BookCall email={settings.email} calLink={settings.calLink} />
+    <BookCall calLink={settings.calLink} />
   </main>
   {projects.map((p, i) => <ProjectModal project={p} index={i + 1} total={projects.length} />)}
   <Footer />

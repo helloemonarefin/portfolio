@@ -405,7 +405,7 @@ export default config({
             text: fields.text({ label: 'Text', defaultValue: 'Book a free call and let’s talk it through.' }),
             ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
           },
-          { label: 'Card under the heading', description: 'The email comes from Settings → Contact email.' },
+          { label: 'Card under the heading', description: 'The email and WhatsApp boxes come from Settings.' },
         ),
       },
     }),
@@ -417,13 +417,12 @@ export default config({
       schema: {
         eyebrow: fields.text({ label: 'Small label', defaultValue: 'Book a call' }),
         title: fields.text({ label: 'Heading', multiline: true }),
-        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true, description: 'Optional — the Figma design has none. Empty = hidden.' }),
         meta: fields.array(fields.text({ label: 'Text' }), {
-          label: 'Details (right of the heading)',
+          label: 'Details (red tags under the heading)',
           description: 'e.g. "20 min · Google Meet", "GMT+6".',
           itemLabel: (props) => props.value || 'Text',
         }),
-        whatsapp: fields.text({ label: 'WhatsApp number', description: 'With country code, e.g. "+8801998192226". Empty = hidden.' }),
       },
     }),
 
@@ -677,6 +676,10 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         email: fields.text({ label: 'Contact email' }),
+        whatsapp: fields.text({
+          label: 'WhatsApp number',
+          description: 'With country code, e.g. "+8801998192226". Shown next to the email in the FAQ card, Book a call and the footer. Empty = hidden.',
+        }),
         calLink: fields.text({
           label: 'Cal.com link',
           description: 'Username/event, e.g. "emonarefin/30min".',

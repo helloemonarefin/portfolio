@@ -206,8 +206,7 @@ const tagProps = href
 
   /* ---------- Hover (real pointers only) + keyboard focus ---------- */
   /* Photo button: same move as Primary — the photo chip travels to the right edge and the label
-     slides left; the red background turns dark. Accent: red → dark. */
-  :is(.btn--photo, .btn--accent):focus-visible { background: var(--button-primary-bg); }
+     slides left. The red stays red (Emon, 2026-12-12); Accent has no hover change. */
   .btn--photo:focus-visible .btn__chip { left: calc(100% - 36px); }
   .btn--photo.btn--hug:focus-visible .btn__label { translate: -30px 0; }
   /* Primary (Figma "Primary · Medium · Hover · Hug", 2026-11-09): background turns
@@ -230,7 +229,6 @@ const tagProps = href
   .btn--secondary:focus-visible .btn__count { color: var(--button-primary-text); opacity: 0.72; }
 
   @media (hover: hover) and (pointer: fine) {
-    :is(.btn--photo, .btn--accent):hover { background: var(--button-primary-bg); }
     .btn--photo:hover .btn__chip { left: calc(100% - 36px); }
     .btn--photo.btn--hug:hover .btn__label { translate: -30px 0; }
     .btn--primary:hover { background: var(--button-primary-bg-hover); }

@@ -4,16 +4,16 @@
  * Desktop: heading top-left with the "Can't find your answer?" card at the bottom-left, the question
  * list on the right. Phone: heading, questions, card. Each question is a native <details>
  * (keyboard + screen reader friendly); the first one starts open. The + turns into × when open.
- * Copy: Keystatic → Home page → FAQ. Email: Settings → Contact email.
+ * Copy: Keystatic → Home page → FAQ. Email + WhatsApp boxes (ContactLinks): Settings.
  */
 import { Image } from 'astro:assets';
 import SectionIntro from '../ui/SectionIntro.astro';
 import Button from '../ui/Button.astro';
+import ContactLinks from '../ui/ContactLinks.astro';
 import portrait from '../../assets/brand/portrait.jpg';
-import { getHomeSection, getSettings } from '../../lib/content';
+import { getHomeSection } from '../../lib/content';
 
 const faq = await getHomeSection('homeFaq');
-const { email } = await getSettings();
 ---
 
 <section class="band faq" aria-labelledby="faq-title">
@@ -47,12 +47,8 @@ const { email } = await getSettings();
           {faq.card.title && <h3 class="faq__card-title">{faq.card.title}</h3>}
           {faq.card.text && <p class="faq__card-text">{faq.card.text}</p>}
           <Button label={faq.card.ctaLabel} variant="accent" href="#book" />
-          {email && (
-            <p class="faq__email">
-              <span>Or email →</span>
-              <a href={`mailto:${email}`}>{email}</a>
-            </p>
-          )}
+          <hr class="faq__rule" />
+          <ContactLinks />
         </aside>
       )
     }
@@ -178,17 +174,12 @@ const { email } = await getSettings();
     color: var(--text-primary);
   }
   .faq__card-text { font-size: 15px; line-height: 22px; color: var(--text-secondary); }
-  .faq__email {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-  }
-  .faq__email a {
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  /* Divider above the email / WhatsApp boxes (Figma: 0.5px). */
+  .faq__rule {
+    align-self: stretch;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--border-width-thin, 0.5px) solid var(--border-primary);
   }
 </style>

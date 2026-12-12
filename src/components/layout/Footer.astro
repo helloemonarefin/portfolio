@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import Logo from '../ui/Logo.astro';
 import Icon from '../ui/Icon.astro';
 import RollText from '../ui/RollText.astro';
+import ContactLinks from '../ui/ContactLinks.astro';
 import { getSettings } from '../../lib/content';
 import dottedDesktop from '../../assets/brand/dotted-logo-desktop.svg?url';
 import dottedMobile from '../../assets/brand/dotted-logo-mobile.svg?url';
@@ -39,6 +40,7 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
           Framer designer and developer crafting fast, considered websites for startups, studios and creators.
         </p>
         <p class="footer__location t-caption" data-reveal>Based in Bangladesh · GMT+6</p>
+        <div data-reveal><ContactLinks /></div>
       </div>
 
       <div class="footer__ai">

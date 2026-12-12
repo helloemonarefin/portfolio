@@ -91,6 +91,7 @@ const settings = defineCollection({
   loader: glob({ pattern: 'settings.yaml', base: './src/content/settings' }),
   schema: ({ image }) => z.object({
     email: optionalText,
+    whatsapp: optionalText,
     calLink: optionalText,
     siteDescription: optionalText,
     socialLinks: z
@@ -199,7 +200,6 @@ const homeBook = defineCollection({
     title: optionalText,
     subtitle: optionalText,
     meta: z.array(z.string()).default([]),
-    whatsapp: optionalText,
   }),
 });
 
