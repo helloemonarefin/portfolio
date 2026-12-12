@@ -1,26 +1,35 @@
 ---
 /**
- * About — DESIGN_SYSTEM.md §8. Nav · About Intro · Now · Through My Lens · Footer.
- * No intro animation here; the Nav sits in the normal page flow.
+ * About — /about. Figma "Agency Approach" → "About — /about" (693:32075).
+ * Hero · Numbers · Timeline · Through my lens · Testimonials · Book a call · Footer.
+ * Copy: Keystatic → About page. Photos: Content → Photos. Testimonials + Book a call: the Home entries.
  */
 import Base from '../layouts/Base.astro';
 import Nav from '../components/layout/Nav.astro';
 import Footer from '../components/layout/Footer.astro';
-import AboutIntro from '../components/about/AboutIntro.astro';
-import NowTimeline from '../components/about/NowTimeline.astro';
-import PhotoGrid from '../components/about/PhotoGrid.astro';
-import { getPhotos, getSettings } from '../lib/content';
+import AboutHero from '../components/about/AboutHero.astro';
+import AboutStats from '../components/about/AboutStats.astro';
+import AboutTimeline from '../components/about/AboutTimeline.astro';
+import AboutLens from '../components/about/AboutLens.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import BookCall from '../components/home/BookCall.astro';
+import { getSettings } from '../lib/content';
 
-const photos = await getPhotos();
 const settings = await getSettings();
 ---
 
-<Base title="About — Emon Arefin" description={settings.siteDescription}>
+<Base
+  title="About — Emon Arefin"
+  description="I design and build websites for PPF and ceramic coating studios, and for service businesses that sell on trust."
+>
   <Nav />
   <main>
-    <AboutIntro bio={settings.aboutBio} years={settings.stats.years} projects={settings.stats.projects} />
-    <NowTimeline role={settings.currentRole} milestones={settings.milestones} />
-    <PhotoGrid photos={photos} />
+    <AboutHero />
+    <AboutStats />
+    <AboutTimeline />
+    <AboutLens />
+    <Testimonials />
+    <BookCall calLink={settings.calLink} />
   </main>
   <Footer />
 </Base>

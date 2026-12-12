@@ -83,7 +83,6 @@ const photos = defineCollection({
     z.object({
       alt: z.string().min(1),
       image: media(image),
-      size: z.enum(['wide', 'square']).default('wide'),
       order: z.number().int().nullish().transform((v) => v ?? 0),
     }),
 });
@@ -105,17 +104,6 @@ const settings = defineCollection({
         items: z.array(z.object({ label: z.string(), url: optionalLink })).default([]),
       })
       .default({ heading: 'Services', items: [] }),
-    stats: z.object({
-      years: optionalText,
-      projects: optionalText,
-    }),
-    currentRole: z.object({
-      title: optionalText,
-      company: optionalText,
-      summary: optionalText,
-    }),
-    milestones: z.array(z.object({ year: optionalText, title: optionalText })).default([]),
-    aboutBio: z.array(z.string()).max(2).default([]),
     aiSummary: z
       .array(z.object({ name: optionalText, icon: image().nullish(), url: optionalUrl }))
       .default([]),
@@ -260,6 +248,67 @@ const workHero = defineCollection({
   schema: z.object({ tag: optionalText, label: optionalText, title: z.string(), subtitle: optionalText }),
 });
 
+// ─── About page (/about) — Figma 693:32075 ───────────────────────────────────
+const aboutHero = defineCollection({
+  loader: glob({ pattern: 'hero.yaml', base: './src/content/about' }),
+  schema: ({ image }) =>
+    z.object({
+      tag: optionalText,
+      label: optionalText,
+      title: z.string(),
+      lead: optionalText,
+      paragraphs: z.array(z.string()).default([]),
+      photo: image().nullish(),
+      photoAlt: optionalText,
+    }),
+});
+const aboutStats = defineCollection({
+  loader: glob({ pattern: 'stats.yaml', base: './src/content/about' }),
+  schema: z.object({ items: z.array(z.object({ value: z.string(), label: optionalText })).default([]) }),
+});
+const aboutTimeline = defineCollection({
+  loader: glob({ pattern: 'timeline.yaml', base: './src/content/about' }),
+  schema: z.object({
+    eyebrow: optionalText,
+    title: z.string(),
+    rows: z.array(z.object({ year: z.string(), text: optionalText })).default([]),
+  }),
+});
+const aboutLens = defineCollection({
+  loader: glob({ pattern: 'lens.yaml', base: './src/content/about' }),
+  schema: z.object({ eyebrow: optionalText, title: z.string(), subtitle: optionalText }),
+});
+
+// ─── Thank you page (/thank-you) — Figma 693:32180 ──────────────────────────
+const thanksPage = defineCollection({
+  loader: glob({ pattern: 'thank-you.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    tag: optionalText,
+    label: optionalText,
+    title: z.string(),
+    intro: optionalText,
+    steps: z.array(z.string()).default([]),
+    callTitle: optionalText,
+    callText: optionalText,
+    ctaLabel: optionalText,
+    ctaUrl: optionalLink,
+  }),
+});
+
+// ─── 404 page — Figma 693:32206 ─────────────────────────────────────────────
+const notFoundPage = defineCollection({
+  loader: glob({ pattern: 'not-found.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    tag: optionalText,
+    title: z.string(),
+    text: optionalText,
+    primaryLabel: optionalText,
+    primaryUrl: optionalLink,
+    secondaryLabel: optionalText,
+    secondaryUrl: optionalLink,
+  }),
+});
+
 // ─── Testimonials (collection) — slider + pricing mini quotes ───────────────
 const testimonials = defineCollection({
   loader: glob({ pattern: '*/index.yaml', base: './src/content/testimonials', generateId: folderId }),
@@ -347,5 +396,5 @@ export const collections = {
   projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase,
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
-  workHero,
+  workHero, aboutHero, aboutStats, aboutTimeline, aboutLens, thanksPage, notFoundPage,
 };

@@ -1,0 +1,16 @@
+tag: BOOKED
+label: SEE YOU ON THE CALL
+title: You’re booked. Talk soon.
+intro: >-
+  You’ll get a calendar invite with the Google Meet link. Before the call, it
+  helps if you send three things to
+steps:
+  - Your current website link
+  - Your packages and prices
+  - 3–5 photos of your best work
+callTitle: What happens on the call
+callText: >-
+  We look at your site together and you get three things to fix. If it’s a fit,
+  I design your homepage for free.
+ctaLabel: See recent work
+ctaUrl: /work

@@ -143,12 +143,12 @@ export default defineConfig({
   adapter: netlify(),
 
   // React + Markdoc are only used by the Keystatic admin, never on public pages.
-  // Sitemap (/sitemap-index.xml) for search engines; the private /styleguide is left out.
+  // Sitemap (/sitemap-index.xml) for search engines; the private /styleguide and /thank-you are left out.
   integrations: [
     react(),
     markdoc(),
     keystatic(),
-    sitemap({ filter: (page) => !page.includes('/styleguide') }),
+    sitemap({ filter: (page) => !page.includes('/styleguide') && !page.includes('/thank-you') }),
   ],
 
   vite: {

@@ -1,0 +1,153 @@
+---
+/**
+ * Thank you — /thank-you. Figma "Agency Approach" → "Thank you — /thank-you" (693:32180).
+ * Shown after someone books a call: the Cal.com calendars send visitors here (src/scripts/cal.ts).
+ * Centred 720 column, items 20 apart: check icon, badge, title, intro (+ email from Settings), three numbered
+ * cards, grey "What happens on the call" box, button. Hidden from search engines and the sitemap.
+ * Copy: Keystatic → Thank you page.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import HeroBadge from '../components/ui/HeroBadge.astro';
+import Button from '../components/ui/Button.astro';
+import Booked from '../assets/brand/booked.svg';
+import { getHomeSection, getSettings, padCount } from '../lib/content';
+
+const page = await getHomeSection('thanksPage');
+const { email } = await getSettings();
+---
+
+<Base title="You’re booked — Emon Arefin" description="Your call is booked." noindex>
+  <Nav />
+  <main>
+    <section class="thanks" aria-labelledby="thanks-title">
+      <div class="container thanks__inner">
+        <span class="thanks__icon thanks__in thanks__in--1" aria-hidden="true"><Booked /></span>
+        {(page.tag || page.label) && <div class="thanks__in thanks__in--1"><HeroBadge tag={page.tag} label={page.label} /></div>}
+        <h1 id="thanks-title" class="thanks__title thanks__in thanks__in--2">{page.title}</h1>
+        {
+          page.intro && (
+            <p class="thanks__intro thanks__in thanks__in--3">
+              {page.intro}
+              {email && <> <a href={`mailto:${email}`}>{email}</a>:</>}
+            </p>
+          )
+        }
+        {
+          page.steps.length > 0 && (
+            <ol class="thanks__steps thanks__in thanks__in--4" role="list">
+              {page.steps.map((s, i) => (
+                <li class="thanks__step">
+                  <span class="thanks__num">{padCount(i + 1)}</span>
+                  <span class="thanks__step-text">{s}</span>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+        {
+          (page.callTitle || page.callText) && (
+            <div class="thanks__call thanks__in thanks__in--5">
+              {page.callTitle && <h2 class="thanks__call-title">{page.callTitle}</h2>}
+              {page.callText && <p class="thanks__call-text">{page.callText}</p>}
+            </div>
+          )
+        }
+        {page.ctaLabel && page.ctaUrl && <div class="thanks__cta thanks__in thanks__in--5"><Button label={page.ctaLabel} href={page.ctaUrl} /></div>}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Figma: 160 top (nav 85 + 75), 120 bottom. */
+  .thanks { padding: calc(64px + 48px) 0 72px; }
+  .thanks__inner {
+    max-width: calc(720px + 2 * 32px); /* 720 content + the container side padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+  .thanks__icon { display: block; width: 56px; height: 56px; }
+  .thanks__icon :global(svg) { display: block; }
+  .thanks__title {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .thanks__intro {
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .thanks__intro a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .thanks__intro a:hover { color: var(--text-primary); }
+  }
+  /* Numbered cards: 16 more space above (Figma pt 16), 16 apart, padding 24. */
+  .thanks__steps {
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 16px 0 0;
+    text-align: left;
+  }
+  .thanks__step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    background: var(--bg-secondary);
+    font-weight: 500;
+  }
+  .thanks__num { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+  .thanks__step-text { font-size: 17px; line-height: 24px; color: var(--text-primary); }
+  .thanks__call {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    background: var(--bg-secondary);
+    text-align: left;
+  }
+  .thanks__call-title { font-size: 17px; line-height: 24px; font-weight: 500; color: var(--text-primary); }
+  .thanks__call-text { font-size: 16px; line-height: 25px; color: var(--text-secondary); }
+  .thanks__cta { margin-top: 8px; } /* Figma: 8px spacer + 20 gap */
+
+  .thanks__in { animation: thanks-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .thanks__in--1 { animation-delay: 0.1s; }
+  .thanks__in--2 { animation-delay: 0.17s; }
+  .thanks__in--3 { animation-delay: 0.24s; }
+  .thanks__in--4 { animation-delay: 0.31s; }
+  .thanks__in--5 { animation-delay: 0.38s; }
+  @keyframes thanks-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 768px) {
+    .thanks__title { font-size: 44px; line-height: 52px; }
+    .thanks__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .thanks { padding: calc(85px + 75px) 0 120px; }
+    .thanks__title { font-size: 56px; line-height: 64px; }
+    .thanks__intro { font-size: 18px; line-height: 27px; }
+  }
+</style>

@@ -69,7 +69,8 @@ export async function getCategories(projects: Project[]) {
 type HomeSection = 'homeHero' | 'homeTestimonials' | 'homeHow' | 'homeFaq' | 'homeBook';
 type PpfSection = 'ppfHero' | 'ppfProblems' | 'ppfFeatures' | 'ppfPages' | 'ppfAudience' | 'ppfExamples' | 'ppfSeo' | 'ppfFaq';
 /** One page-section singleton (Keystatic → Home page / PPF Studios page). */
-export async function getHomeSection<C extends HomeSection | PpfSection | 'workHero'>(collection: C) {
+type OtherSection = 'workHero' | 'aboutHero' | 'aboutStats' | 'aboutTimeline' | 'aboutLens' | 'thanksPage' | 'notFoundPage';
+export async function getHomeSection<C extends HomeSection | PpfSection | OtherSection>(collection: C) {
   const [entry] = await getCollection(collection);
   if (!entry) throw new Error(`Missing ${collection} — open /keystatic and save that section once.`);
   return entry.data as CollectionEntry<C>['data'];

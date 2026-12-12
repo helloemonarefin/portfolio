@@ -1,0 +1,63 @@
+---
+/**
+ * About numbers — Figma "About — /about" → Stats (693:32087).
+ * Desktop: 4 grey cards in a row, 24 apart, padding 28; number 40/48, label 15/22 grey. 96 below.
+ * Phone/tablet: 2 × 2. Copy: Keystatic → About page → Numbers.
+ */
+import { getHomeSection } from '../../lib/content';
+
+const { items } = await getHomeSection('aboutStats');
+---
+
+{
+  items.length > 0 && (
+    <section class="astats" aria-label="In numbers">
+      <div class="container container--narrow">
+        <ul class="astats__grid" role="list">
+          {items.map((s) => (
+            <li class="astats__card" data-reveal>
+              <p class="astats__value">{s.value}</p>
+              {s.label && <p class="astats__label">{s.label}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .astats { padding-bottom: 72px; }
+  .astats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .astats__card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: var(--bg-secondary);
+  }
+  .astats__value {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .astats__label {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--text-secondary);
+  }
+  @media (min-width: 1024px) {
+    .astats { padding-bottom: 96px; }
+    .astats__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
+    .astats__card { padding: 28px; }
+    .astats__value { font-size: 40px; line-height: 48px; }
+  }
+</style>

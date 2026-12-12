@@ -1,0 +1,100 @@
+---
+/**
+ * 404 — any address that doesn't exist (Netlify serves dist/404.html). Figma "Agency Approach" → "404" (693:32206).
+ * Centred 720 column, items 20 apart: badge, big "404" (222px, line-height 0.9), title, text, two buttons.
+ * Copy: Keystatic → 404 page.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import HeroBadge from '../components/ui/HeroBadge.astro';
+import Button from '../components/ui/Button.astro';
+import { getHomeSection } from '../lib/content';
+
+const page = await getHomeSection('notFoundPage');
+---
+
+<Base title="Page not found — Emon Arefin" noindex>
+  <Nav />
+  <main>
+    <section class="nf" aria-labelledby="nf-title">
+      <div class="container nf__inner">
+        {page.tag && <div class="nf__in nf__in--1"><HeroBadge tag={page.tag} /></div>}
+        <p class="nf__code nf__in nf__in--1" aria-hidden="true">404</p>
+        <h1 id="nf-title" class="nf__title nf__in nf__in--2">{page.title}</h1>
+        {page.text && <p class="nf__text nf__in nf__in--3">{page.text}</p>}
+        {
+          ((page.primaryLabel && page.primaryUrl) || (page.secondaryLabel && page.secondaryUrl)) && (
+            <div class="nf__actions nf__in nf__in--4">
+              {page.primaryLabel && page.primaryUrl && <Button label={page.primaryLabel} href={page.primaryUrl} />}
+              {page.secondaryLabel && page.secondaryUrl && <Button label={page.secondaryLabel} variant="secondary" href={page.secondaryUrl} />}
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Figma: 200 top (nav 85 + 115), 200 bottom. */
+  .nf { padding: calc(64px + 64px) 0 96px; }
+  .nf__inner {
+    max-width: calc(720px + 2 * 32px); /* 720 content + the container side padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+  .nf__code {
+    font-size: 120px;
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .nf__title {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .nf__text {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  /* Two buttons 12 apart, 12 more space above (Figma pt 12). */
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .nf__in { animation: nf-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .nf__in--1 { animation-delay: 0.1s; }
+  .nf__in--2 { animation-delay: 0.17s; }
+  .nf__in--3 { animation-delay: 0.24s; }
+  .nf__in--4 { animation-delay: 0.31s; }
+  @keyframes nf-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 768px) {
+    .nf__code { font-size: 180px; }
+    .nf__title { font-size: 44px; line-height: 52px; }
+  }
+  @media (min-width: 1024px) {
+    .nf { padding: calc(85px + 115px) 0 200px; }
+    .nf__code { font-size: 222px; }
+    .nf__title { font-size: 56px; line-height: 64px; }
+    .nf__text { font-size: 18px; line-height: 27px; }
+  }
+</style>

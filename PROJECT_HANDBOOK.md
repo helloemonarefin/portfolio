@@ -1,7 +1,7 @@
 # Emon Arefin Portfolio — Project Handbook
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12, after Home v2, /ppf-studios and /work). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12, after Home v2, /ppf-studios, /work, the booking modal, About, Thank you and 404). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -217,8 +217,8 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
    - Then the "Not sure yet" box with the photo button.
 8. **FAQ:**
    - Native `<details>` (first one open, + turns into ×, smooth height).
-   - Card bottom-left: photo, title, text, orange accent button, 0.5px divider, ContactLinks.
-9. **Book a call:**
+   - Card bottom-left: photo, title, text, then a row: dark Primary "Book a Free Call" + the WhatsApp box (`ContactLinks only="whatsapp"`), 12 apart (Figma 695:31403).
+9. **Book a call** (also inside the booking modal, see below):
    - Left: eyebrow + title + red detail tags. Right: ContactLinks.
    - Below: the Cal.com month view, lazy-loaded when the section is near.
 10. **Footer:**
@@ -244,6 +244,18 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 - Labels (eyebrows) on this page are 12px: `SectionIntro smallEyebrow`.
 
 **Shared page-hero pieces:** `ui/HeroBadge.astro` (Figma "Eyebrow / Hero": white box, 0.5px border, red tag + grey label; stacks on phones under 560px). Both page heroes fade in with the same CSS keyframes as the Home hero text.
+
+**Booking modal** (`home/BookModal.astro`, rendered on every page from `Base.astro`):
+- Every link to `#book` / `/#book` opens it (nav, hero, pricing, FAQ, footer, PPF) instead of scrolling. `scroll.ts` ignores `#book`.
+- Same shell as the Project Modal (centred ~87vw panel ≥1024, bottom sheet below, same animation, Esc / backdrop close, page videos pause). Content: `BookHead` (eyebrow, title, red tags, email + WhatsApp) + `CalEmbed` (Cal.com month view).
+- The calendar loads on first open, or earlier when a book link is hovered/focused. Project Modal "Start your project" closes the project and fires `book:open`. Arriving at `/#book` opens it.
+- Cal.com code: `src/scripts/cal.ts` (`mountCal`, one namespace per calendar). A successful booking → `/thank-you`.
+
+**/about** (`src/pages/about.astro`, Figma `693:32075`): `about/AboutHero` (badge, 56/64 title, 22/32 intro, grey paragraphs, 548 square photo), `AboutStats` (4 grey number cards; 2×2 on phone), `AboutTimeline` (year column 200 + text, hairlines), `AboutLens` (3 / 2 / 1 columns, photos 300 tall on desktop), then Home Testimonials + Book a call.
+
+**/thank-you** (Figma `693:32180`): centred 720 column: check icon (`src/assets/brand/booked.svg`), badge, title, intro + email (Settings), 3 numbered cards, grey "What happens on the call" box, button. noindex, not in the sitemap. Reached after a Cal.com booking.
+
+**404** (`src/pages/404.astro`, Figma `693:32206`): badge, big "404" (222px), title, text, "Back to home" + "See the work".
 
 **Project Modal:** width ~87vw on desktop, gallery 799 | details 372. Contents:
 - slideshow + draggable thumbnail strip;
@@ -300,8 +312,10 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Home page** | Hero · Testimonials (heading) · How it works · Pricing · FAQ · Book a call | `src/content/home/{hero,testimonials,how-it-works,faq,book}.yaml`, `src/content/pricing/pricing.yaml` |
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
+| **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
+| **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
-| **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons, About copy, stats | `src/content/settings/settings.yaml` |
+| **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
 | **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
 | **Motion** | Hero · Hero parallax · Nav · Scroll reveal · Buttons · Cards · Text roll · Modal · Mobile menu | `src/content/motion/*.yaml` → `src/lib/motion.ts` (`--m-*` vars, injected in `Base.astro`) |
 
@@ -380,15 +394,15 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, styleguide.astro (private reference, noindex, not linked)
+src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, styleguide.astro (private reference, noindex, not linked)
 src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
-src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall
+src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall, BookHead, CalEmbed, BookModal
 src/components/work/    WorkHero
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
-src/components/about/   AboutIntro, NowTimeline, PhotoGrid
+src/components/about/   AboutHero, AboutStats, AboutTimeline, AboutLens
 src/components/layout/  Nav, Footer
 src/lib/                content.ts (data helpers), design.ts, motion.ts
-src/scripts/            reveal.ts, scroll.ts (anchor offsets), videos.ts
+src/scripts/            reveal.ts, scroll.ts (anchor offsets), videos.ts, cal.ts (Cal.com embed)
 src/styles/             tokens.css, typography.css, global.css
 netlify.toml            build command, NODE_VERSION 24
 ```
@@ -406,7 +420,8 @@ netlify.toml            build command, NODE_VERSION 24
   4. Page file `src/pages/<slug>.astro`: `Base` + `Nav` (no `overlay`; that is Home only) + sections + `Footer`.
   5. **Link it from an entry point** (nav, or the footer Services item in Settings → `industries`, which accepts paths like `/page`). If none fits, ask Emon.
   6. `npm run build`, screenshot desktop 1440 + phone 390, update CLAUDE.md log + this file, commit.
-- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): About `693:32075` · Thank you `693:32180` · 404 `693:32206` · Privacy `693:32218` · Services overview `693:32632` · Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Free audit `693:32477` · Resources `693:32532` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
+- **Built 2026-12-12 (this round):** booking modal, FAQ card buttons, About, Thank you, 404 (committed locally, not pushed).
+- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): Privacy `693:32218` · Services overview `693:32632` · Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Free audit `693:32477` · Resources `693:32532` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
@@ -415,7 +430,8 @@ netlify.toml            build command, NODE_VERSION 24
 2. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
 3. Footer "Resources", the Services items, and Privacy Policy / Terms have no pages yet (plain text). Where should they link?
 4. Testimonial dots: one per card (9). Figma showed 3.
-5. Leftovers from earlier: pricing badge pill radius (now moot with sharp corners?), Lens photo count, Leadwise project details.
+5. Leftovers from earlier: pricing badge pill radius (now moot with sharp corners?), Leadwise project details.
+10. Cal.com → /thank-you redirect uses the embed's booking event; it can't be tested without a real booking. Alternatively set the redirect in the Cal.com event settings.
 6. The Keystatic GitHub App setup for production editing (env vars in Netlify).
 7. Nav + footer "Work" now open /work (they used to scroll to #work on Home). Emon hasn't objected; confirm if it comes up.
 8. Rubik and Sertec logos have no website link yet (Keystatic → Home page → Hero).

@@ -132,6 +132,9 @@ export default config({
     navigation: {
       'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
       'Work page': ['workHero'],
+      'About page': ['aboutHero', 'aboutStats', 'aboutTimeline', 'aboutLens'],
+      'Thank you page': ['thanksPage'],
+      '404 page': ['notFoundPage'],
       'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
       Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
       Settings: ['settings'],
@@ -292,11 +295,11 @@ export default config({
     }),
 
     photos: collection({
-      label: 'Photos',
+      label: 'Photos (About → Through my lens)',
       slugField: 'alt',
       path: 'src/content/photos/*/',
       format: { data: 'yaml' },
-      columns: ['alt', 'size', 'order'],
+      columns: ['alt', 'order'],
       schema: {
         alt: fields.slug({
           name: {
@@ -306,15 +309,6 @@ export default config({
           },
         }),
         image: media('Photo', 'photos'),
-        size: fields.select({
-          label: 'Size in grid',
-          description: 'Wide = 2 columns, Square = 1 column.',
-          options: [
-            { label: 'Wide', value: 'wide' },
-            { label: 'Square', value: 'square' },
-          ],
-          defaultValue: 'wide',
-        }),
         order: fields.integer({
           label: 'Order',
           description: 'Lowest number first.',
@@ -563,6 +557,110 @@ export default config({
         label: fields.text({ label: 'Badge — grey part', description: 'e.g. "SELECTED PROJECTS"' }),
         title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
         subtitle: fields.text({ label: 'Subheading', multiline: true }),
+      },
+    }),
+    // ─── About page (/about) — Figma 693:32075. Photos: Content → Photos; Testimonials + Book a call = Home entries.
+    aboutHero: singleton({
+      label: 'Hero',
+      path: 'src/content/about/hero',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "ABOUT"' }),
+        label: fields.text({ label: 'Badge — grey part (optional)', description: 'Empty = just the red part.' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        lead: fields.text({ label: 'Intro (larger, dark text)', multiline: true }),
+        paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+          label: 'Paragraphs (grey text)',
+          itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph',
+        }),
+        photo: fields.image({
+          label: 'Photo',
+          description: 'Square works best (shown at 548 × 548 on desktop).',
+          directory: 'src/assets/about',
+          publicPath: '../../assets/about/',
+        }),
+        photoAlt: fields.text({ label: 'Photo alt text', description: 'e.g. "Portrait of Emon Arefin"' }),
+      },
+    }),
+    aboutStats: singleton({
+      label: 'Numbers',
+      path: 'src/content/about/stats',
+      format: { data: 'yaml' },
+      schema: {
+        items: fields.array(
+          fields.object({
+            value: fields.text({ label: 'Number', description: 'e.g. "5+"', validation: { isRequired: true } }),
+            label: fields.text({ label: 'Label', description: 'e.g. "years building websites"' }),
+          }),
+          { label: 'Number cards', description: 'Four fit in one row on desktop.', itemLabel: (props) => `${props.fields.value.value} ${props.fields.label.value}` },
+        ),
+      },
+    }),
+    aboutTimeline: singleton({
+      label: 'Timeline',
+      path: 'src/content/about/timeline',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', description: 'e.g. "TIMELINE"' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        rows: fields.array(
+          fields.object({
+            year: fields.text({ label: 'Year', description: 'e.g. "2020" or "Now"', validation: { isRequired: true } }),
+            text: fields.text({ label: 'What happened' }),
+          }),
+          { label: 'Rows', itemLabel: (props) => `${props.fields.year.value} · ${props.fields.text.value}` },
+        ),
+      },
+    }),
+    aboutLens: singleton({
+      label: 'Through my lens',
+      path: 'src/content/about/lens',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', description: 'e.g. "PHOTOGRAPHY"' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true, description: 'The photos themselves: Content → Photos.' }),
+      },
+    }),
+
+    // ─── Thank you page (/thank-you) — shown after someone books a call (Cal.com).
+    thanksPage: singleton({
+      label: 'Thank you page',
+      path: 'src/content/pages/thank-you',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "BOOKED"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "SEE YOU ON THE CALL"' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        intro: fields.text({
+          label: 'Intro',
+          multiline: true,
+          description: 'Your email address (from Settings) is added at the end automatically, followed by ":".',
+        }),
+        steps: fields.array(fields.text({ label: 'Item' }), {
+          label: 'Things to send (numbered cards)',
+          itemLabel: (props) => props.value || 'Item',
+        }),
+        callTitle: fields.text({ label: 'Grey box — title', description: 'e.g. "What happens on the call"' }),
+        callText: fields.text({ label: 'Grey box — text', multiline: true }),
+        ctaLabel: fields.text({ label: 'Button label', description: 'e.g. "See recent work"' }),
+        ctaUrl: fields.text({ label: 'Button link', description: 'A page on this site (/work) or a full address.' }),
+      },
+    }),
+
+    // ─── 404 page — shown for any address that doesn't exist.
+    notFoundPage: singleton({
+      label: '404 page',
+      path: 'src/content/pages/not-found',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge', description: 'e.g. "PAGE NOT FOUND"' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        text: fields.text({ label: 'Text', multiline: true }),
+        primaryLabel: fields.text({ label: 'Dark button — label', description: 'e.g. "Back to home"' }),
+        primaryUrl: fields.text({ label: 'Dark button — link', description: 'e.g. "/"' }),
+        secondaryLabel: fields.text({ label: 'White button — label', description: 'e.g. "See the work"' }),
+        secondaryUrl: fields.text({ label: 'White button — link', description: 'e.g. "/work"' }),
       },
     }),
     projectOrder: singleton({
@@ -870,42 +968,6 @@ export default config({
             itemLabel: (props) => props.fields.name.value || 'AI assistant',
           },
         ),
-        stats: fields.object(
-          {
-            years: fields.text({ label: 'Years designing', description: 'e.g. "5+"' }),
-            projects: fields.text({ label: 'Projects shipped', description: 'e.g. "100+"' }),
-          },
-          { label: 'About facts' },
-        ),
-        currentRole: fields.object(
-          {
-            title: fields.text({ label: 'Role', description: 'e.g. "Product Designer"' }),
-            company: fields.text({ label: 'Company', description: 'e.g. "Rubik"' }),
-            summary: fields.text({
-              label: 'One-line summary',
-              description: 'Shown under "Product Designer at Rubik" on the About page.',
-              multiline: true,
-            }),
-          },
-          { label: 'Current role' },
-        ),
-        milestones: fields.array(
-          fields.object({
-            year: fields.text({ label: 'Year', description: 'e.g. "2019" or "Now"' }),
-            title: fields.text({ label: 'Title' }),
-          }),
-          {
-            label: 'Milestones (About timeline)',
-            itemLabel: (props) =>
-              `${props.fields.year.value || '—'} · ${props.fields.title.value || 'Untitled'}`,
-          },
-        ),
-        aboutBio: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
-          label: 'About bio',
-          description: 'Two short paragraphs.',
-          itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph',
-          validation: { length: { min: 1, max: 2 } },
-        }),
       },
     }),
 

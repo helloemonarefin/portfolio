@@ -1,0 +1,69 @@
+---
+/**
+ * Through my lens — Figma "About — /about" → Through my lens (693:32120).
+ * Heading (12px label, 48/56 title, 18/27 subtitle max 640), 32 below it a 3-column photo grid,
+ * 24 apart, every photo 300px tall (cropped to fill). 120 below the section.
+ * Tablet: 2 columns; phone: 1 column, same 384 : 300 shape.
+ * Heading: Keystatic → About page → Through my lens. Photos: Keystatic → Content → Photos.
+ */
+import Media from '../ui/Media.astro';
+import SectionIntro from '../ui/SectionIntro.astro';
+import { getHomeSection, getPhotos } from '../../lib/content';
+
+const lens = await getHomeSection('aboutLens');
+const photos = await getPhotos();
+---
+
+<section class="alens" aria-labelledby="alens-title">
+  <div class="container container--narrow alens__inner">
+    <SectionIntro eyebrow={lens.eyebrow} title={lens.title} subtitle={lens.subtitle} id="alens-title" subWidth="640px" smallEyebrow />
+    {
+      photos.length > 0 && (
+        <ul class="alens__grid" role="list">
+          {photos.map((p) => (
+            <li class="alens__item" data-reveal>
+              <Media
+                media={p.data.image}
+                alt={p.data.alt}
+                widths={[390, 600, 780, 1200]}
+                sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+              />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .alens { padding-bottom: 72px; }
+  .alens__inner { display: flex; flex-direction: column; gap: 32px; }
+  .alens__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .alens__item {
+    aspect-ratio: 384 / 300;
+    background: var(--bg-secondary);
+    overflow: hidden;
+  }
+  .alens__item :global(img),
+  .alens__item :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 768px) {
+    .alens__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .alens { padding-bottom: 120px; }
+    .alens__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .alens__item { aspect-ratio: auto; height: 300px; }
+  }
+</style>

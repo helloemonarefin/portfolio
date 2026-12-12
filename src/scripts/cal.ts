@@ -3,6 +3,7 @@
  * https://cal.com/docs/core-features/embed
  * Shared by the Book a call section (BookCall.astro) and the booking modal (BookModal.astro).
  * Each calendar gets its own namespace, so two can live on one page.
+ * A successful booking sends the visitor to /thank-you.
  */
 type CalApi = (...args: unknown[]) => void;
 type CalFn = CalApi & { ns: Record<string, CalApi> };
@@ -58,4 +59,13 @@ export function mountCal(box: HTMLElement, ns: string) {
     action: 'linkReady',
     callback: () => box.classList.add('is-loaded'),
   });
+  // After a booking, go to the Thank you page (src/pages/thank-you.astro).
+  const done = () => {
+    if (redirected) return;
+    redirected = true;
+    window.setTimeout(() => location.assign('/thank-you'), 600);
+  };
+  api('on', { action: 'bookingSuccessfulV2', callback: done });
+  api('on', { action: 'bookingSuccessful', callback: done }); // older event name, same moment
 }
+let redirected = false;

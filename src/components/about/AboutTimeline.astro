@@ -1,0 +1,60 @@
+---
+/**
+ * About timeline — Figma "About — /about" → Timeline (693:32102).
+ * Heading (12px label + 48/56 title), 32 below it the rows: 1px top hairline, 24 top/bottom, year column
+ * 200 wide (18/26 medium), text 18/26 grey, 40 apart. 120 below the section.
+ * Phone: narrower year column, 16/24 text. Copy: Keystatic → About page → Timeline.
+ */
+import SectionIntro from '../ui/SectionIntro.astro';
+import { getHomeSection } from '../../lib/content';
+
+const t = await getHomeSection('aboutTimeline');
+---
+
+<section class="atime" aria-labelledby="atime-title">
+  <div class="container container--narrow atime__inner">
+    <SectionIntro eyebrow={t.eyebrow} title={t.title} id="atime-title" smallEyebrow />
+    {
+      t.rows.length > 0 && (
+        <ol class="atime__rows" role="list">
+          {t.rows.map((r) => (
+            <li class="atime__row" data-reveal>
+              <span class="atime__year">{r.year}</span>
+              <span class="atime__text">{r.text}</span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .atime { padding-bottom: 72px; }
+  .atime__inner { display: flex; flex-direction: column; gap: 32px; }
+  .atime__rows { margin: 0; padding: 0; }
+  .atime__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-top: var(--border-width, 1px) solid var(--border-primary);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .atime__year {
+    flex: none;
+    width: 72px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .atime__text { color: var(--text-secondary); }
+  @media (min-width: 768px) {
+    .atime__year { width: 160px; }
+  }
+  @media (min-width: 1024px) {
+    .atime { padding-bottom: 120px; }
+    .atime__row { gap: 40px; padding: 24px 0; font-size: 18px; line-height: 26px; }
+    .atime__year { width: 200px; }
+  }
+</style>

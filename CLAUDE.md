@@ -19,7 +19,7 @@ If they disagree or something isn't covered: check Figma, then ask Emon. Never i
 
 ## Status
 - Stack: Astro 7.4.7, TypeScript strict, Node 26, plain CSS.
-- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Home v2 done 2026-12-12 (local commits, not pushed); /ppf-studios + /work built 2026-12-12; next = remaining pages from Figma "Agency Approach" (689:121). Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
+- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Home v2 done 2026-12-12 (local commits, not pushed); /ppf-studios + /work built 2026-12-12; booking modal + About / Thank you / 404 built 2026-12-12; next = remaining pages from Figma "Agency Approach" (689:121). Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
 - `/styleguide` kept as a private reference page (noindex, not linked) — Emon, 2026-11-10.
 
 ## Decisions log
@@ -81,6 +81,8 @@ If they disagree or something isn't covered: check Figma, then ask Emon. Never i
 - 2026-12-12 — /ppf-studios linked from the footer Services item "PPF studio websites". Footer service links (Settings → industries) now accept site paths (/page) as well as full URLs. Rule (Emon): every new page gets an entry point; if none fits, ask.
 - 2026-12-12 — Arrow Button: both arrows travel 40px (the full box) so no tail of the outgoing arrow stays visible. PPF Examples = the Home WorkCard + ProjectModal (no Concept tag / text / live-site link); Keystatic → PPF Studios page → Examples is now just a project list.
 - 2026-12-12 — New page /work (Figma 693:31932): WorkHero (shared `ui/HeroBadge.astro`, also used by PpfHero) + WorkSection with `title=""` (filters only, right-aligned) and `showAll` (no "See all") + Book a call. Keystatic "Work page" → Hero (src/content/work/hero.yaml). Entry point: nav + footer "Work" now go to /work (were /#work).
+- 2026-12-12 — FAQ card per updated Figma (695:31403): dark Primary "Book a Free Call" + WhatsApp box side by side (`ContactLinks only="whatsapp"`), no divider/email. Booking modal (Emon): every "#book" link (nav, hero, pricing, FAQ, footer, PPF) opens `home/BookModal.astro` (same shell as the Project Modal; content = BookHead + Cal.com) instead of scrolling; rendered once per page from Base.astro (`bookModal` prop). Project Modal "Start your project" closes it and fires `book:open`. Arriving with /#book opens the modal. Cal.com code shared in src/scripts/cal.ts + `home/CalEmbed.astro` (own namespace per calendar); a successful booking redirects to /thank-you. The Book a call section stays at the bottom of pages.
+- 2026-12-12 — About page rebuilt from Figma 693:32075 (AboutHero, AboutStats, AboutTimeline, AboutLens + Home Testimonials + Book a call); Keystatic group "About page" (src/content/about/*.yaml). Old Settings fields aboutBio/stats/currentRole/milestones + old About components removed. Lens = the 9 Figma photos (placeholders deleted, `size` field removed; uniform 3-col grid). /thank-you (693:32180, noindex, not in sitemap; entry point = Cal.com booking redirect) and 404 (693:32206) built; Keystatic groups "Thank you page" / "404 page" (src/content/pages/). 404 "See the work" without the "08" count (counts were removed elsewhere, 2026-11-22).
 - Still open: pricing badge pill radius (asked); Lens photo count (Emon to decide); sticky nav (ask in Phase 6); `sharp` install (ask in Phase 4).
 
 ## Dev commands
