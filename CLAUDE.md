@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-**Read `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` in full before doing anything.**
+**Start with `PROJECT_HANDBOOK.md`.** It is the current state of the project: design system as built (sharp corners, Home v2), the Keystatic dashboard, file map, status and open questions. Where it differs from the older spec files below, the handbook (and the code) win.
+
+**Then read `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (original specs, partly out of date).**
 `DESIGN_SYSTEM.md` = exact tokens and specs. `BUILD_PROMPT.md` = behaviour, working style, phases.
 If they disagree or something isn't covered: check Figma, then ask Emon. Never invent.
 
@@ -17,7 +19,7 @@ If they disagree or something isn't covered: check Figma, then ask Emon. Never i
 
 ## Status
 - Stack: Astro 7.4.7, TypeScript strict, Node 26, plain CSS.
-- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
+- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Home v2 done 2026-12-12 (local commits, not pushed); next = remaining pages from Figma "Agency Approach" (689:121). Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
 - `/styleguide` kept as a private reference page (noindex, not linked) — Emon, 2026-11-10.
 
 ## Decisions log
