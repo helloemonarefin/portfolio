@@ -17,14 +17,14 @@ const settings = await getSettings();
 // Items without a link are skipped; items without an icon show a dashed placeholder.
 const assistants = settings.aiSummary.filter((a) => a.url);
 
-// Figma "Agency Approach" footer (2026-12-12). "Resources" has no page yet → plain text.
+// Figma "Agency Approach" footer (2026-12-12).
 const navigate: { label: string; href?: string }[] = [
   { label: 'Home', href: '/' },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Pricing', href: '/#pricing' },
   { label: 'Book a call', href: '/#book' },
-  { label: 'Resources' },
+  { label: 'Resources', href: '/resources' },
 ];
 // Services column + Social column: Keystatic → Settings (add / remove / reorder). Items without a link are plain text.
 const { industries } = settings;
@@ -134,7 +134,7 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
   <div class="container container--narrow footer__bottom">
     <p class="t-caption" data-reveal>© 2026 Emon Arefin. All rights reserved.</p>
     <ul class="footer__legal" role="list">
-      <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Privacy Policy" /></span></li>
+      <li data-reveal><a class="footer__link t-label roll-trigger" href="/privacy"><RollText text="Privacy Policy" /></a></li>
       <li data-reveal><span class="footer__link footer__link--static t-label roll-trigger"><RollText text="Terms & Conditions" /></span></li>
     </ul>
   </div>

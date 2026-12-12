@@ -69,7 +69,9 @@ export async function getCategories(projects: Project[]) {
 type HomeSection = 'homeHero' | 'homeTestimonials' | 'homeHow' | 'homeFaq' | 'homeBook';
 type PpfSection = 'ppfHero' | 'ppfProblems' | 'ppfFeatures' | 'ppfPages' | 'ppfAudience' | 'ppfExamples' | 'ppfSeo' | 'ppfFaq';
 /** One page-section singleton (Keystatic → Home page / PPF Studios page). */
-type OtherSection = 'workHero' | 'aboutHero' | 'aboutStats' | 'aboutTimeline' | 'aboutLens' | 'thanksPage' | 'notFoundPage';
+type OtherSection =
+  | 'workHero' | 'aboutHero' | 'aboutStats' | 'aboutTimeline' | 'aboutLens' | 'thanksPage' | 'notFoundPage'
+  | 'privacyPage' | 'servicesHero' | 'servicesCards' | 'auditPage' | 'resourcesPage';
 export async function getHomeSection<C extends HomeSection | PpfSection | OtherSection>(collection: C) {
   const [entry] = await getCollection(collection);
   if (!entry) throw new Error(`Missing ${collection} — open /keystatic and save that section once.`);
@@ -81,4 +83,11 @@ export type Testimonial = CollectionEntry<'testimonials'>;
 export async function getTestimonials(): Promise<Testimonial[]> {
   const all = await getCollection('testimonials', ({ data }) => !data.draft);
   return all.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+}
+
+/** Resources guides (not hidden), sorted by `order`. */
+export type Guide = CollectionEntry<'guides'>;
+export async function getGuides(): Promise<Guide[]> {
+  const all = await getCollection('guides', ({ data }) => !data.draft);
+  return all.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }

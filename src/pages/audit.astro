@@ -1,0 +1,233 @@
+---
+/**
+ * Free audit — /audit. Figma "Agency Approach" → "Free audit — /audit" (693:32477).
+ * Hero: text left (badge, 52/60 title, 18/27 subtitle, check list), grey form card right (500 wide, padding 32,
+ * fields 20 apart, red photo button, small note). Then Testimonials (Home) and the footer.
+ * The form is a Netlify Form ("audit"): requests show up in Netlify → Forms (form detection must be on).
+ * It sends in the background and swaps the form for a thank-you message; without JavaScript it posts normally.
+ * Copy: Keystatic → Free audit page. Entry points: footer → Services → "Free website audit", Resources page box.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import HeroBadge from '../components/ui/HeroBadge.astro';
+import Button from '../components/ui/Button.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import { getHomeSection } from '../lib/content';
+
+const page = await getHomeSection('auditPage');
+const f = page.fields;
+const inputs = [
+  { name: 'name', type: 'text', autocomplete: 'name', required: true, ...f.name },
+  { name: 'email', type: 'email', autocomplete: 'email', required: true, ...f.email },
+  { name: 'website', type: 'text', autocomplete: 'url', required: true, ...f.website },
+  { name: 'sell', type: 'text', autocomplete: 'off', required: false, ...f.sell },
+  { name: 'goal', type: 'text', autocomplete: 'off', required: false, ...f.goal },
+];
+---
+
+<Base
+  title="Free website audit — Emon Arefin"
+  description="Get a free video review of your studio’s website: three things that cost you bookings, and how to fix them."
+>
+  <Nav />
+  <main>
+    <section class="audit" aria-labelledby="audit-title">
+      <div class="container container--narrow audit__inner">
+        <div class="audit__text">
+          {(page.tag || page.label) && <div class="audit__in audit__in--1"><HeroBadge tag={page.tag} label={page.label} /></div>}
+          <h1 id="audit-title" class="audit__title audit__in audit__in--2">{page.title}</h1>
+          {page.subtitle && <p class="audit__sub audit__in audit__in--3">{page.subtitle}</p>}
+          {
+            page.points.length > 0 && (
+              <ul class="audit__points audit__in audit__in--4" role="list">
+                {page.points.map((p) => (
+                  <li class="audit__point">
+                    <svg class="audit__check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                      <circle cx="9" cy="9" r="9" />
+                      <path d="M5.5 9.2L7.8 11.5L12.5 6.6" />
+                    </svg>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+
+        <div class="audit__card audit__in audit__in--3" data-audit>
+          <form
+            class="audit__form"
+            name="audit"
+            method="POST"
+            action="/audit/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            aria-labelledby="audit-form-title"
+          >
+            <input type="hidden" name="form-name" value="audit" />
+            <p class="audit__hp" aria-hidden="true">
+              <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+            {page.formTitle && <h2 id="audit-form-title" class="audit__form-title">{page.formTitle}</h2>}
+            {
+              inputs.map((i) => (
+                <div class="audit__field">
+                  <label class="audit__label" for={`audit-${i.name}`}>{i.label}</label>
+                  <input
+                    class="audit__input"
+                    id={`audit-${i.name}`}
+                    name={i.name}
+                    type={i.type}
+                    placeholder={i.placeholder || undefined}
+                    autocomplete={i.autocomplete}
+                    required={i.required}
+                  />
+                </div>
+              ))
+            }
+            <Button label={page.buttonLabel} variant="photo" type="submit" />
+            {page.note && <p class="audit__note">{page.note}</p>}
+            <p class="audit__error" role="alert" hidden data-error>Something went wrong. Please try again, or email me.</p>
+          </form>
+          <div class="audit__done" hidden data-done tabindex="-1">
+            {page.successTitle && <h2 class="audit__form-title">{page.successTitle}</h2>}
+            {page.successText && <p class="audit__done-text">{page.successText}</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+    <Testimonials />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Send the audit request in the background (Netlify Forms accepts a URL-encoded POST to any page),
+  // then show the thank-you message in place of the form.
+  const box = document.querySelector<HTMLElement>('[data-audit]');
+  const form = box?.querySelector('form');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const done = box!.querySelector<HTMLElement>('[data-done]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    error.hidden = true;
+    if (button) button.disabled = true;
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      error.hidden = false;
+      if (button) button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  /* Figma: 160 top (nav 85 + 75), 120 bottom; text | 64 | 500px card. */
+  .audit { padding: calc(64px + 48px) 0 24px; }
+  .audit__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .audit__text { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+  .audit__title {
+    max-width: 540px;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .audit__sub {
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .audit__points { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 8px 0 0; }
+  .audit__point {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+  .audit__check { flex: none; margin-top: 2.5px; }
+  .audit__check circle { fill: var(--bg-tertiary); }
+  .audit__check path {
+    fill: none;
+    stroke: var(--text-primary);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Form card */
+  .audit__card { padding: 24px; background: var(--bg-secondary); }
+  .audit__form,
+  .audit__done { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .audit__form[hidden],
+  .audit__done[hidden] { display: none; }
+  .audit__done:focus { outline: none; }
+  .audit__form-title {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .audit__field { align-self: stretch; display: flex; flex-direction: column; gap: 8px; }
+  .audit__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-primary); }
+  .audit__input {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: var(--border-width, 1px) solid var(--border-primary);
+    border-radius: 0;
+    transition: border-color 200ms ease;
+  }
+  .audit__input::placeholder { color: var(--text-muted); opacity: 1; }
+  .audit__input:focus { outline: none; border-color: var(--text-primary); }
+  .audit__input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 0; }
+  .audit__note { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+  .audit__error { font-size: 14px; line-height: 20px; color: var(--text-accent); }
+  .audit__done-text { font-size: 16px; line-height: 25px; color: var(--text-secondary); }
+  .audit__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .audit__in { animation: audit-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .audit__in--1 { animation-delay: 0.1s; }
+  .audit__in--2 { animation-delay: 0.17s; }
+  .audit__in--3 { animation-delay: 0.24s; }
+  .audit__in--4 { animation-delay: 0.31s; }
+  @keyframes audit-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 768px) {
+    .audit__title { font-size: 44px; line-height: 52px; }
+    .audit__card { padding: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .audit { padding: calc(85px + 75px) 0 120px; }
+    .audit__inner { flex-direction: row; align-items: center; gap: 64px; }
+    .audit__text { flex: 1; gap: 20px; }
+    .audit__title { font-size: 52px; line-height: 60px; }
+    .audit__sub { font-size: 18px; line-height: 27px; }
+    .audit__card { flex: none; width: 500px; }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+/**
+ * Services hero — Figma "Services — /services" → Hero (693:32634). Centred: badge, 56/64 title (max 860),
+ * 18/27 grey subtitle (max 640); 20 apart. 160 top, 120 bottom. Copy: Keystatic → Services page → Hero.
+ */
+import HeroBadge from '../ui/HeroBadge.astro';
+import { getHomeSection } from '../../lib/content';
+
+const hero = await getHomeSection('servicesHero');
+---
+
+<section class="shero" aria-labelledby="shero-title">
+  <div class="container shero__inner">
+    {(hero.tag || hero.label) && <div class="shero__in shero__in--1"><HeroBadge tag={hero.tag} label={hero.label} /></div>}
+    <h1 id="shero-title" class="shero__title shero__in shero__in--2">{hero.title}</h1>
+    {hero.subtitle && <p class="shero__sub shero__in shero__in--3">{hero.subtitle}</p>}
+  </div>
+</section>
+
+<style>
+  .shero { padding: calc(64px + 48px) 0 56px; }
+  .shero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .shero__title {
+    max-width: 860px;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .shero__sub {
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .shero__in { animation: shero-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .shero__in--1 { animation-delay: 0.1s; }
+  .shero__in--2 { animation-delay: 0.17s; }
+  .shero__in--3 { animation-delay: 0.24s; }
+  @keyframes shero-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (min-width: 768px) {
+    .shero__title { font-size: 44px; line-height: 52px; }
+  }
+  @media (min-width: 1024px) {
+    .shero { padding: calc(85px + 75px) 0 120px; }
+    .shero__inner { gap: 20px; }
+    .shero__title { font-size: 56px; line-height: 64px; }
+    .shero__sub { font-size: 18px; line-height: 27px; }
+  }
+</style>

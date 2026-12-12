@@ -1,0 +1,27 @@
+tag: LEGAL
+label: PRIVACY POLICY
+title: Privacy policy
+updated: 'Last updated: [date]'
+sections:
+  - heading: The short version
+    body: >-
+      I collect only what I need to reply to you and run this site. I never sell
+      your data.
+  - heading: What I collect
+    body: >-
+      When you book a call or send a form: your name, email, website and any
+      notes you write. When you visit: anonymous analytics, like which pages are
+      viewed. [Confirm the tools you use.]
+  - heading: How I use it
+    body: >-
+      To reply to you, prepare for our call, and improve this website. Nothing
+      else.
+  - heading: Tools I use
+    body: >-
+      Cal.com for booking calls, [analytics tool] for visits, and [hosting
+      provider] to run the site. Each has its own privacy policy.
+  - heading: Your rights
+    body: >-
+      You can ask me to show, correct or delete anything I hold about you. Email
+      me and I’ll do it within 30 days.
+contactHeading: Contact

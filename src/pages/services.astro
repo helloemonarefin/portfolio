@@ -1,0 +1,34 @@
+---
+/**
+ * Services — /services. Figma "Agency Approach" → "Services — /services" (693:32632).
+ * Hero · Service cards · How it works · Testimonials · Book a call · Footer.
+ * Copy: Keystatic → Services page. How it works, Testimonials, Book a call: the Home entries.
+ * Entry point: footer → Services → "All services".
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import ServicesHero from '../components/services/ServicesHero.astro';
+import ServiceCards from '../components/services/ServiceCards.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import BookCall from '../components/home/BookCall.astro';
+import { getSettings } from '../lib/content';
+
+const settings = await getSettings();
+---
+
+<Base
+  title="Services — Websites for studios by Emon Arefin"
+  description="Website design, redesign, migration and conversion improvement for PPF and detailing studios."
+>
+  <Nav />
+  <main>
+    <ServicesHero />
+    <ServiceCards />
+    <HowItWorks />
+    <Testimonials />
+    <BookCall calLink={settings.calLink} />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,39 @@
+---
+/** Guide thumbnail (cropped to fill its box; grey box when there is no image). Used on the Resources page. */
+import { Image } from 'astro:assets';
+import type { Guide } from '../../lib/content';
+
+interface Props {
+  guide: Guide;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+const { guide, sizes, class: className, eager = false } = Astro.props;
+const img = guide.data.thumbnail;
+---
+
+<div class:list={['gthumb', className]}>
+  {
+    img && (
+      <Image
+        src={img}
+        alt=""
+        widths={[390, 560, 780, 1120]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    )
+  }
+</div>
+
+<style>
+  .gthumb { position: relative; overflow: hidden; background: var(--bg-tertiary); }
+  .gthumb :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

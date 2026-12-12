@@ -19,6 +19,7 @@ industries:
   heading: Services
   items:
     - label: All services
+      url: /services
     - label: Website design
     - label: Website redesign
     - label: Website migration
@@ -26,6 +27,7 @@ industries:
     - label: PPF studio websites
       url: /ppf-studios
     - label: Free website audit
+      url: /audit
 aiSummary:
   - name: ChatGPT
     icon: ../../assets/brand/ai/aiSummary/0/icon.svg

@@ -1,7 +1,7 @@
 ---
 /**
  * FAQ — Figma "Agency Approach" → 6 · FAQ (2026-12-12).
- * Desktop: heading top-left with the "Can't find your answer?" card at the bottom-left, the question
+ * Desktop: heading top-left with the "Can't find your answer?" card right under it (40 below), the question
  * list on the right. Phone: heading, questions, card. Each question is a native <details>
  * (keyboard + screen reader friendly); the first one starts open. The + turns into × when open.
  * Copy: Keystatic → Home page → FAQ. WhatsApp box (ContactLinks): Settings.
@@ -75,12 +75,12 @@ const faq = await getHomeSection(section);
       grid-template-areas: 'head list' 'card list';
       justify-content: space-between;
       column-gap: 48px;
-      row-gap: 48px;
+      row-gap: 40px; /* card sits 40 below the heading (Figma 693:31578, 2026-12-12) */
     }
   }
   .faq__head { grid-area: head; }
   .faq__list { grid-area: list; display: flex; flex-direction: column; gap: 12px; }
-  .faq__card { grid-area: card; align-self: end; }
+  .faq__card { grid-area: card; align-self: start; }
 
   /* Question rows */
   .faq__item {

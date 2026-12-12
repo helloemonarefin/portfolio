@@ -309,6 +309,83 @@ const notFoundPage = defineCollection({
   }),
 });
 
+// ─── Privacy page (/privacy) — Figma 693:32218 ──────────────────────────────
+const privacyPage = defineCollection({
+  loader: glob({ pattern: 'privacy.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    tag: optionalText,
+    label: optionalText,
+    title: z.string(),
+    updated: optionalText,
+    sections: z.array(z.object({ heading: z.string(), body: optionalText })).default([]),
+    contactHeading: optionalText,
+  }),
+});
+
+// ─── Services page (/services) — Figma 693:32632 ────────────────────────────
+const servicesHero = defineCollection({
+  loader: glob({ pattern: 'hero.yaml', base: './src/content/services' }),
+  schema: z.object({ tag: optionalText, label: optionalText, title: z.string(), subtitle: optionalText }),
+});
+const servicesCards = defineCollection({
+  loader: glob({ pattern: 'cards.yaml', base: './src/content/services' }),
+  schema: z.object({
+    linkLabel: z.string().nullish().transform((v) => v || 'Learn more →'),
+    items: z.array(z.object({ title: z.string(), text: optionalText, url: optionalLink })).default([]),
+  }),
+});
+
+// ─── Free audit page (/audit) — Figma 693:32477 ─────────────────────────────
+const field = z.object({ label: z.string(), placeholder: optionalText });
+const auditPage = defineCollection({
+  loader: glob({ pattern: 'audit.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    tag: optionalText,
+    label: optionalText,
+    title: z.string(),
+    subtitle: optionalText,
+    points: z.array(z.string()).default([]),
+    formTitle: optionalText,
+    fields: z.object({ name: field, email: field, website: field, sell: field, goal: field }),
+    buttonLabel: z.string().nullish().transform((v) => v || 'Send my free audit'),
+    note: optionalText,
+    successTitle: optionalText,
+    successText: optionalText,
+  }),
+});
+
+// ─── Resources page (/resources) — Figma 693:32532 ──────────────────────────
+const resourcesPage = defineCollection({
+  loader: glob({ pattern: 'page.yaml', base: './src/content/resources' }),
+  schema: z.object({
+    tag: optionalText,
+    label: optionalText,
+    title: z.string(),
+    subtitle: optionalText,
+    filters: z.array(z.string()).default([]),
+    readLabel: z.string().nullish().transform((v) => v || 'Read guide →'),
+    ctaTitle: optionalText,
+    ctaText: optionalText,
+    ctaLabel: optionalText,
+    ctaUrl: optionalLink,
+  }),
+});
+const guides = defineCollection({
+  loader: glob({ pattern: '*/index.yaml', base: './src/content/guides', generateId: folderId }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      category: optionalText,
+      readTime: optionalText,
+      excerpt: optionalText,
+      thumbnail: image().nullish(),
+      featured: z.boolean().default(false),
+      url: optionalLink,
+      order: z.number().int().nullish().transform((v) => v ?? 0),
+      draft: z.boolean().default(false),
+    }),
+});
+
 // ─── Testimonials (collection) — slider + pricing mini quotes ───────────────
 const testimonials = defineCollection({
   loader: glob({ pattern: '*/index.yaml', base: './src/content/testimonials', generateId: folderId }),
@@ -397,4 +474,5 @@ export const collections = {
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
   workHero, aboutHero, aboutStats, aboutTimeline, aboutLens, thanksPage, notFoundPage,
+  privacyPage, servicesHero, servicesCards, auditPage, resourcesPage, guides,
 };

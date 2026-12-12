@@ -133,7 +133,11 @@ export default config({
       'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
       'Work page': ['workHero'],
       'About page': ['aboutHero', 'aboutStats', 'aboutTimeline', 'aboutLens'],
+      'Services page': ['servicesHero', 'servicesCards'],
+      'Free audit page': ['auditPage'],
+      'Resources page': ['resourcesPage', 'guides'],
       'Thank you page': ['thanksPage'],
+      'Privacy page': ['privacyPage'],
       '404 page': ['notFoundPage'],
       'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
       Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
@@ -620,6 +624,146 @@ export default config({
         eyebrow: fields.text({ label: 'Small label', description: 'e.g. "PHOTOGRAPHY"' }),
         title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
         subtitle: fields.text({ label: 'Subheading', multiline: true, description: 'The photos themselves: Content → Photos.' }),
+      },
+    }),
+
+    // ─── Services page (/services) — Figma 693:32632. How it works, Testimonials, Book a call = Home entries.
+    servicesHero: singleton({
+      label: 'Hero',
+      path: 'src/content/services/hero',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "SERVICES"' }),
+        label: fields.text({ label: 'Badge — grey part (optional)' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+      },
+    }),
+    servicesCards: singleton({
+      label: 'Service cards',
+      path: 'src/content/services/cards',
+      format: { data: 'yaml' },
+      schema: {
+        linkLabel: fields.text({ label: 'Link text on each card', description: 'e.g. "Learn more →"' }),
+        items: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Service', validation: { isRequired: true } }),
+            text: fields.text({ label: 'Description', multiline: true }),
+            url: fields.text({ label: 'Link (optional)', description: 'The service’s page, e.g. /services/website-design. Empty = no "Learn more" link (until the page exists).' }),
+          }),
+          { label: 'Cards (numbered 01, 02… in this order)', itemLabel: (props) => props.fields.title.value || 'Service' },
+        ),
+      },
+    }),
+
+    // ─── Free audit page (/audit) — Figma 693:32477. Requests arrive in Netlify → Forms ("audit").
+    auditPage: singleton({
+      label: 'Free audit page',
+      path: 'src/content/pages/audit',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "FREE"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "WEBSITE AUDIT"' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        points: fields.array(fields.text({ label: 'Point' }), { label: 'What they get (check list)', itemLabel: (props) => props.value || 'Point' }),
+        formTitle: fields.text({ label: 'Form title', description: 'e.g. "Request your audit"' }),
+        fields: fields.object(
+          {
+            name: fields.object(
+              { label: fields.text({ label: 'Label', validation: { isRequired: true } }), placeholder: fields.text({ label: 'Example text (grey)' }) },
+              { label: 'Your name' },
+            ),
+            email: fields.object(
+              { label: fields.text({ label: 'Label', validation: { isRequired: true } }), placeholder: fields.text({ label: 'Example text (grey)' }) },
+              { label: 'Email' },
+            ),
+            website: fields.object(
+              { label: fields.text({ label: 'Label', validation: { isRequired: true } }), placeholder: fields.text({ label: 'Example text (grey)' }) },
+              { label: 'Website' },
+            ),
+            sell: fields.object(
+              { label: fields.text({ label: 'Label', validation: { isRequired: true } }), placeholder: fields.text({ label: 'Example text (grey)' }) },
+              { label: 'What do you sell?' },
+            ),
+            goal: fields.object(
+              { label: fields.text({ label: 'Label', validation: { isRequired: true } }), placeholder: fields.text({ label: 'Example text (grey)' }) },
+              { label: 'What do you want more of?' },
+            ),
+          },
+          { label: 'Form fields', description: 'Labels and grey example text. Name, email and website are required.' },
+        ),
+        buttonLabel: fields.text({ label: 'Button label', description: 'e.g. "Send my free audit"' }),
+        note: fields.text({ label: 'Small note under the button' }),
+        successTitle: fields.text({ label: 'After sending — title', description: 'Replaces the form once it is sent.' }),
+        successText: fields.text({ label: 'After sending — text', multiline: true }),
+      },
+    }),
+
+    // ─── Resources page (/resources) — Figma 693:32532. Guides: the collection below.
+    resourcesPage: singleton({
+      label: 'Page',
+      path: 'src/content/resources/page',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "RESOURCES"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "GUIDES FOR STUDIO OWNERS"' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        filters: fields.array(fields.text({ label: 'Category' }), {
+          label: 'Filter buttons (after "All")',
+          description: 'Each must match a guide’s Category exactly. Guides in other categories only show under "All".',
+          itemLabel: (props) => props.value || 'Category',
+        }),
+        readLabel: fields.text({ label: 'Link text on the featured guide', description: 'e.g. "Read guide →"' }),
+        ctaTitle: fields.text({ label: 'Bottom box — title' }),
+        ctaText: fields.text({ label: 'Bottom box — text', multiline: true }),
+        ctaLabel: fields.text({ label: 'Bottom box — button label', description: 'e.g. "Get a free audit"' }),
+        ctaUrl: fields.text({ label: 'Bottom box — button link', description: 'e.g. /audit' }),
+      },
+    }),
+    guides: collection({
+      label: 'Guides',
+      slugField: 'title',
+      path: 'src/content/guides/*/',
+      format: { data: 'yaml' },
+      columns: ['title', 'category', 'order'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
+        category: fields.text({ label: 'Category', description: 'e.g. "Pricing". Matches a filter button on the Resources page.' }),
+        readTime: fields.text({ label: 'Reading time', description: 'e.g. "5 min read"' }),
+        excerpt: fields.text({ label: 'Short summary', multiline: true, description: 'Shown on the featured guide.' }),
+        thumbnail: fields.image({
+          label: 'Thumbnail',
+          description: 'Landscape works best (shown at 384 × 220, or 560 × 360 when featured).',
+          directory: 'src/assets/guides',
+          publicPath: '../../../assets/guides/',
+        }),
+        featured: fields.checkbox({ label: 'Featured', description: 'Shown big at the top. Tick only one.', defaultValue: false }),
+        url: fields.text({ label: 'Link (optional)', description: 'The guide’s page (/resources/…) or a full address. Empty = not clickable yet.' }),
+        order: fields.integer({ label: 'Order', description: 'Lowest first.', defaultValue: 0 }),
+        draft: fields.checkbox({ label: 'Hidden', defaultValue: false }),
+      },
+    }),
+
+    // ─── Privacy page (/privacy) — Figma 693:32218.
+    privacyPage: singleton({
+      label: 'Privacy page',
+      path: 'src/content/pages/privacy',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "LEGAL"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "PRIVACY POLICY"' }),
+        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+        updated: fields.text({ label: 'Last updated line', description: 'e.g. "Last updated: 12 December 2026"' }),
+        sections: fields.array(
+          fields.object({
+            heading: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+            body: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Sections', itemLabel: (props) => props.fields.heading.value || 'Section' },
+        ),
+        contactHeading: fields.text({ label: 'Contact heading', description: 'Shown above the email + WhatsApp boxes (from Settings). Empty = no contact block.' }),
       },
     }),
 

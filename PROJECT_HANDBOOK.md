@@ -196,7 +196,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 ### A6.3 Sections (Home, top to bottom; `src/pages/index.astro`)
 1. **Nav:**
    - Sticky; frosted once scrolled; 1px bottom border.
-   - Links Home (/) · Work (**/work** page) · Pricing (/#pricing) · About (/about), plus a "Book a free call" dark button (/#book).
+   - Links Home (/) · Work (**/work** page) · Pricing (/#pricing) · About (/about), plus (desktop) a 36px WhatsApp box and the "Book a free call" dark button (opens the booking modal).
    - Phone: menu that unrolls, links, button, social boxes.
 2. **Hero:**
    - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; 2 columns on phone; each cell can link to the client's site — Keystatic → Hero → Website link).
@@ -217,7 +217,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
    - Then the "Not sure yet" box with the photo button.
 8. **FAQ:**
    - Native `<details>` (first one open, + turns into ×, smooth height).
-   - Card bottom-left: photo, title, text, then a row: dark Primary "Book a Free Call" + the WhatsApp box (`ContactLinks only="whatsapp"`), 12 apart (Figma 695:31403).
+   - Card right under the heading (40 below, Figma 2026-12-12): photo, title, text, then a row: dark Primary "Book a Free Call" + the WhatsApp box (`ContactLinks only="whatsapp"`), 12 apart (Figma 695:31403).
 9. **Book a call** (also inside the booking modal, see below):
    - Left: eyebrow + title + red detail tags. Right: ContactLinks.
    - Below: the Cal.com month view, lazy-loaded when the section is near.
@@ -256,6 +256,14 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 **/thank-you** (Figma `693:32180`): centred 720 column: check icon (`src/assets/brand/booked.svg`), badge, title, intro + email (Settings), 3 numbered cards, grey "What happens on the call" box, button. noindex, not in the sitemap. Reached after a Cal.com booking.
 
 **404** (`src/pages/404.astro`, Figma `693:32206`): badge, big "404" (222px), title, text, "Back to home" + "See the work".
+
+**/privacy** (Figma `693:32218`): 720 column, badge + title + "Last updated", sections (heading + text), Contact (ContactLinks). Copy still has Figma's [placeholders] for Emon to fill.
+
+**/services** (Figma `693:32632`): `services/ServicesHero` (centred) + `ServiceCards` (2 columns, numbered; "Learn more" only when a card has a link), then Home How it works, Testimonials, Book a call.
+
+**/audit** (Figma `693:32477`): text + check list left, grey form card right (Netlify Form `audit`: name, email, website required; sell, goal optional; honeypot). JS posts it in the background and swaps in the success message. **Netlify → Forms → form detection must be enabled** for submissions to arrive. Then Home Testimonials.
+
+**/resources** (Figma `693:32532`): hero with filter pills, featured guide, 3-column guide grid, "Want a review?" box (photo button → /audit). Guides = `guides` collection (`getGuides()`), thumbnails in `src/assets/guides/<slug>/`. Guide pages don't exist yet (empty link = not clickable).
 
 **Project Modal:** width ~87vw on desktop, gallery 799 | details 372. Contents:
 - slideshow + draggable thumbnail strip;
@@ -313,6 +321,7 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
+| **Services page** · **Free audit page** · **Resources page** (Page + Guides) · **Privacy page** | | `src/content/services/{hero,cards}.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
 | **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
@@ -394,10 +403,12 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, styleguide.astro (private reference, noindex, not linked)
-src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
+src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, services.astro, audit.astro, resources.astro, styleguide.astro (private reference, noindex, not linked)
+src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, WhatsAppIcon, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall, BookHead, CalEmbed, BookModal
 src/components/work/    WorkHero
+src/components/services/ ServicesHero, ServiceCards
+src/components/resources/ GuideThumb
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutHero, AboutStats, AboutTimeline, AboutLens
 src/components/layout/  Nav, Footer
@@ -421,14 +432,15 @@ netlify.toml            build command, NODE_VERSION 24
   5. **Link it from an entry point** (nav, or the footer Services item in Settings → `industries`, which accepts paths like `/page`). If none fits, ask Emon.
   6. `npm run build`, screenshot desktop 1440 + phone 390, update CLAUDE.md log + this file, commit.
 - **Built 2026-12-12 (this round):** booking modal, FAQ card buttons, About, Thank you, 404 (committed locally, not pushed).
-- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): Privacy `693:32218` · Services overview `693:32632` · Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Free audit `693:32477` · Resources `693:32532` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
+- **Also built 2026-12-12:** Privacy, Services, Free audit, Resources; FAQ card position; nav WhatsApp box.
+- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
 ## C6. Open questions for Emon
 1. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
 2. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
-3. Footer "Resources", the Services items, and Privacy Policy / Terms have no pages yet (plain text). Where should they link?
+3. Footer Services items Website design / redesign / migration / Conversion improvement and "Terms & Conditions" still have no pages (plain text).
 4. Testimonial dots: one per card (9). Figma showed 3.
 5. Leftovers from earlier: pricing badge pill radius (now moot with sharp corners?), Leadwise project details.
 10. Cal.com → /thank-you redirect uses the embed's booking event; it can't be tested without a real booking. Alternatively set the redirect in the Cal.com event settings.
@@ -436,3 +448,5 @@ netlify.toml            build command, NODE_VERSION 24
 7. Nav + footer "Work" now open /work (they used to scroll to #work on Home). Emon hasn't objected; confirm if it comes up.
 8. Rubik and Sertec logos have no website link yet (Keystatic → Home page → Hero).
 9. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not done yet; Emon hasn't answered.
+11. Privacy page still shows Figma's placeholders: [date], [analytics tool], [hosting provider] (Netlify), [Confirm the tools you use.].
+12. Audit form: enable form detection in Netlify (Forms) and set up email notifications there. The success message after sending is Claude's copy (editable).

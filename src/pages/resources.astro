@@ -1,0 +1,270 @@
+---
+/**
+ * Resources — /resources. Figma "Agency Approach" → "Resources — /resources" (693:32532).
+ * Hero (badge, 56/64 title, subtitle, category filter buttons) · featured guide (grey card, 560 × 360 image)
+ * · guide grid (3 columns, 24 / 48 apart) · "Want a review?" box with the photo button · footer.
+ * Filters: "All" + the categories listed in Keystatic that at least one guide uses (no empty results).
+ * Copy: Keystatic → Resources page (Page + Guides). Entry point: footer "Resources".
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import HeroBadge from '../components/ui/HeroBadge.astro';
+import Button from '../components/ui/Button.astro';
+import GuideThumb from '../components/resources/GuideThumb.astro';
+import { getGuides, getHomeSection } from '../lib/content';
+
+const page = await getHomeSection('resourcesPage');
+const guides = await getGuides();
+const featured = guides.find((g) => g.data.featured);
+const rest = guides.filter((g) => g !== featured);
+const used = new Set(guides.map((g) => g.data.category));
+const filters = page.filters.filter((c) => used.has(c));
+const meta = (g: (typeof guides)[number], prefix?: string) =>
+  [prefix, g.data.category, g.data.readTime].filter(Boolean).join(' · ');
+---
+
+<Base
+  title="Resources — Guides for PPF and detailing studio owners"
+  description="Plain answers on websites, pricing and getting found, written for PPF and detailing studio owners."
+>
+  <Nav />
+  <main>
+    <section class="rhero" aria-labelledby="rhero-title">
+      <div class="container container--narrow rhero__inner">
+        {(page.tag || page.label) && <div class="rhero__in rhero__in--1"><HeroBadge tag={page.tag} label={page.label} /></div>}
+        <h1 id="rhero-title" class="rhero__title rhero__in rhero__in--2">{page.title}</h1>
+        {page.subtitle && <p class="rhero__sub rhero__in rhero__in--3">{page.subtitle}</p>}
+        {
+          filters.length > 0 && (
+            <div class="rhero__filters rhero__in rhero__in--4" role="group" aria-label="Filter guides" data-guide-filters>
+              <button class="pill" type="button" aria-pressed="true" data-filter="">All</button>
+              {filters.map((c) => (
+                <button class="pill" type="button" aria-pressed="false" data-filter={c}>{c}</button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      featured && (
+        <section class="feat" aria-label="Featured guide" data-guide={featured.data.category}>
+          <div class="container container--narrow">
+            {(() => {
+              const Tag = featured.data.url ? 'a' : 'div';
+              return (
+                <Tag class:list={['feat__card', { 'feat__card--link': featured.data.url }]} {...(featured.data.url ? { href: featured.data.url } : {})} data-reveal>
+                  <GuideThumb guide={featured} class="feat__thumb" sizes="(min-width: 1024px) 560px, 100vw" eager />
+                  <div class="feat__text">
+                    <p class="guide__meta">{meta(featured, 'Featured')}</p>
+                    <h2 class="feat__title">{featured.data.title}</h2>
+                    {featured.data.excerpt && <p class="feat__excerpt">{featured.data.excerpt}</p>}
+                    {featured.data.url && <span class="feat__more">{page.readLabel}</span>}
+                  </div>
+                </Tag>
+              );
+            })()}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      rest.length > 0 && (
+        <section class="guides" aria-label="All guides">
+          <div class="container container--narrow">
+            <ul class="guides__grid" role="list">
+              {rest.map((g) => {
+                const Tag = g.data.url ? 'a' : 'div';
+                return (
+                  <li data-guide={g.data.category} data-reveal>
+                    <Tag class:list={['guide', { 'guide--link': g.data.url }]} {...(g.data.url ? { href: g.data.url } : {})}>
+                      <GuideThumb guide={g} class="guide__thumb" sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
+                      <p class="guide__meta">{meta(g)}</p>
+                      <h2 class="guide__title">{g.data.title}</h2>
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      (page.ctaTitle || page.ctaText) && (
+        <section class="rcta" aria-label="Free audit">
+          <div class="container container--narrow">
+            <div class="rcta__box" data-reveal>
+              <div class="rcta__text">
+                {page.ctaTitle && <h2 class="rcta__title">{page.ctaTitle}</h2>}
+                {page.ctaText && <p class="rcta__sub">{page.ctaText}</p>}
+              </div>
+              {page.ctaLabel && page.ctaUrl && <Button label={page.ctaLabel} variant="photo" href={page.ctaUrl} />}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Category filter: show only the guides (and featured guide) in the chosen category; "All" shows everything.
+  const bar = document.querySelector<HTMLElement>('[data-guide-filters]');
+  bar?.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-filter]');
+    if (!btn) return;
+    const cat = btn.dataset.filter!;
+    bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll<HTMLElement>('[data-guide]').forEach((el) => {
+      el.hidden = !!cat && el.dataset.guide !== cat;
+    });
+  });
+</script>
+
+<style>
+  /* Hero — Figma: 160 top (nav 85 + 75), 120 bottom; items 20 apart. */
+  .rhero { padding: calc(64px + 48px) 0 48px; }
+  .rhero__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .rhero__title {
+    max-width: 820px;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .rhero__sub {
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .rhero__filters { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+  /* Filter pill (Figma "Home / Filter pill"): grey, 14/20, padding 7/14; selected = dark. */
+  .pill {
+    padding: 7px 14px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border-radius: 0;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  .pill[aria-pressed='true'] { background: var(--text-primary); color: var(--text-inverse); }
+  @media (hover: hover) and (pointer: fine) {
+    .pill[aria-pressed='false']:hover { background: var(--bg-tertiary); }
+  }
+  .rhero__in { animation: rhero-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .rhero__in--1 { animation-delay: 0.1s; }
+  .rhero__in--2 { animation-delay: 0.17s; }
+  .rhero__in--3 { animation-delay: 0.24s; }
+  .rhero__in--4 { animation-delay: 0.31s; }
+  @keyframes rhero-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Featured guide — grey card, padding 24 / 40 / 24 / 24, image 560 × 360, 48 gap. 64 below. */
+  .feat { padding-bottom: 40px; }
+  .feat[hidden] { display: none; }
+  .feat__card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 16px 24px;
+    background: var(--bg-secondary);
+    color: inherit;
+    text-decoration: none;
+  }
+  .feat :global(.feat__thumb) { aspect-ratio: 560 / 360; }
+  .feat__text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+  .feat__title {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+  }
+  .feat__excerpt { font-size: 16px; line-height: 25px; color: var(--text-secondary); }
+  .feat__more { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text-primary); }
+
+  /* Guide grid — 3 columns, 24 apart, rows 48 apart; image 220 tall. 96 below. */
+  .guides { padding-bottom: 72px; }
+  .guides__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 16px;
+    margin: 0;
+    padding: 0;
+  }
+  .guides__grid > li[hidden] { display: none; }
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .guide :global(.guide__thumb) { aspect-ratio: 384 / 220; }
+  .guide__meta { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+  .guide__title {
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .guide--link :global(img),
+  .feat__card--link :global(img) { transition: scale 600ms cubic-bezier(.22, 1, .36, 1); }
+  @media (hover: hover) and (pointer: fine) {
+    .guide--link:hover :global(img),
+    .feat__card--link:hover :global(img) { scale: 1.04; }
+  }
+
+  /* "Want a review?" box — grey, padding 28 / 32, text left, photo button right. 120 below. */
+  .rcta { padding-bottom: 72px; }
+  .rcta__box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: var(--bg-secondary);
+  }
+  .rcta__text { display: flex; flex-direction: column; gap: 6px; }
+  .rcta__title { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-primary); }
+  .rcta__sub { font-size: 15px; line-height: 23px; color: var(--text-secondary); }
+
+  @media (min-width: 768px) {
+    .rhero__title { font-size: 44px; line-height: 52px; }
+    .guides__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  }
+  @media (min-width: 1024px) {
+    .rhero { padding: calc(85px + 75px) 0 120px; }
+    .rhero__inner { gap: 20px; }
+    .rhero__title { font-size: 56px; line-height: 64px; }
+    .rhero__sub { font-size: 18px; line-height: 27px; }
+
+    .feat { padding-bottom: 64px; }
+    .feat__card { flex-direction: row; align-items: center; gap: 48px; padding: 24px 40px 24px 24px; }
+    .feat :global(.feat__thumb) { flex: none; width: min(560px, 50%); aspect-ratio: auto; height: 360px; }
+    .feat__text { flex: 1; }
+    .feat__title { font-size: 36px; line-height: 44px; }
+
+    .guides { padding-bottom: 96px; }
+    .guides__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+    .guide :global(.guide__thumb) { aspect-ratio: auto; height: 220px; }
+    .guide__title { font-size: 19px; line-height: 26px; }
+
+    .rcta { padding-bottom: 120px; }
+    .rcta__box { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 32px; }
+  }
+</style>

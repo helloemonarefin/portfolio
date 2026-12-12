@@ -12,6 +12,7 @@ import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
 import RollText from '../ui/RollText.astro';
 import Icon from '../ui/Icon.astro';
+import WhatsAppIcon from '../ui/WhatsAppIcon.astro';
 import { getSettings } from '../../lib/content';
 
 interface Props {
@@ -26,7 +27,10 @@ const links = [
   { label: 'About', href: '/about' },
 ] as { label: string; href: string; count?: string }[]; // order + no Works count: Emon, 2026-11-22
 // Keystatic → Settings → Social links (the ones ticked "Show in the mobile menu").
-const socialLinks = (await getSettings()).socialLinks.filter((l) => l.showInMenu).map((l) => ({ label: l.label, href: l.url }));
+const settings = await getSettings();
+// WhatsApp box left of "Book a free call" (Figma Nav, 2026-12-12). Number: Keystatic → Settings; empty = no box.
+const whatsapp = settings.whatsapp?.replace(/\D/g, '');
+const socialLinks = settings.socialLinks.filter((l) => l.showInMenu).map((l) => ({ label: l.label, href: l.url }));
 // Equal boxes in one row (up to 4 per row); phones under 390px: 2 per row.
 const socialCols = Math.min(Math.max(socialLinks.length, 1), 4);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -52,6 +56,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
 
     <div class="nav__actions">
+      {
+        whatsapp && (
+          <a class="nav__wa" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp (opens in a new tab)">
+            <WhatsAppIcon />
+          </a>
+        )
+      }
       <Button label="Book a free call" size="sm" href="/#book" />
     </div>
 
@@ -363,8 +374,22 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     .nav__menu,
     .nav__panel { display: none; }
     .nav__links,
-    .nav__actions { display: flex; }
+    .nav__actions { display: flex; align-items: center; gap: 10px; }
     .nav__actions { justify-content: flex-end; }
+    /* WhatsApp box: 36 × 36, grey fill, 1px border, 16px icon (Figma Nav → Home/Contact/WhatsApp). */
+    .nav__wa {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: var(--bg-secondary);
+      border: var(--border-width, 1px) solid var(--border-primary);
+      transition: background-color 200ms ease;
+    }
+    .nav__wa:focus-visible { background: var(--bg-tertiary); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav__wa:hover { background: var(--bg-tertiary); }
+    }
 
     .nav__links ul {
       display: flex;

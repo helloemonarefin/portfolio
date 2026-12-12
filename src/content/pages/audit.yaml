@@ -1,0 +1,32 @@
+tag: FREE
+label: WEBSITE AUDIT
+title: Get a free video review of your studio’s website.
+subtitle: >-
+  In a short video, I show you three things that cost you bookings, and how to
+  fix them. No call and no pitch.
+points:
+  - A 5-minute screen recording of your site
+  - Three fixes, in order of impact
+  - Yours to keep, whether we work together or not
+formTitle: Request your audit
+fields:
+  name:
+    label: Your name
+    placeholder: Jane Smith
+  email:
+    label: Email
+    placeholder: jane@yourstudio.com
+  website:
+    label: Website
+    placeholder: yourstudio.com
+  sell:
+    label: What do you sell?
+    placeholder: PPF, ceramic coating, tint…
+  goal:
+    label: What do you want more of?
+    placeholder: e.g. full-body PPF bookings
+buttonLabel: Send my free audit
+note: I reply within 48 hours. No spam, ever.
+successTitle: Got it. Your audit is on its way.
+successText: >-
+  I’ll record a short video of your site and email it to you within 48 hours.

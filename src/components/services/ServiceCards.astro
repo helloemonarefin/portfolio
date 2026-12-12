@@ -1,0 +1,90 @@
+---
+/**
+ * Service cards — Figma "Services — /services" → Service cards (693:32640).
+ * 2 columns, 24 apart. Grey card, padding 40/36: number 15/20 (muted), 24 extra space, title 28/36,
+ * text 17/26 grey, "Learn more →" 15/22. The whole card links to the service page when it has a link;
+ * without one the "Learn more" line is hidden. 120 below. Phone: 1 column.
+ * Copy: Keystatic → Services page → Service cards.
+ */
+import { getHomeSection, padCount } from '../../lib/content';
+
+const { items, linkLabel } = await getHomeSection('servicesCards');
+---
+
+{
+  items.length > 0 && (
+    <section class="scards" aria-label="Services">
+      <div class="container container--narrow">
+        <ul class="scards__grid" role="list">
+          {items.map((s, i) => {
+            const Tag = s.url ? 'a' : 'div';
+            return (
+              <li data-reveal>
+                <Tag class:list={['scard', { 'scard--link': s.url }]} {...(s.url ? { href: s.url } : {})}>
+                  <span class="scard__num">{padCount(i + 1)}</span>
+                  <h2 class="scard__title">{s.title}</h2>
+                  {s.text && <p class="scard__text">{s.text}</p>}
+                  {s.url && <span class="scard__more">{linkLabel}</span>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .scards { padding-bottom: 72px; }
+  .scards__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .scards__grid > li { display: flex; }
+  .scard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 28px 24px;
+    background: var(--bg-secondary);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+  }
+  .scard__num {
+    margin-bottom: 24px; /* Figma: 24px spacer under the number */
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .scard__title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .scard__text { font-size: 16px; line-height: 25px; color: var(--text-secondary); }
+  .scard__more { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text-primary); }
+  .scard--link:focus-visible { background: var(--bg-tertiary); }
+  @media (hover: hover) and (pointer: fine) {
+    .scard--link:hover { background: var(--bg-tertiary); }
+  }
+  @media (min-width: 768px) {
+    .scards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .scards { padding-bottom: 120px; }
+    .scards__grid { gap: 24px; }
+    .scard { padding: 40px 36px; }
+    .scard__title { font-size: 28px; line-height: 36px; }
+    .scard__text { font-size: 17px; line-height: 26px; }
+  }
+</style>
