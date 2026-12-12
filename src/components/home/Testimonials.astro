@@ -1,8 +1,8 @@
 ---
 /**
  * Testimonials — Figma "Agency Approach" → 3b · Testimonials (2026-12-12).
- * Centred heading, then a slider of grey cards that starts on the 1200px column's left edge and
- * runs off the right side of the screen. Arrows + square dots underneath. Embla + Autoplay (as the
+ * Centred heading, then a slider of grey cards that runs edge to edge across the screen, the active
+ * card lined up with the 1200px column's left edge. Arrows + square dots underneath. Embla + Autoplay (as the
  * Showcase): endless loop, one card every 3 s. Copy: Keystatic → Home page → Testimonials; cards: Content → Testimonials.
  */
 import { Image } from 'astro:assets';
@@ -80,7 +80,11 @@ const items = await getTestimonials();
       stopOnMouseEnter: false,
       stopOnFocusIn: false,
     });
-    const embla = EmblaCarousel(viewport, { align: 'start', loop: true, duration: 30 }, [autoplay]);
+    // The row runs edge to edge (Emon, 2026-12-12: no crop on the left). The active card still lines up
+    // with the content column's left edge: 20px on phones, (screen − 1200) / 2 (min 40) on desktop.
+    const columnEdge = (viewSize: number) =>
+      window.matchMedia('(min-width: 1024px)').matches ? Math.max(40, (viewSize - 1200) / 2) : 20;
+    const embla = EmblaCarousel(viewport, { align: (viewSize) => columnEdge(viewSize), loop: true, duration: 30 }, [autoplay]);
 
     let dots: HTMLButtonElement[] = [];
     const buildDots = () => {
@@ -139,15 +143,10 @@ const items = await getTestimonials();
     .testimonials { gap: 48px; }
   }
 
-  /* Cards start on the content column's left edge (20px on phones, (screen − 1200) / 2 on desktop). */
+  /* Full screen width; the script lines the active card up with the content column's left edge. */
   .t__viewport {
-    --edge: 20px;
     overflow: hidden;
-    margin-left: var(--edge);
     cursor: grab;
-  }
-  @media (min-width: 1024px) {
-    .t__viewport { --edge: max(40px, calc((100% - 1200px) / 2)); }
   }
   .t__viewport:active { cursor: grabbing; }
   /* Gaps are slide padding (not flex gap) so Embla's loop spacing stays even. */

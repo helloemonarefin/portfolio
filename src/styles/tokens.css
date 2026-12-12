@@ -24,6 +24,7 @@
   --button-primary-text: #FFFFFF;
   --button-primary-chip: rgba(255, 255, 255, .16);
   --button-primary-bg-hover: #FF280F; /* Figma Button · Primary · Hover (2026-11-09) */
+  --accent-hover: #E62109; /* orange buttons (photo + accent) on hover: ~2 steps darker than the red (Emon, 2026-12-12) */
   --text-accent: #FF280F; /* text-link roll: the copy that rolls in on hover (same red as button hover) */
   --accent-tint: rgba(255, 40, 15, .06); /* red-tinted tags (How it works, Pricing) — Figma "Agency Approach" */
 

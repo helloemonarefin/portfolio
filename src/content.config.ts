@@ -162,7 +162,7 @@ const homeHero = defineCollection({
       ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call'),
       ctaNote: z.array(z.string()).default([]),
       logosLabel: optionalText,
-      logos: z.array(z.object({ name: z.string(), logo: image() })).default([]),
+      logos: z.array(z.object({ name: z.string(), logo: image(), url: optionalText })).default([]),
     }),
 });
 

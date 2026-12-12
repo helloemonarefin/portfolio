@@ -350,6 +350,7 @@ export default config({
               publicPath: '../../assets/brand/logos/',
               validation: { isRequired: true },
             }),
+            url: fields.url({ label: 'Website link', description: 'Optional. The whole logo box links here (opens in a new tab). Empty = not clickable.' }),
           }),
           { label: 'Client logos', description: 'Five fit one row on desktop. Drag to reorder.', itemLabel: (props) => props.fields.name.value || 'Logo' },
         ),
