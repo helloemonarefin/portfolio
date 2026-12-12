@@ -16,6 +16,8 @@ const folderId = ({ entry }: { entry: string }) => entry.split('/')[0]!;
 // Keystatic leaves empty optional fields out (or saves null) — treat both as "".
 const optionalText = z.string().nullish().transform((v) => v ?? '');
 const optionalUrl = z.url().nullish().transform((v) => v ?? '');
+// A full address (https://…) or a page on this site (/ppf-studios). Empty → ''.
+const optionalLink = z.union([z.url(), z.string().regex(/^\/(?!\/)/, 'Use a full address (https://…) or a site path starting with /')]).nullish().transform((v) => v ?? '');
 
 /**
  * Media = Image or Video (matches `media()` in keystatic.config.ts).
@@ -100,7 +102,7 @@ const settings = defineCollection({
     industries: z
       .object({
         heading: z.string().nullish().transform((v) => v?.trim() || 'Services'),
-        items: z.array(z.object({ label: z.string(), url: optionalUrl })).default([]),
+        items: z.array(z.object({ label: z.string(), url: optionalLink })).default([]),
       })
       .default({ heading: 'Services', items: [] }),
     stats: z.object({

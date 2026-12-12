@@ -839,7 +839,7 @@ export default config({
             items: fields.array(
               fields.object({
                 label: fields.text({ label: 'Text', validation: { isRequired: true } }),
-                url: fields.url({ label: 'Link (optional)', description: 'Leave empty for plain text.' }),
+                url: fields.text({ label: 'Link (optional)', description: 'A page on this site, e.g. /ppf-studios, or a full address (https://…). Leave empty for plain text.' }),
               }),
               { label: 'Items', description: 'Add, remove or drag to reorder.', itemLabel: (props) => props.fields.label.value || 'Item' },
             ),

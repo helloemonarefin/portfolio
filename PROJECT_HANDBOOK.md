@@ -373,7 +373,8 @@ netlify.toml            build command, NODE_VERSION 24
 ## C5. Status (2026-12-12)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify.
 - **Home — v2 is finished and committed locally** (commits `dee8b75`, `a760084`). **Not pushed yet**: waiting for Emon's go-ahead.
-- **/ppf-studios built** (2026-12-12, Figma 693:31623). Not linked from the nav yet.
+- **/ppf-studios built** (2026-12-12, Figma 693:31623). Entry point: footer → Services → "PPF studio websites".
+- **Rule (Emon, 2026-12-12):** every new page must be linked from an entry point (footer Services item, nav…). If none fits, ask Emon.
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
 - **Uncommitted on purpose:** Emon's own project media edits (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`). Ask before committing them.
 
