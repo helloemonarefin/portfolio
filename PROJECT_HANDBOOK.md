@@ -1,7 +1,7 @@
 # Emon Arefin Portfolio — Project Handbook
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12, after "Home — v2"). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12, after Home v2, /ppf-studios and /work). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -196,7 +196,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 ### A6.3 Sections (Home, top to bottom; `src/pages/index.astro`)
 1. **Nav:**
    - Sticky; frosted once scrolled; 1px bottom border.
-   - Links Home · Work · Pricing · About, plus a "Book a free call" dark button.
+   - Links Home (/) · Work (**/work** page) · Pricing (/#pricing) · About (/about), plus a "Book a free call" dark button (/#book).
    - Phone: menu that unrolls, links, button, social boxes.
 2. **Hero:**
    - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; 2 columns on phone; each cell can link to the client's site — Keystatic → Hero → Website link).
@@ -225,6 +225,25 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
     - Logo, blurb, location, ContactLinks, AI-summary buttons (36px squares, 22px icons).
     - Columns: Navigate · Services · Social.
     - Dotted logo, hairline, © line + Privacy / Terms.
+
+### A6.4 Other pages
+
+**/work** (`src/pages/work.astro`, Figma `693:31932`):
+- `work/WorkHero`: left-aligned on `.container--full`; HeroBadge "WORK · SELECTED PROJECTS", title 56/64, subtitle 18/27 (max 680).
+- `WorkSection` with `title=""` (no heading; filters right-aligned on desktop) and `showAll` (every project, no "See all").
+- Then Book a call and the footer. The Project Modals are rendered on the page.
+
+**/ppf-studios** (`src/pages/ppf-studios.astro`, Figma `693:31623`), top to bottom:
+1. `ppf/PpfHero`: centred HeroBadge, title with grey "I help", subtitle, photo button, note. No portrait or arc.
+2. `ppf/CardSection` × 3 (one component, props `variant` quote/card, `spacing` band/flush/problems, `tight`): Sound familiar? (3 quote cards + note), What you get (6 cards), Pages included (9 cards). Grid 1 / 2 (≥768) / 3 (≥1024) columns.
+3. `ppf/Audience`: grey chips + note.
+4. `ppf/Examples`: the **Home WorkCard + ProjectModal** for a project list (2 columns).
+5. `ppf/BuiltToBeFound`: heading (480 wide) left, grey checklist card right.
+6. How it works, Pricing, Testimonials, Book a call: the Home components (same copy). FAQ: `<Faq section="ppfFaq" />` (own questions).
+- Section padding follows Figma: some sections have no top padding (`spacing="flush"`), so the gaps between groups vary on purpose.
+- Labels (eyebrows) on this page are 12px: `SectionIntro smallEyebrow`.
+
+**Shared page-hero pieces:** `ui/HeroBadge.astro` (Figma "Eyebrow / Hero": white box, 0.5px border, red tag + grey label; stacks on phones under 560px). Both page heroes fade in with the same CSS keyframes as the Home hero text.
 
 **Project Modal:** width ~87vw on desktop, gallery 799 | details 372. Contents:
 - slideshow + draggable thumbnail strip;
@@ -320,6 +339,7 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 - **Deleted images:** the dev-only Vite plugin `cleanStaleContentAssets` (in `astro.config.mjs`) removes stale image imports after Keystatic deletes an image.
 - **Netlify edge-functions error:** an "Edge Functions local development server" error in the dev log is harmless.
 - **Old cached entries after a schema change:** dev may keep them. Code that reads a new field should tolerate it being missing.
+- **A new page "doesn't open" / old version shows:** an old background dev server (from `npx astro dev --background`, e.g. started by an earlier Claude session) can keep holding port 4321 with old code, even after VS Code is closed. Emon's `npm run dev` then lands on 4322 while the browser still shows 4321. Fix: `npx astro dev stop`, then `npm run dev`. Check: `lsof -nP -iTCP -sTCP:LISTEN | grep 432`. Stop only background servers you started; never Emon's own terminal.
 
 ---
 
@@ -348,7 +368,8 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 ## C3. Commands
 - `npm run dev` → http://localhost:4321 (Keystatic at `/keystatic`). Background mode: `npx astro dev --background`; stop with `npx astro dev stop`.
 - `npm run build` → static site in `dist/`. **Run it to verify every change.**
-- Headless-Chrome screenshots were used for visual checks (the script lived in the session scratchpad, which may be gone). Recreate one if needed. Wait about 2.5s after scrolling, because of Lenis and the reveal animations.
+- **Visual checks (no new packages needed):** `npm run build`, serve `dist/` with `python3 -m http.server 4399`, then a small Node script that starts Chrome headless with `--remote-debugging-port` and talks to it over Node's built-in WebSocket (Page.navigate → scroll down step by step so `[data-reveal]` fires → wait ~2.5s → Page.captureScreenshot; Input.dispatchMouseEvent for hover/click). Crop/resize with `sips`; Python has no PIL. Scripts live in the session scratchpad, so recreate them.
+- **Expected in local screenshots:** raster images (portrait, button photo, avatars) look broken when serving `dist/`, because they go through Netlify's image CDN (`/.netlify/images`). Videos load lazily (some are ~4 MB) and may still be blank in a quick shot. Neither is a bug.
 
 ## C4. File map
 ```
@@ -374,12 +395,20 @@ netlify.toml            build command, NODE_VERSION 24
 
 ## C5. Status (2026-12-12)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify.
-- **Home — v2 is finished and committed locally** (commits `dee8b75`, `a760084`). **Not pushed yet**: waiting for Emon's go-ahead.
+- **Committed locally, NOT pushed** (waiting for Emon's go-ahead; pushing to `main` deploys): Home v2 (`dee8b75`, `a760084`), Home round 3 (`cef8b63`: darker orange hover `--accent-hover`, hero note width, logo links, full-width testimonials), /ppf-studios (`496bc89`, `f9e23b8`), arrow fix + PPF examples as Work cards + /work (`2890237`).
 - **/work built** (2026-12-12, Figma 693:31932). Entry point: nav + footer "Work".
 - **/ppf-studios built** (2026-12-12, Figma 693:31623). Entry point: footer → Services → "PPF studio websites".
 - **Rule (Emon, 2026-12-12):** every new page must be linked from an entry point (footer Services item, nav…). If none fits, ask Emon.
+- **How to build a new page (pattern used so far):**
+  1. Read the Figma frame (`get_metadata` on `689:121` is too big for one result; save it to a file and grep the frame's node ids, then `get_design_context` per section).
+  2. Reuse Home sections where the copy is the same; give a section a `section` prop when the page needs its own copy (like `Faq`).
+  3. New sections go in `src/components/<page>/`. Their copy goes in singletons `src/content/<page>/*.yaml` + a Keystatic sidebar group "<Page> page". Add the collection names to the type list in `getHomeSection` (`src/lib/content.ts`).
+  4. Page file `src/pages/<slug>.astro`: `Base` + `Nav` (no `overlay`; that is Home only) + sections + `Footer`.
+  5. **Link it from an entry point** (nav, or the footer Services item in Settings → `industries`, which accepts paths like `/page`). If none fits, ask Emon.
+  6. `npm run build`, screenshot desktop 1440 + phone 390, update CLAUDE.md log + this file, commit.
+- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): About `693:32075` · Thank you `693:32180` · 404 `693:32206` · Privacy `693:32218` · Services overview `693:32632` · Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Free audit `693:32477` · Resources `693:32532` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
-- **Uncommitted on purpose:** Emon's own project media edits (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`). Ask before committing them.
+- **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
 ## C6. Open questions for Emon
 1. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
@@ -388,3 +417,6 @@ netlify.toml            build command, NODE_VERSION 24
 4. Testimonial dots: one per card (9). Figma showed 3.
 5. Leftovers from earlier: pricing badge pill radius (now moot with sharp corners?), Lens photo count, Leadwise project details.
 6. The Keystatic GitHub App setup for production editing (env vars in Netlify).
+7. Nav + footer "Work" now open /work (they used to scroll to #work on Home). Emon hasn't objected; confirm if it comes up.
+8. Rubik and Sertec logos have no website link yet (Keystatic → Home page → Hero).
+9. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not done yet; Emon hasn't answered.
