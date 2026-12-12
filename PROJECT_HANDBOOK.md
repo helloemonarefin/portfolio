@@ -1,5 +1,22 @@
 # Emon Arefin Portfolio — Project Handbook
 
+## Why this file exists (read this first)
+
+**This handbook is how the project moves from one Claude Code conversation to the next.**
+
+- **The problem: long conversations cost more.** Every message in a conversation re-sends the whole conversation so far, its "context window". After many edits in one chat, that context gets big and heavy, and every new message uses more credit.
+- **The fix: start new conversations often.** Emon works in one conversation for a while, then switches to a fresh one. A fresh conversation starts with a small context, so each message is cheaper.
+- **What this file does:** a new conversation knows nothing about the project, so everything it needs lives here: the design system, the dashboard, the file map, the current status, open questions and next steps. Emon shares this file at the start of a new chat, and Claude can carry on without Emon explaining the project again.
+- **Why it's updated before every switch:** the next conversation only knows what this file says. So before Emon moves to a new chat, Claude updates this handbook (status, what was built, decisions, open questions, next steps) and commits it. If something isn't written here, the next conversation won't know it.
+
+**What Claude should do with this file:**
+1. **At the start of a new conversation:** read this file first, then `CLAUDE.md` (working rules + decisions log). Don't re-explore the whole codebase or re-ask things this file already answers. Read only the files the task needs.
+2. **During the work:** keep replies and tool output lean (read parts of files, not whole folders) so the context stays small.
+3. **Before the conversation ends, or when Emon announces a switch to a new chat:** update this file (mainly C5 Status and C6 Open questions, plus any part that changed), log decisions in `CLAUDE.md`, and commit both.
+4. **If this file and the code disagree:** the code wins. Fix this file.
+
+---
+
 > **Read this first in every new session.** This file describes the project as it is built *today*
 > (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
@@ -7,6 +24,7 @@
 > ask Emon. Never invent.
 
 **Contents**
+- Why this file exists (top): credit-saving handover between conversations
 - Part A: Design system (tokens, type, spacing, components, motion, rules)
 - Part B: Dashboard (Keystatic CMS): how content and design are managed
 - Part C: Project context for a new session (stack, files, workflow, status, open items)
@@ -442,7 +460,7 @@ netlify.toml            build command, NODE_VERSION 24
   - Booking modal + FAQ card buttons (`2a22afc`)
   - About, Thank you, 404 (`f6241fe`)
   - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
-  - Four service pages + guide page template (this session's commit, after `bfe2aff`)
+  - Four service pages + guide page template (`32860bf`)
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
 | Page | Figma | Entry point |
