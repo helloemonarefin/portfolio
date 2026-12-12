@@ -1,7 +1,7 @@
 # Emon Arefin Portfolio — Project Handbook
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12, after Home v2, /ppf-studios, /work, the booking modal, About, Thank you and 404). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services, /audit, /resources, /privacy, /thank-you, 404; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -418,35 +418,57 @@ src/styles/             tokens.css, typography.css, global.css
 netlify.toml            build command, NODE_VERSION 24
 ```
 
-## C5. Status (2026-12-12)
-- **Phase 9 (Deploy) in progress.** The site is live on Netlify.
-- **Committed locally, NOT pushed** (waiting for Emon's go-ahead; pushing to `main` deploys): Home v2 (`dee8b75`, `a760084`), Home round 3 (`cef8b63`: darker orange hover `--accent-hover`, hero note width, logo links, full-width testimonials), /ppf-studios (`496bc89`, `f9e23b8`), arrow fix + PPF examples as Work cards + /work (`2890237`).
-- **/work built** (2026-12-12, Figma 693:31932). Entry point: nav + footer "Work".
-- **/ppf-studios built** (2026-12-12, Figma 693:31623). Entry point: footer → Services → "PPF studio websites".
+## C5. Status (2026-12-12, end of session)
+- **Phase 9 (Deploy) in progress.** The site is live on Netlify, but the live version is older than the local code.
+- **Committed locally, NOT pushed** (pushing to `main` deploys; always ask Emon first). Everything from `dee8b75` up to `60309e8`:
+  - Home v2 + rounds 2–3 (`dee8b75`, `a760084`, `cef8b63`)
+  - /ppf-studios (`496bc89`, `f9e23b8`), arrow fix + /work (`2890237`), handbook (`a0ee4cc`)
+  - Booking modal + FAQ card buttons (`2a22afc`)
+  - About, Thank you, 404 (`f6241fe`)
+  - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
+- **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
+
+| Page | Figma | Entry point |
+|---|---|---|
+| Home `/` | `693:31221` | — |
+| `/work` | `693:31932` | nav + footer "Work" |
+| `/ppf-studios` | `693:31623` | footer → Services → "PPF studio websites" |
+| `/about` | `693:32075` | nav + footer "About" |
+| `/services` | `693:32632` | footer → Services → "All services" |
+| `/audit` | `693:32477` | footer → Services → "Free website audit"; Resources CTA box |
+| `/resources` | `693:32532` | footer "Resources" |
+| `/privacy` | `693:32218` | footer "Privacy Policy" |
+| `/thank-you` | `693:32180` | Cal.com booking redirect (noindex, not in sitemap) |
+| 404 | `693:32206` | any unknown address |
+
 - **Rule (Emon, 2026-12-12):** every new page must be linked from an entry point (footer Services item, nav…). If none fits, ask Emon.
 - **How to build a new page (pattern used so far):**
-  1. Read the Figma frame (`get_metadata` on `689:121` is too big for one result; save it to a file and grep the frame's node ids, then `get_design_context` per section).
-  2. Reuse Home sections where the copy is the same; give a section a `section` prop when the page needs its own copy (like `Faq`).
-  3. New sections go in `src/components/<page>/`. Their copy goes in singletons `src/content/<page>/*.yaml` + a Keystatic sidebar group "<Page> page". Add the collection names to the type list in `getHomeSection` (`src/lib/content.ts`).
-  4. Page file `src/pages/<slug>.astro`: `Base` + `Nav` (no `overlay`; that is Home only) + sections + `Footer`.
-  5. **Link it from an entry point** (nav, or the footer Services item in Settings → `industries`, which accepts paths like `/page`). If none fits, ask Emon.
-  6. `npm run build`, screenshot desktop 1440 + phone 390, update CLAUDE.md log + this file, commit.
-- **Built 2026-12-12 (this round):** booking modal, FAQ card buttons, About, Thank you, 404 (committed locally, not pushed).
-- **Also built 2026-12-12:** Privacy, Services, Free audit, Resources; FAQ card position; nav WhatsApp box.
-- **Remaining Figma pages** (frames on "Agency Approach" `689:121`): Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Guide "PPF website cost" `693:32582` · plus an unnamed frame `693:33253`. (Home v2 = `693:31221`; CLAUDE.md's `692:31221` is a typo.)
-- **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
+  1. Read the Figma frame: `get_metadata` on the frame id (not on `689:121`, too big), then `get_design_context` per section (whole frames come back "sparse"). Load the `figma:figma-design-to-code` skill first; download any images (asset URLs expire in 7 days).
+  2. Reuse Home sections where the copy is the same (How it works, Testimonials, Pricing, Book a call); give a section a `section` prop when the page needs its own copy (like `Faq`).
+  3. New sections go in `src/components/<page>/` (or inside the page file when small). Copy goes in singletons `src/content/<page>/*.yaml` + a Keystatic sidebar group "<Page> page" (B3: keystatic.config.ts + content.config.ts + YAML). Add the collection names to `OtherSection` in `getHomeSection` (`src/lib/content.ts`).
+  4. Page file `src/pages/<slug>.astro`: `Base` + `Nav` (no `overlay`; that is Home only) + sections + `Footer`. Page heroes: `ui/HeroBadge` + title 32/38 → 44/52 (≥768) → 56/64 (≥1024), padding-top `calc(64px + 48px)` → `calc(85px + 75px)`, the same fade-in keyframes as the other heroes.
+  5. **Link it from an entry point.** If none fits, ask Emon.
+  6. `npm run build`, screenshot desktop 1440 + phone 390 (C3), update CLAUDE.md log + this file, commit (only your files, never Emon's dashboard edits).
+- **Remaining Figma pages:** Website design `693:32245` · Website redesign `693:32719` · Website migration `693:32951` · Conversion improvement `693:33102` · Guide "PPF website cost" `693:32582` · an unnamed frame `693:33253` (check what it is). (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
+- **Next:** build the four service detail pages and the guide page. When one exists, link it from:
+  - the footer Services item (Keystatic → Settings → Services, `url`);
+  - the service card (Keystatic → Services page → Service cards, `url`; then "Learn more →" appears);
+  - for the guide: the guide's `url` in Keystatic → Resources page → Guides (then it becomes clickable).
+  Suggested paths: `/services/website-design` etc. and `/resources/<slug>`. Confirm with Emon if unsure.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
 ## C6. Open questions for Emon
-1. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
-2. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
-3. Footer Services items Website design / redesign / migration / Conversion improvement and "Terms & Conditions" still have no pages (plain text).
-4. Testimonial dots: one per card (9). Figma showed 3.
-5. Leftovers from earlier: pricing badge pill radius (now moot with sharp corners?), Leadwise project details.
-10. Cal.com → /thank-you redirect uses the embed's booking event; it can't be tested without a real booking. Alternatively set the redirect in the Cal.com event settings.
-6. The Keystatic GitHub App setup for production editing (env vars in Netlify).
-7. Nav + footer "Work" now open /work (they used to scroll to #work on Home). Emon hasn't objected; confirm if it comes up.
-8. Rubik and Sertec logos have no website link yet (Keystatic → Home page → Hero).
-9. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not done yet; Emon hasn't answered.
-11. Privacy page still shows Figma's placeholders: [date], [analytics tool], [hosting provider] (Netlify), [Confirm the tools you use.].
-12. Audit form: enable form detection in Netlify (Forms) and set up email notifications there. The success message after sending is Claude's copy (editable).
+1. Push to GitHub (deploy)? Asked at the end of the 2026-12-12 session; no answer yet.
+2. Audit form: enable form detection in Netlify → Forms and set up email notifications, or requests won't arrive. The success message after sending is Claude's copy (editable in Keystatic).
+3. Privacy page still shows Figma's placeholders: [date], [analytics tool], [hosting provider] (= Netlify), [Confirm the tools you use.].
+4. Cal.com → /thank-you redirect uses the embed's booking event; untested without a real booking. Alternative: set the redirect in the Cal.com event settings.
+5. Resources "Teardowns" filter is hidden until a guide uses that category (same rule as Work filters).
+6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
+7. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
+8. "Terms & Conditions" (footer) has no page or Figma frame.
+9. Testimonial dots: one per card (9). Figma showed 3.
+10. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
+11. Keystatic GitHub App setup for production editing (env vars in Netlify).
+12. Nav + footer "Work" open /work (used to scroll to #work on Home). Emon hasn't objected.
+13. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not answered yet.
+14. 404 "See the work" button: Figma shows a count "08"; left out (counts were removed elsewhere on 2026-11-22).
