@@ -4,7 +4,8 @@
  * Desktop: heading top-left with the "Can't find your answer?" card at the bottom-left, the question
  * list on the right. Phone: heading, questions, card. Each question is a native <details>
  * (keyboard + screen reader friendly); the first one starts open. The + turns into × when open.
- * Copy: Keystatic → Home page → FAQ. Email + WhatsApp boxes (ContactLinks): Settings.
+ * Copy: Keystatic → Home page → FAQ. WhatsApp box (ContactLinks): Settings.
+ * Card buttons (Figma 695:31403, 2026-12-12): dark Primary "Book a Free Call" + WhatsApp box side by side.
  */
 import { Image } from 'astro:assets';
 import SectionIntro from '../ui/SectionIntro.astro';
@@ -51,9 +52,10 @@ const faq = await getHomeSection(section);
           </span>
           {faq.card.title && <h3 class="faq__card-title">{faq.card.title}</h3>}
           {faq.card.text && <p class="faq__card-text">{faq.card.text}</p>}
-          <Button label={faq.card.ctaLabel} variant="accent" href="#book" />
-          <hr class="faq__rule" />
-          <ContactLinks />
+          <div class="faq__actions">
+            <Button label={faq.card.ctaLabel} href="#book" />
+            <ContactLinks only="whatsapp" />
+          </div>
         </aside>
       )
     }
@@ -179,12 +181,12 @@ const faq = await getHomeSection(section);
     color: var(--text-primary);
   }
   .faq__card-text { font-size: 15px; line-height: 22px; color: var(--text-secondary); }
-  /* Divider above the email / WhatsApp boxes (Figma: 0.5px). */
-  .faq__rule {
-    align-self: stretch;
-    height: 0;
-    margin: 0;
-    border: 0;
-    border-top: var(--border-width-thin, 0.5px) solid var(--border-primary);
+  /* Button + WhatsApp box in one row, 12px apart, 12px extra space above (Figma 695:31403). */
+  .faq__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 12px;
   }
 </style>

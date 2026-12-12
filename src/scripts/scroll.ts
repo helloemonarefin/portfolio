@@ -14,7 +14,7 @@ export function initScroll() {
   if (lenis) return lenis;
   lenis = new Lenis({
     autoRaf: true,
-    // In-page links (#work, #pricing, #book, #top) are handled below instead of by Lenis.
+    // In-page links (#work, #pricing, #top) are handled below instead of by Lenis.
     allowNestedScroll: true,
     stopInertiaOnNavigate: true,
   });
@@ -26,6 +26,7 @@ export function initScroll() {
     if (!a || a.target === '_blank') return;
     const url = new URL(a.href);
     if (url.pathname !== location.pathname || url.hash.length < 2) return;
+    if (url.hash === '#book') return; // opens the booking modal (BookModal.astro)
     const el = document.querySelector(url.hash);
     if (!el || el.closest('dialog')) return;
     e.preventDefault();
@@ -34,7 +35,7 @@ export function initScroll() {
 
   // Arriving from another page with a hash (e.g. /about → /#pricing): settle on it once everything has loaded.
   const hash = location.hash;
-  if (hash.length > 1 && !hash.startsWith('#project-') && document.querySelector(hash)) {
+  if (hash.length > 1 && !hash.startsWith('#project-') && hash !== '#book' && document.querySelector(hash)) {
     window.addEventListener('load', () => scrollToTarget(hash, true), { once: true });
   }
   return lenis;

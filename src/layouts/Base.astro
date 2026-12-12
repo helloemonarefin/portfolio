@@ -10,15 +10,18 @@ import '../styles/typography.css';
 import '../styles/global.css';
 import { motionCss } from '../lib/motion';
 import { designCss } from '../lib/design';
+import BookModal from '../components/home/BookModal.astro';
 
 interface Props {
   title: string;
   description?: string;
   /** Hide the page from search engines (e.g. the temporary /styleguide). */
   noindex?: boolean;
+  /** The booking modal that every "Book a free call" button opens (default on). */
+  bookModal?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, bookModal = true } = Astro.props;
 // Animation timings & curves from Keystatic → Motion.
 const motionVars = await motionCss();
 // Colours, border weights and hero layout from Keystatic → Design.
@@ -52,6 +55,7 @@ const designVars = await designCss();
   </head>
   <body id="top">
     <slot />
+    {bookModal && <BookModal />}
     <script>
       import { initScroll } from '../scripts/scroll';
       import { initReveal } from '../scripts/reveal';

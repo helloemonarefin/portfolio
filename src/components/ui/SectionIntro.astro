@@ -16,15 +16,18 @@ interface Props {
   subWidth?: string;
   /** Small label at 12px (Figma PPF Studios page) instead of 13/14. */
   smallEyebrow?: boolean;
+  /** Fade up on scroll (default). Off inside modals. */
+  reveal?: boolean;
 }
-const { eyebrow, title, subtitle, id, align = 'left', width, subWidth, smallEyebrow = false } = Astro.props;
+const { eyebrow, title, subtitle, id, align = 'left', width, subWidth, smallEyebrow = false, reveal = true } = Astro.props;
+const r = reveal ? '' : undefined;
 const vars = [width && `--intro-w:${width}`, subWidth && `--intro-sub-w:${subWidth}`].filter(Boolean).join(';');
 ---
 
 <div class:list={['intro', `intro--${align}`, { 'intro--small-eyebrow': smallEyebrow }]} style={vars || undefined}>
-  {eyebrow && <p class="intro__eyebrow" data-reveal>{eyebrow}</p>}
-  <h2 class="intro__title" id={id} data-reveal>{title}</h2>
-  {subtitle && <p class="intro__sub" data-reveal>{subtitle}</p>}
+  {eyebrow && <p class="intro__eyebrow" data-reveal={r}>{eyebrow}</p>}
+  <h2 class="intro__title" id={id} data-reveal={r}>{title}</h2>
+  {subtitle && <p class="intro__sub" data-reveal={r}>{subtitle}</p>}
 </div>
 
 <style>

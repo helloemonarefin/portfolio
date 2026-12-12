@@ -9,12 +9,14 @@ import { getSettings } from '../../lib/content';
 
 interface Props {
   class?: string;
+  /** Show just one of the two boxes (FAQ card = WhatsApp only, Figma 695:31403). */
+  only?: 'email' | 'whatsapp';
 }
-const { class: className } = Astro.props;
+const { class: className, only } = Astro.props;
 
 const settings = await getSettings();
-const email = settings.email;
-const digits = settings.whatsapp?.replace(/\D/g, '');
+const email = only === 'whatsapp' ? '' : settings.email;
+const digits = only === 'email' ? '' : settings.whatsapp?.replace(/\D/g, '');
 ---
 
 {

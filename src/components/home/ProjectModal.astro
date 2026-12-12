@@ -306,7 +306,7 @@ const stats = [
     });
     // After any close: unlock scroll, clear the hash, stop the slideshow and videos.
     // (The browser returns focus to the card that opened the dialog.)
-    // "Start your project": close the modal, then glide down to Book a call.
+    // "Start your project": close the modal, then open the booking modal (BookModal.astro).
     dialog.querySelectorAll<HTMLAnchorElement>('[data-book]').forEach((a) =>
       a.addEventListener('click', (e) => {
         e.preventDefault();
@@ -320,7 +320,8 @@ const stats = [
       const target = dialog.dataset.afterClose;
       if (target) {
         delete dialog.dataset.afterClose;
-        requestAnimationFrame(() => scrollToTarget(target));
+        if (target === '#book') requestAnimationFrame(() => document.dispatchEvent(new Event('book:open')));
+        else requestAnimationFrame(() => scrollToTarget(target));
       }
       if (location.hash === `#${dialog.id}`) history.replaceState(null, '', location.pathname + location.search);
       galleries.get(dialog)?.stop();

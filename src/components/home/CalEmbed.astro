@@ -1,0 +1,82 @@
+---
+/**
+ * Cal.com calendar box (month view) with a calm "Loading calendar…" placeholder.
+ * Used by the Book a call section and the booking modal.
+ *  - lazy (section): loads when the box comes near the viewport.
+ *  - not lazy (modal): BookModal's script loads it when the modal opens.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  calLink: string;
+  /** Cal.com namespace; must be different for each calendar on the page. */
+  ns: string;
+  lazy?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { calLink, ns, lazy = false, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['cal', className]} data-cal-link={calLink} data-cal-ns={ns} data-cal-lazy={lazy ? '' : undefined} {...rest}>
+  <div class="cal__placeholder">
+    <Icon name="calendar" />
+    <p class="t-h5">Loading calendar…</p>
+  </div>
+  <div class="cal__frame" data-cal-target></div>
+</div>
+
+<script>
+  import { mountCal } from '../../scripts/cal';
+
+  // Section calendars: load only when they come near the viewport.
+  const boxes = document.querySelectorAll<HTMLElement>('[data-cal-lazy]');
+  if (boxes.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          const box = e.target as HTMLElement;
+          mountCal(box, box.dataset.calNs!);
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    boxes.forEach((b) => io.observe(b));
+  }
+</script>
+
+<style>
+  .cal {
+    position: relative;
+    min-height: 620px; /* grows with the calendar (Cal.com sizes its own frame), so nothing is cut off */
+    border-radius: 0; /* sharp edges */
+    background: var(--bg-secondary);
+    border: var(--border-width, 1px) dashed var(--border-secondary);
+    overflow: hidden;
+    /* Calendar sits in the middle of the box, both ways. */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .cal { min-height: 680px; }
+  }
+  .cal__placeholder {
+    position: absolute;
+    inset: 0;
+    transition: opacity 300ms ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: var(--text-tertiary);
+  }
+  .cal__placeholder p { color: var(--text-primary); }
+  .cal__frame { position: relative; width: 100%; }
+  .cal.is-loaded { border-style: solid; border-color: transparent; }
+  .cal.is-loaded .cal__placeholder { opacity: 0; pointer-events: none; }
+</style>

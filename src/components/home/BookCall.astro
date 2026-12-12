@@ -1,126 +1,25 @@
 ---
 /**
- * Book a Call — DESIGN_SYSTEM.md §5.9 / BUILD_PROMPT.md §6.9. Figma: Book a Call.
- * Cal.com inline embed (official snippet), loaded only when the section nears the viewport.
- * A calm placeholder shows until the calendar is ready.
+ * Book a Call section — Figma "Home — v2" → 7 · Book a call.
+ * Header (BookHead) + Cal.com month view (CalEmbed), loaded only when the section nears the viewport.
+ * The "Book a free call" buttons open the booking modal instead (BookModal.astro); this section stays as
+ * the closing block of the page.
  */
-import SectionIntro from '../ui/SectionIntro.astro';
-import Icon from '../ui/Icon.astro';
-import ContactLinks from '../ui/ContactLinks.astro';
-import { getHomeSection } from '../../lib/content';
+import BookHead from './BookHead.astro';
+import CalEmbed from './CalEmbed.astro';
 
 interface Props {
   calLink: string;
 }
 const { calLink } = Astro.props;
-
-// Heading + red detail tags: Keystatic → Home page → Book a call. Email / WhatsApp boxes on the
-// right: Settings (Figma "Home — v2" → 7 · Book a call, 2026-12-12).
-const book = await getHomeSection('homeBook');
 ---
 
 <section id="book" class="band book" aria-labelledby="book-title">
   <div class="container container--narrow book__inner">
-    <div class="book__head">
-      <div class="book__heading">
-        <SectionIntro eyebrow={book.eyebrow} title={book.title} subtitle={book.subtitle} id="book-title" width="500px" subWidth="440px" />
-        {
-          book.meta.length > 0 && (
-            <ul class="book__meta" role="list" data-reveal>
-              {book.meta.map((m) => (
-                <li class="tag-red book__tag">
-                  <span class="tag-red__dot" aria-hidden="true" />
-                  {m}
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </div>
-      <div data-reveal><ContactLinks /></div>
-    </div>
-
-    <div class="book__body">
-      {
-        calLink && (
-          <div class="book__embed" data-cal-link={calLink} data-reveal>
-            <div class="book__placeholder" data-cal-placeholder>
-              <Icon name="calendar" />
-              <p class="t-h5">Loading calendar…</p>
-            </div>
-            <div class="book__cal" id="cal-inline" data-cal-target />
-          </div>
-        )
-      }
-    </div>
+    <BookHead titleId="book-title" />
+    {calLink && <CalEmbed calLink={calLink} ns="book" lazy data-reveal />}
   </div>
 </section>
-
-<script>
-  // Cal.com inline embed — based on the official snippet from Cal.com (Embed → Inline).
-  // https://cal.com/docs/core-features/embed
-  type CalFn = ((...args: unknown[]) => void) & { ns: Record<string, (...args: unknown[]) => void> };
-
-  const NS = 'book';
-
-  function loadCal() {
-    /* eslint-disable */
-    (function (C: any, A: string, L: string) {
-      const p = function (a: any, ar: any) { a.q.push(ar); };
-      const d = C.document;
-      C.Cal = C.Cal || function () {
-        const cal = C.Cal; const ar = arguments;
-        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
-        if (ar[0] === L) {
-          const api: any = function () { p(api, arguments); };
-          const namespace = ar[1]; api.q = api.q || [];
-          if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); }
-          else p(cal, ar);
-          return;
-        }
-        p(cal, ar);
-      };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
-    /* eslint-enable */
-  }
-
-  for (const box of document.querySelectorAll<HTMLElement>('[data-cal-link]')) {
-    const calLink = box.dataset.calLink!;
-    const start = () => {
-      loadCal();
-      const Cal = (window as unknown as { Cal: CalFn }).Cal;
-      Cal('init', NS, { origin: 'https://app.cal.com' });
-      const api = Cal.ns[NS]!;
-      api('inline', {
-        elementOrSelector: '#cal-inline',
-        calLink,
-        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: 'light' },
-      });
-      api('ui', {
-        theme: 'light',
-        hideEventTypeDetails: false,
-        layout: 'month_view',
-        cssVarsPerTheme: { light: { 'cal-brand': '#162026' } },
-      });
-      api('on', {
-        action: 'linkReady',
-        callback: () => box.classList.add('is-loaded'),
-      });
-    };
-
-    // Load only when the section comes near the viewport.
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          start();
-        }
-      },
-      { rootMargin: '600px 0px' },
-    );
-    io.observe(box);
-  }
-</script>
 
 <style>
   .book__inner {
@@ -128,60 +27,4 @@ const book = await getHomeSection('homeBook');
     flex-direction: column;
     gap: 32px;
   }
-  .book__head {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  @media (min-width: 1024px) {
-    .book__head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; }
-  }
-  .book__heading { display: flex; flex-direction: column; gap: 16px; }
-  .book__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    margin: 0;
-    padding: 0;
-  }
-  .book__tag { font-size: 12px; }
-
-  .book__body {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  .book__embed {
-    position: relative;
-    min-height: 620px; /* grows with the calendar (Cal.com sizes its own frame), so nothing is cut off */
-    border-radius: 0; /* sharp edges (2026-11-09) */
-    background: var(--bg-secondary);
-    border: var(--border-width, 1px) dashed var(--border-secondary);
-    overflow: hidden;
-    /* Calendar sits in the middle of the box, both ways. */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  @media (min-width: 1024px) {
-    .book__embed { min-height: 680px; }
-  }
-  .book__placeholder {
-    position: absolute;
-    inset: 0;
-    transition: opacity 300ms ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    color: var(--text-tertiary);
-  }
-  .book__placeholder p { color: var(--text-primary); }
-  .book__cal { position: relative; width: 100%; }
-  .book__embed.is-loaded { border-style: solid; border-color: transparent; }
-  .book__embed.is-loaded .book__placeholder { opacity: 0; pointer-events: none; }
-
 </style>
