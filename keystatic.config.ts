@@ -131,6 +131,7 @@ export default config({
     brand: { name: 'Emon Arefin' },
     navigation: {
       'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
+      'Work page': ['workHero'],
       'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
       Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
       Settings: ['settings'],
@@ -506,19 +507,13 @@ export default config({
         eyebrow: fields.text({ label: 'Small label', defaultValue: 'Examples' }),
         title: fields.text({ label: 'Heading', multiline: true }),
         subtitle: fields.text({ label: 'Subheading', multiline: true }),
-        items: fields.array(
-          fields.object({
-            project: fields.relationship({
-              label: 'Project',
-              collection: 'projects',
-              description: 'Its thumbnail (image or video) and live-site link are used here.',
-              validation: { isRequired: true },
-            }),
-            name: fields.text({ label: 'Name', description: 'Optional. Empty = the project’s title.' }),
-            tag: fields.text({ label: 'Grey tag', description: 'e.g. "Concept"' }),
-            text: fields.text({ label: 'Text', multiline: true }),
-          }),
-          { label: 'Examples', description: 'Two per row on desktop.', itemLabel: (props) => props.fields.name.value || props.fields.project.value || 'Example' },
+        projects: fields.array(
+          fields.relationship({ label: 'Project', collection: 'projects', validation: { isRequired: true } }),
+          {
+            label: 'Projects',
+            description: 'Shown exactly like the Work cards on the Home page (thumbnail, title, tags; click opens the project). Two per row on desktop. Drag to reorder.',
+            itemLabel: (props) => props.value || 'Project',
+          },
         ),
       },
     }),
@@ -558,6 +553,18 @@ export default config({
       },
     }),
 
+    // ─── Work page (/work): the hero; the projects come from Content → Projects + Project order.
+    workHero: singleton({
+      label: 'Hero',
+      path: 'src/content/work/hero',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "WORK"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "SELECTED PROJECTS"' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+      },
+    }),
     projectOrder: singleton({
       label: 'Project order',
       path: 'src/content/order/projects',

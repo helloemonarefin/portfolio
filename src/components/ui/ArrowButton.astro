@@ -43,12 +43,13 @@ const tagProps = href ? { href, 'aria-label': label } : { 'aria-hidden': 'true' 
       border-color 350ms cubic-bezier(.22, 1, .36, 1),
       color 350ms cubic-bezier(.22, 1, .36, 1);
   }
-  /* Both arrows share the same grid cell (stacked). */
+  /* Both arrows share the same grid cell (stacked). They travel the full box size (40px) so no
+     tail of the outgoing arrow stays visible (Emon, 2026-12-12). */
   .arrow-btn :global(svg) {
     grid-area: 1 / 1;
     transition: transform 350ms cubic-bezier(.22, 1, .36, 1);
   }
-  .arrow-btn :global(.arrow-btn__b) { transform: translate(-18px, 18px); }
+  .arrow-btn :global(.arrow-btn__b) { transform: translate(-40px, 40px); }
 
   /* Active state — triggered by hovering the button itself, keyboard focus, or hovering any
      parent with the `arrow-trigger` class (e.g. the whole Work card).
@@ -60,7 +61,7 @@ const tagProps = href ? { href, 'aria-label': label } : { 'aria-hidden': 'true' 
     color: var(--button-primary-text);
   }
   .arrow-btn:focus-visible :global(.arrow-btn__a),
-  :global(.arrow-trigger:focus-visible) .arrow-btn :global(.arrow-btn__a) { transform: translate(18px, -18px); }
+  :global(.arrow-trigger:focus-visible) .arrow-btn :global(.arrow-btn__a) { transform: translate(40px, -40px); }
   .arrow-btn:focus-visible :global(.arrow-btn__b),
   :global(.arrow-trigger:focus-visible) .arrow-btn :global(.arrow-btn__b) { transform: translate(0, 0); }
 
@@ -72,7 +73,7 @@ const tagProps = href ? { href, 'aria-label': label } : { 'aria-hidden': 'true' 
       color: var(--button-primary-text);
     }
     .arrow-btn:hover :global(.arrow-btn__a),
-    :global(.arrow-trigger:hover) .arrow-btn :global(.arrow-btn__a) { transform: translate(18px, -18px); }
+    :global(.arrow-trigger:hover) .arrow-btn :global(.arrow-btn__a) { transform: translate(40px, -40px); }
     .arrow-btn:hover :global(.arrow-btn__b),
     :global(.arrow-trigger:hover) .arrow-btn :global(.arrow-btn__b) { transform: translate(0, 0); }
   }

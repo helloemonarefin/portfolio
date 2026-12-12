@@ -1,0 +1,65 @@
+---
+/**
+ * Work page hero — Figma "Work — /work" → Hero (693:31934). Left-aligned on the full-width
+ * container (side padding = nav): badge, title, subtitle. Copy: Keystatic → Work page → Hero.
+ */
+import HeroBadge from '../ui/HeroBadge.astro';
+import { getHomeSection } from '../../lib/content';
+
+const hero = await getHomeSection('workHero');
+---
+
+<section class="whero" aria-labelledby="whero-title">
+  <div class="container container--full whero__inner">
+    {(hero.tag || hero.label) && <div class="whero__in whero__in--1"><HeroBadge tag={hero.tag} label={hero.label} /></div>}
+    <h1 id="whero-title" class="whero__title whero__in whero__in--2">{hero.title}</h1>
+    {hero.subtitle && <p class="whero__sub whero__in whero__in--3">{hero.subtitle}</p>}
+  </div>
+</section>
+
+<style>
+  /* Figma: 160 top (nav 85 + 75), 24 bottom; items 20 apart. */
+  .whero {
+    padding-top: calc(64px + 48px);
+    padding-bottom: 16px;
+    background: var(--bg-primary);
+  }
+  .whero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .whero__title {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .whero__sub {
+    max-width: 680px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .whero__in { animation: whero-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .whero__in--1 { animation-delay: 0.1s; }
+  .whero__in--2 { animation-delay: 0.17s; }
+  .whero__in--3 { animation-delay: 0.24s; }
+  @keyframes whero-in {
+    from { opacity: 0.001; transform: translateY(20px); } /* 0.001: still counts for LCP */
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (min-width: 768px) {
+    .whero__title { font-size: 44px; line-height: 52px; }
+  }
+  @media (min-width: 1024px) {
+    .whero { padding-top: calc(85px + 75px); padding-bottom: 24px; }
+    .whero__inner { gap: 20px; }
+    .whero__title { font-size: 56px; line-height: 64px; }
+    .whero__sub { font-size: 18px; line-height: 27px; }
+  }
+</style>

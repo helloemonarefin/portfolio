@@ -5,6 +5,7 @@
  * No portrait/arc here (that is Home only). Copy: Keystatic → PPF Studios page → Hero.
  */
 import Button from '../ui/Button.astro';
+import HeroBadge from '../ui/HeroBadge.astro';
 import { getHomeSection } from '../../lib/content';
 
 const hero = await getHomeSection('ppfHero');
@@ -12,14 +13,7 @@ const hero = await getHomeSection('ppfHero');
 
 <section class="phero" aria-labelledby="phero-title">
   <div class="container container--narrow phero__inner">
-    {
-      (hero.tag || hero.label) && (
-        <p class="phero__badge phero__in phero__in--1">
-          {hero.tag && <span class="tag-red"><span class="tag-red__dot" aria-hidden="true" />{hero.tag}</span>}
-          {hero.label && <span class="phero__badge-label">{hero.label}</span>}
-        </p>
-      )
-    }
+    {(hero.tag || hero.label) && <div class="phero__in phero__in--1"><HeroBadge tag={hero.tag} label={hero.label} /></div>}
     <h1 id="phero-title" class="phero__title phero__in phero__in--2">
       {hero.titleMuted && <span class="phero__muted">{hero.titleMuted} </span>}{hero.title}
     </h1>
@@ -43,25 +37,6 @@ const hero = await getHomeSection('ppfHero');
     gap: 16px;
     text-align: center;
   }
-  /* Badge: white box, 0.5px border, the red tag inside (Figma "Eyebrow / Hero"). */
-  /* Phone: tag above the label (one line won't fit at 390); from 560px one row as in Figma. */
-  .phero__badge {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    max-width: 100%;
-    padding: 4px 10px 6px;
-    background: var(--button-secondary-bg);
-    border: var(--border-width-thin, 0.5px) solid var(--button-secondary-border);
-  }
-  .phero__badge-label {
-    font-size: 12px;
-    line-height: 20px;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-  .phero__badge :global(.tag-red) { font-size: 12px; }
   .phero__title {
     max-width: 960px;
     font-size: 32px;
@@ -98,13 +73,8 @@ const hero = await getHomeSection('ppfHero');
     to { opacity: 1; transform: translateY(0); }
   }
 
-  @media (min-width: 560px) {
-    .phero__badge { flex-direction: row; gap: 8px; padding: 4px 10px 4px 4px; }
-  }
   @media (min-width: 768px) {
     .phero__title { font-size: 44px; line-height: 52px; }
-    .phero__badge-label,
-    .phero__badge :global(.tag-red) { font-size: 14px; }
   }
   @media (min-width: 1024px) {
     .phero { padding-top: calc(85px + 75px); padding-bottom: 100px; }

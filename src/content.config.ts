@@ -238,12 +238,8 @@ const ppfAudience = ppfSingleton('audience', z.object({
 }));
 const ppfExamples = ppfSingleton('examples', z.object({
   eyebrow: optionalText, title: optionalText, subtitle: optionalText,
-  items: z.array(z.object({
-    project: z.string(), // slug of a project: its thumbnail + live-site link are used
-    name: optionalText, // empty = the project's title
-    tag: optionalText,
-    text: optionalText,
-  })).default([]),
+  // Project slugs, shown as the same Work cards as the Home "Real work" grid (Emon, 2026-12-12).
+  projects: z.array(z.string().nullish()).default([]).transform((a) => a.filter((v): v is string => Boolean(v))),
 }));
 const ppfSeo = ppfSingleton('seo', z.object({
   eyebrow: optionalText, title: optionalText, text: optionalText,
@@ -257,6 +253,12 @@ const ppfFaq = ppfSingleton('faq', z.object({
     .object({ title: optionalText, text: optionalText, ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') })
     .default({ title: '', text: '', ctaLabel: 'Book a Free Call' }),
 }));
+
+// ─── Work page (/work) — Figma 693:31932 ────────────────────────────────────
+const workHero = defineCollection({
+  loader: glob({ pattern: 'hero.yaml', base: './src/content/work' }),
+  schema: z.object({ tag: optionalText, label: optionalText, title: z.string(), subtitle: optionalText }),
+});
 
 // ─── Testimonials (collection) — slider + pricing mini quotes ───────────────
 const testimonials = defineCollection({
@@ -345,4 +347,5 @@ export const collections = {
   projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase,
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
+  workHero,
 };

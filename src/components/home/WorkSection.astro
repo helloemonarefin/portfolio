@@ -17,30 +17,49 @@ interface Props {
   fullWidth?: boolean;
   /** Desktop columns (2 by default). */
   columns?: 2 | 3;
+  /** Heading. Empty = no heading, the filters sit on the right (Work page: the hero is the heading). */
+  title?: string;
+  /** Show every project (no "See all projects" button) — Work page, Figma 693:31939. */
+  showAll?: boolean;
 }
-const { projects, id = 'work', fullWidth = false, columns = 2 } = Astro.props;
+const { projects, id = 'work', fullWidth = false, columns = 2, title = 'Real work. Real impact.', showAll = false } = Astro.props;
 
 // Categories from Keystatic → Content → Categories; only the ones at least one project uses.
 const categories = await getCategories(projects);
 // "All" shows the first 6; "See all projects" reveals the rest. A category filter always shows all its projects.
 const LIMIT = 6;
-const hasMore = projects.length > LIMIT;
+const hasMore = !showAll && projects.length > LIMIT;
 const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, label }) => ({ value, label }))];
 ---
 
-<section id={id} class="section work" aria-labelledby={`${id}-title`} data-work-section data-filter-state="all">
+<section
+  id={id}
+  class:list={['section', 'work', { 'is-expanded': showAll, 'work--no-title': !title }]}
+  aria-labelledby={title ? `${id}-title` : undefined}
+  aria-label={title ? undefined : 'Projects'}
+  data-work-section
+  data-filter-state="all"
+>
   <div class:list={['container', 'section__inner', { 'container--full': fullWidth }]}>
-    <SectionHeader title="Real work. Real impact." id={`${id}-title`} stackUntilXl>
-      <div class="filters" role="group" aria-label="Filter projects">
-        {
-          filters.map((f) => (
+    {title ? (
+      <SectionHeader title={title} id={`${id}-title`} stackUntilXl>
+        <div class="filters" role="group" aria-label="Filter projects">
+          {filters.map((f) => (
             <button class="chip t-label" type="button" data-reveal data-filter={f.value} aria-pressed={f.value === 'all' ? 'true' : 'false'}>
               {f.label}
             </button>
-          ))
-        }
+          ))}
+        </div>
+      </SectionHeader>
+    ) : (
+      <div class="filters filters--end" role="group" aria-label="Filter projects">
+        {filters.map((f) => (
+          <button class="chip t-label" type="button" data-reveal data-filter={f.value} aria-pressed={f.value === 'all' ? 'true' : 'false'}>
+            {f.label}
+          </button>
+        ))}
       </div>
-    </SectionHeader>
+    )}
 
     <ul class:list={['work__grid', { 'work__grid--3': columns === 3 }]} role="list">
       {
@@ -109,6 +128,14 @@ const filters = [{ value: 'all', label: 'All' }, ...categories.map(({ value, lab
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  /* No heading (Work page): filters on the right from desktop, as in Figma. */
+  @media (min-width: 1024px) {
+    .filters--end { justify-content: flex-end; }
+  }
+  .work--no-title { padding-top: 24px; }
+  @media (min-width: 1024px) {
+    .work--no-title { padding-top: 32px; }
   }
   .chip {
     height: 36px;

@@ -1,0 +1,49 @@
+---
+/**
+ * Hero badge — Figma component "Eyebrow / Hero" (693:33254): white box, 0.5px border, a red tag
+ * (category) + grey label. Used by the PPF Studios and Work page heroes.
+ * Phone: tag above the label when one line won't fit; one row from 560px.
+ */
+interface Props {
+  tag?: string;
+  label?: string;
+  class?: string;
+}
+const { tag, label, class: className } = Astro.props;
+---
+
+{
+  (tag || label) && (
+    <p class:list={['hbadge', className]}>
+      {tag && <span class="tag-red"><span class="tag-red__dot" aria-hidden="true" />{tag}</span>}
+      {label && <span class="hbadge__label">{label}</span>}
+    </p>
+  )
+}
+
+<style>
+  .hbadge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 4px 10px 6px;
+    background: var(--button-secondary-bg);
+    border: var(--border-width-thin, 0.5px) solid var(--button-secondary-border);
+  }
+  .hbadge__label {
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .hbadge :global(.tag-red) { font-size: 12px; }
+  @media (min-width: 560px) {
+    .hbadge { flex-direction: row; gap: 8px; padding: 4px 10px 4px 4px; }
+  }
+  @media (min-width: 768px) {
+    .hbadge__label,
+    .hbadge :global(.tag-red) { font-size: 14px; }
+  }
+</style>

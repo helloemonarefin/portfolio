@@ -1,0 +1,32 @@
+---
+/**
+ * Work — /work. Figma "Agency Approach" → "Work — /work" (693:31932).
+ * Hero · all projects (same filters + cards as the Home "Real work" section, no "See all") · Book a call · Footer.
+ * Hero copy: Keystatic → Work page → Hero. Projects + order: Keystatic → Content.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import WorkHero from '../components/work/WorkHero.astro';
+import WorkSection from '../components/home/WorkSection.astro';
+import BookCall from '../components/home/BookCall.astro';
+import ProjectModal from '../components/home/ProjectModal.astro';
+import { getProjects, getSettings } from '../lib/content';
+
+const projects = await getProjects();
+const settings = await getSettings();
+---
+
+<Base
+  title="Work — Websites designed and built by Emon Arefin"
+  description="Websites I’ve designed and built for studios, service businesses, nonprofits and creators."
+>
+  <Nav />
+  <main>
+    <WorkHero />
+    <WorkSection projects={projects} fullWidth title="" showAll />
+    <BookCall calLink={settings.calLink} />
+  </main>
+  {projects.map((p, i) => <ProjectModal project={p} index={i + 1} total={projects.length} />)}
+  <Footer />
+</Base>

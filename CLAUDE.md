@@ -19,7 +19,7 @@ If they disagree or something isn't covered: check Figma, then ask Emon. Never i
 
 ## Status
 - Stack: Astro 7.4.7, TypeScript strict, Node 26, plain CSS.
-- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Home v2 done 2026-12-12 (local commits, not pushed); /ppf-studios built 2026-12-12; next = remaining pages from Figma "Agency Approach" (689:121). Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
+- Current phase: **9 — Deploy (in progress, Emon's go-ahead 2026-11-10)**. Home v2 done 2026-12-12 (local commits, not pushed); /ppf-studios + /work built 2026-12-12; next = remaining pages from Figma "Agency Approach" (689:121). Host: Netlify. Repo: github.com/helloemonarefin/portfolio (private).
 - `/styleguide` kept as a private reference page (noindex, not linked) — Emon, 2026-11-10.
 
 ## Decisions log
@@ -79,6 +79,8 @@ If they disagree or something isn't covered: check Figma, then ask Emon. Never i
 - 2026-12-12 — Home v2 round 3 (Emon): orange photo + accent buttons turn `--accent-hover` #E62109 on hover (photo chip/label still move; accent has no movement). Hero note = three words 2px apart, no spaces around the dot (Figma 693:31244) so it matches the button width. Hero logos: optional `url` per logo (Keystatic → Hero → Website link) — whole cell links, new tab, hover = --bg-tertiary. Testimonials row now full width both sides (Embla `align` fn keeps the active card on the column edge).
 - 2026-12-12 — New page /ppf-studios from Figma "PPF Studios — /ppf-studios" (693:31623). New sections in src/components/ppf/ (PpfHero, CardSection, Audience, Examples, BuiltToBeFound); Keystatic group "PPF Studios page" (src/content/ppf/*.yaml). How it works, Pricing, Testimonials, Book a call reuse the Home entries; FAQ takes `section="ppfFaq"`. Examples link to projects (thumbnail + live site). SectionIntro `smallEyebrow` = 12px label (Figma on this page). Not linked from the nav yet.
 - 2026-12-12 — /ppf-studios linked from the footer Services item "PPF studio websites". Footer service links (Settings → industries) now accept site paths (/page) as well as full URLs. Rule (Emon): every new page gets an entry point; if none fits, ask.
+- 2026-12-12 — Arrow Button: both arrows travel 40px (the full box) so no tail of the outgoing arrow stays visible. PPF Examples = the Home WorkCard + ProjectModal (no Concept tag / text / live-site link); Keystatic → PPF Studios page → Examples is now just a project list.
+- 2026-12-12 — New page /work (Figma 693:31932): WorkHero (shared `ui/HeroBadge.astro`, also used by PpfHero) + WorkSection with `title=""` (filters only, right-aligned) and `showAll` (no "See all") + Book a call. Keystatic "Work page" → Hero (src/content/work/hero.yaml). Entry point: nav + footer "Work" now go to /work (were /#work).
 - Still open: pricing badge pill radius (asked); Lens photo count (Emon to decide); sticky nav (ask in Phase 6); `sharp` install (ask in Phase 4).
 
 ## Dev commands

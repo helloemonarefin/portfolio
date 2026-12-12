@@ -181,7 +181,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 - **Hover rule:** hover effects apply only on real pointers (`@media (hover:hover) and (pointer:fine)`); keyboard `:focus-visible` gets the same effect.
 
 ### A6.2 Other UI pieces
-- **ArrowButton:** square, brand-red fill on hover; plays when any `.arrow-trigger` parent is hovered (Work card).
+- **ArrowButton:** square, brand-red fill on hover; arrows move the full 40px so none stays half-visible; plays when any `.arrow-trigger` parent is hovered (Work card).
 - **SectionIntro:** eyebrow + title + subtitle.
   - Props: `align` (start or center), `width` (title max width), `subWidth`.
 - **ContactLinks:** the bordered **email + WhatsApp** boxes (Figma "Home/Contact links").
@@ -279,7 +279,8 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | Group | Entries | Files |
 |---|---|---|
 | **Home page** | Hero · Testimonials (heading) · How it works · Pricing · FAQ · Book a call | `src/content/home/{hero,testimonials,how-it-works,faq,book}.yaml`, `src/content/pricing/pricing.yaml` |
-| **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
+| **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
+| **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons, About copy, stats | `src/content/settings/settings.yaml` |
 | **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
@@ -358,9 +359,10 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), ppf-studios.astro, about.astro, styleguide.astro (private reference, noindex, not linked)
-src/components/ui/      Button, ArrowButton, ContactLinks, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
+src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, styleguide.astro (private reference, noindex, not linked)
+src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall
+src/components/work/    WorkHero
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutIntro, NowTimeline, PhotoGrid
 src/components/layout/  Nav, Footer
@@ -373,6 +375,7 @@ netlify.toml            build command, NODE_VERSION 24
 ## C5. Status (2026-12-12)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify.
 - **Home — v2 is finished and committed locally** (commits `dee8b75`, `a760084`). **Not pushed yet**: waiting for Emon's go-ahead.
+- **/work built** (2026-12-12, Figma 693:31932). Entry point: nav + footer "Work".
 - **/ppf-studios built** (2026-12-12, Figma 693:31623). Entry point: footer → Services → "PPF studio websites".
 - **Rule (Emon, 2026-12-12):** every new page must be linked from an entry point (footer Services item, nav…). If none fits, ask Emon.
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
