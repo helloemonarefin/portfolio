@@ -14,12 +14,14 @@ interface Props {
   width?: string;
   /** Max width of the subheading (default 613px). */
   subWidth?: string;
+  /** Small label at 12px (Figma PPF Studios page) instead of 13/14. */
+  smallEyebrow?: boolean;
 }
-const { eyebrow, title, subtitle, id, align = 'left', width, subWidth } = Astro.props;
+const { eyebrow, title, subtitle, id, align = 'left', width, subWidth, smallEyebrow = false } = Astro.props;
 const vars = [width && `--intro-w:${width}`, subWidth && `--intro-sub-w:${subWidth}`].filter(Boolean).join(';');
 ---
 
-<div class:list={['intro', `intro--${align}`]} style={vars || undefined}>
+<div class:list={['intro', `intro--${align}`, { 'intro--small-eyebrow': smallEyebrow }]} style={vars || undefined}>
   {eyebrow && <p class="intro__eyebrow" data-reveal>{eyebrow}</p>}
   <h2 class="intro__title" id={id} data-reveal>{title}</h2>
   {subtitle && <p class="intro__sub" data-reveal>{subtitle}</p>}
@@ -56,10 +58,12 @@ const vars = [width && `--intro-w:${width}`, subWidth && `--intro-sub-w:${subWid
     letter-spacing: -0.02em;
     color: var(--text-secondary);
   }
+  .intro--small-eyebrow .intro__eyebrow { font-size: 12px; }
   .intro--center .intro__sub { margin-inline: auto; }
   @media (min-width: 1024px) {
     .intro { gap: 16px; }
     .intro__eyebrow { font-size: 14px; }
+    .intro--small-eyebrow .intro__eyebrow { font-size: 12px; }
     .intro__title { line-height: 56px; }
   }
 </style>

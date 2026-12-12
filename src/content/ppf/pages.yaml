@@ -1,0 +1,24 @@
+eyebrow: Pages your site includes
+title: Every page a PPF buyer looks for, built in.
+subtitle: >-
+  Buyers search for a specific service, check your work, then look for a price.
+  Each page answers one of those questions.
+items:
+  - title: Home
+    text: Your best work, your packages and one clear way to get a quote.
+  - title: PPF packages
+    text: Front shield, full front, full body and track packs, with what’s covered.
+  - title: Ceramic coating
+    text: Coating options, how long they last and how to care for them.
+  - title: Window tint
+    text: Shades, film types and what’s legal in your state.
+  - title: Gallery
+    text: Your work sorted by car, with close-ups of edges and corners.
+  - title: Reviews
+    text: Your Google reviews and real customer stories, in one place.
+  - title: About & warranty
+    text: Who you are, the films you use and the warranty behind them.
+  - title: Service areas
+    text: A page for each city you serve, so locals find you first.
+  - title: Get a quote
+    text: A short form that asks for the car, the package and the timing.

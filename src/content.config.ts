@@ -203,6 +203,59 @@ const homeBook = defineCollection({
   }),
 });
 
+// ─── PPF Studios page (/ppf-studios) — Figma "Agency Approach" → PPF Studios (2026-12-12) ───
+const ppfDir = './src/content/ppf';
+const ppfSingleton = <T extends z.ZodTypeAny>(file: string, schema: T) =>
+  defineCollection({ loader: glob({ pattern: `${file}.yaml`, base: ppfDir }), schema });
+const cardItems = z.array(z.object({ title: z.string(), text: optionalText })).default([]);
+
+const ppfHero = ppfSingleton('hero', z.object({
+  tag: optionalText,
+  label: optionalText,
+  titleMuted: optionalText,
+  title: z.string(),
+  subtitle: optionalText,
+  ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call'),
+  note: optionalText,
+}));
+const ppfProblems = ppfSingleton('problems', z.object({
+  eyebrow: optionalText, title: optionalText,
+  items: z.array(z.string()).default([]),
+  note: optionalText,
+}));
+const ppfFeatures = ppfSingleton('features', z.object({
+  eyebrow: optionalText, title: optionalText, subtitle: optionalText, items: cardItems,
+}));
+const ppfPages = ppfSingleton('pages', z.object({
+  eyebrow: optionalText, title: optionalText, subtitle: optionalText, items: cardItems,
+}));
+const ppfAudience = ppfSingleton('audience', z.object({
+  eyebrow: optionalText, title: optionalText,
+  chips: z.array(z.string()).default([]),
+  note: optionalText,
+}));
+const ppfExamples = ppfSingleton('examples', z.object({
+  eyebrow: optionalText, title: optionalText, subtitle: optionalText,
+  items: z.array(z.object({
+    project: z.string(), // slug of a project: its thumbnail + live-site link are used
+    name: optionalText, // empty = the project's title
+    tag: optionalText,
+    text: optionalText,
+  })).default([]),
+}));
+const ppfSeo = ppfSingleton('seo', z.object({
+  eyebrow: optionalText, title: optionalText, text: optionalText,
+  items: z.array(z.string()).default([]),
+}));
+const ppfFaq = ppfSingleton('faq', z.object({
+  eyebrow: optionalText,
+  title: optionalText,
+  items: z.array(z.object({ question: z.string(), answer: optionalText })).default([]),
+  card: z
+    .object({ title: optionalText, text: optionalText, ctaLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') })
+    .default({ title: '', text: '', ctaLabel: 'Book a Free Call' }),
+}));
+
 // ─── Testimonials (collection) — slider + pricing mini quotes ───────────────
 const testimonials = defineCollection({
   loader: glob({ pattern: '*/index.yaml', base: './src/content/testimonials', generateId: folderId }),
@@ -289,4 +342,5 @@ const showcase = defineCollection({
 export const collections = {
   projects, projectOrder, categories, photos, settings, pricing, motion, design, showcase,
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
+  ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
 };

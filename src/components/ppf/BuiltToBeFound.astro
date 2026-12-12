@@ -1,0 +1,103 @@
+---
+/**
+ * Built to be found — Figma 693:31758. Desktop: heading (480 wide) left, grey checklist card right,
+ * 64 apart. Phone: stacked. Check icon = the Pricing one (Figma "Home / Check row").
+ * Copy: Keystatic → PPF Studios page → Built to be found.
+ */
+import { getHomeSection } from '../../lib/content';
+
+const data = await getHomeSection('ppfSeo');
+---
+
+<section class="band seo" aria-labelledby="seo-title">
+  <div class="container container--narrow seo__inner">
+    <div class="seo__head">
+      {data.eyebrow && <p class="seo__eyebrow" data-reveal>{data.eyebrow}</p>}
+      {data.title && <h2 class="seo__title" id="seo-title" data-reveal>{data.title}</h2>}
+      {data.text && <p class="seo__text" data-reveal>{data.text}</p>}
+    </div>
+    {
+      data.items.length > 0 && (
+        <ul class="seo__list" role="list" data-reveal>
+          {data.items.map((item) => (
+            <li class="seo__item">
+              <svg class="seo__check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <circle cx="9" cy="9" r="9" />
+                <path d="M5.5 9.2L7.8 11.5L12.5 6.6" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .seo { padding-top: 0; }
+  .seo__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .seo__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .seo__eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .seo__title {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .seo__text {
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: -0.01em;
+    color: var(--text-secondary);
+  }
+  .seo__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 24px 20px;
+    background: var(--bg-secondary);
+  }
+  .seo__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+  .seo__check { flex: none; margin-top: 2.5px; }
+  .seo__check circle { fill: var(--bg-tertiary); }
+  .seo__check path {
+    fill: none;
+    stroke: var(--text-primary);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (min-width: 1024px) {
+    .seo__inner { flex-direction: row; align-items: flex-start; gap: 64px; }
+    .seo__head { flex: none; width: 480px; gap: 16px; }
+    .seo__title { font-size: 40px; line-height: 48px; }
+    .seo__text { font-size: 17px; line-height: 27px; }
+    .seo__list { flex: 1; padding: 32px; }
+  }
+</style>

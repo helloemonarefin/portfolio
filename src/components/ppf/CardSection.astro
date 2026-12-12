@@ -1,0 +1,116 @@
+---
+/**
+ * Heading + grid of grey cards (+ optional text under it). Used three times on the PPF Studios page
+ * (Figma 693:31640 "Problems", 693:31653 "What you get", 693:31679 "Pages included").
+ *  - quote: one 22/30 line per card (Problems)
+ *  - card:  title 20/28 + grey text (What you get, Pages)
+ * Grid: 1 column on phones, 2 on tablets, 3 on desktop; cards in a row share the tallest height.
+ */
+import SectionIntro from '../ui/SectionIntro.astro';
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  /** Figma heading text-box width, e.g. "900px". */
+  titleWidth?: string;
+  items: { title?: string; text?: string }[];
+  variant?: 'quote' | 'card';
+  note?: string;
+  /** Section padding: band = 72/120 both sides; flush = no top padding; problems = small top. */
+  spacing?: 'band' | 'flush' | 'problems';
+  /** Gap between card title and text: 12 (What you get) or 10 (Pages). */
+  tight?: boolean;
+}
+const { id, eyebrow, title, subtitle, titleWidth, items, variant = 'card', note, spacing = 'band', tight = false } = Astro.props;
+---
+
+<section class:list={['band', 'cards', `cards--${spacing}`]} aria-labelledby={`${id}-title`}>
+  <div class="container container--narrow cards__inner">
+    {title && <SectionIntro eyebrow={eyebrow} title={title} subtitle={subtitle} id={`${id}-title`} width={titleWidth} subWidth="680px" smallEyebrow />}
+    <ul class:list={['cards__grid', { 'cards__grid--tight': tight }]} role="list">
+      {
+        items.map((item) => (
+          <li class:list={['cards__card', `cards__card--${variant}`]} data-reveal>
+            {variant === 'quote' ? (
+              <p class="cards__quote">{item.text}</p>
+            ) : (
+              <>
+                <h3 class="cards__title">{item.title}</h3>
+                {item.text && <p class="cards__text">{item.text}</p>}
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    {note && <p class="cards__note" data-reveal>{note}</p>}
+  </div>
+</section>
+
+<style>
+  .cards--flush { padding-top: 0; }
+  .cards--problems { padding-top: 16px; }
+  .cards__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .cards__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .cards__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 20px;
+    background: var(--bg-secondary);
+  }
+  .cards__grid--tight .cards__card { gap: 10px; }
+  .cards__quote {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .cards__title {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .cards__text {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-secondary);
+  }
+  .cards__note {
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 768px) {
+    .cards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .cards--problems { padding-top: 40px; }
+    .cards__inner { gap: 48px; }
+    .cards__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .cards__card { padding: 32px 28px; }
+    .cards__grid--tight .cards__card { padding: 28px; }
+    .cards__quote { font-size: 22px; line-height: 30px; }
+    .cards__title { font-size: 20px; line-height: 28px; }
+    .cards__text { font-size: 16px; line-height: 25px; }
+    .cards__note { font-size: 18px; line-height: 27px; }
+  }
+</style>

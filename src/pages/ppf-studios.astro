@@ -1,0 +1,67 @@
+---
+/**
+ * PPF Studios — /ppf-studios. Figma "Agency Approach" → "PPF Studios — /ppf-studios" (693:31623).
+ * Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples · Built to be found
+ * · How it works · Pricing · Testimonials · FAQ · Book a call · Footer.
+ * New sections: Keystatic → PPF Studios page. How it works, Pricing, Testimonials and Book a call
+ * are the Home page sections (same copy, edited under Home page).
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import PpfHero from '../components/ppf/PpfHero.astro';
+import CardSection from '../components/ppf/CardSection.astro';
+import Audience from '../components/ppf/Audience.astro';
+import Examples from '../components/ppf/Examples.astro';
+import BuiltToBeFound from '../components/ppf/BuiltToBeFound.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Faq from '../components/home/Faq.astro';
+import BookCall from '../components/home/BookCall.astro';
+import { getHomeSection, getSettings } from '../lib/content';
+
+const settings = await getSettings();
+const problems = await getHomeSection('ppfProblems');
+const features = await getHomeSection('ppfFeatures');
+const pages = await getHomeSection('ppfPages');
+---
+
+<Base
+  title="Websites for PPF & Ceramic Coating Studios — Emon Arefin"
+  description="Websites for PPF, ceramic coating and tint studios: your packages, your prices, your work on real cars, and one easy way to ask for a quote. See your homepage before you pay."
+>
+  <Nav />
+  <main>
+    <PpfHero />
+    <CardSection
+      id="problems"
+      spacing="problems"
+      variant="quote"
+      eyebrow={problems.eyebrow}
+      title={problems.title}
+      items={problems.items.map((text) => ({ text }))}
+      note={problems.note}
+    />
+    <CardSection id="features" eyebrow={features.eyebrow} title={features.title} subtitle={features.subtitle} items={features.items} />
+    <CardSection
+      id="pages"
+      spacing="flush"
+      tight
+      eyebrow={pages.eyebrow}
+      title={pages.title}
+      subtitle={pages.subtitle}
+      titleWidth="900px"
+      items={pages.items}
+    />
+    <Audience />
+    <Examples />
+    <BuiltToBeFound />
+    <HowItWorks />
+    <Pricing />
+    <Testimonials />
+    <Faq section="ppfFaq" />
+    <BookCall calLink={settings.calLink} />
+  </main>
+  <Footer />
+</Base>

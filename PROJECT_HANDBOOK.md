@@ -64,6 +64,7 @@ Defaults live in `src/styles/tokens.css`. **Keystatic → Design → Colours ove
 | `--button-primary-text` | `#FFFFFF` | Button text |
 | `--button-primary-chip` | `rgba(255,255,255,.16)` | The square chip inside the dark button |
 | `--button-primary-bg-hover` | `#FF280F` | **Brand red.** Dark button hover, orange buttons, red dots/tags |
+| `--accent-hover` | `#E62109` | Orange buttons (photo + accent) on hover, ~2 steps darker |
 | `--accent-tint` | `rgba(255,40,15,.06)` | Background of red tags |
 | `--button-secondary-bg` / `-text` / `-border` | `#FFFFFF` / `#162026` / `#E3E5E8` | Plain Secondary button |
 | `--surface-overlay` | `rgba(255,255,255,.90)` | Frosted sticky nav (with 12px blur) |
@@ -171,8 +172,8 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 | Variant | Look | Hover / keyboard focus |
 |---|---|---|
 | `primary` (dark) | `#162026` bg, white label 14px 500, 32px chip with chevron 4px from the edges | **Background → red `#FF280F`**; chip slides from the left edge to the right edge; hug label slides left (−32 md / −28 sm) |
-| `photo` (orange, "Book a Free Call") | **Red** bg, 40px tall, label 16px −0.02em, 32px light chip holding Emon's photo | **Stays red** (Emon, 2026-12-12). Only the photo chip slides to the right and the label slides left (−30) |
-| `accent` (orange, no chip) | Red bg, 16px label, padding 0 14 | **No hover change** |
+| `photo` (orange, "Book a Free Call") | **Red** bg, 40px tall, label 16px −0.02em, 32px light chip holding Emon's photo | Background → `--accent-hover` (slightly darker); photo chip slides to the right, label slides left (−30) |
+| `accent` (orange, no chip) | Red bg, 16px label, padding 0 14 | Background → `--accent-hover`; nothing moves |
 | `secondary` (plain) | White, 0.5px border | Background → red, text → white |
 | `secondary-chip` | White, 1px border, grey chip | Chip widens (legacy, unused) |
 
@@ -198,7 +199,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
    - Links Home · Work · Pricing · About, plus a "Book a free call" dark button.
    - Phone: menu that unrolls, links, button, social boxes.
 2. **Hero:**
-   - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; 2 columns on phone).
+   - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; 2 columns on phone; each cell can link to the client's site — Keystatic → Hero → Website link).
    - Sticky with a scroll parallax; when it is taller than the screen, JS pins it.
 3. **Showcase:**
    - Two Embla rows, autoplay, loop, drag; grey dots bar (active = pill).
@@ -208,7 +209,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
    - "All" shows the first 6 projects plus a "See all projects" button.
 5. **Testimonials:**
    - Embla loop + Autoplay: **moves one card every 3s**; pauses only while dragging or when the tab is hidden.
-   - Cards 529px wide (phone: screen − 56); the left edge is clipped at the column.
+   - Cards 529px wide (phone: screen − 56); the row runs full width on both sides, the active card lines up with the column edge.
    - Arrows and square dots underneath.
 6. **How it works:** 3 step cards (number, title, text, divider, red tag).
 7. **Pricing:**
@@ -278,6 +279,7 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | Group | Entries | Files |
 |---|---|---|
 | **Home page** | Hero · Testimonials (heading) · How it works · Pricing · FAQ · Book a call | `src/content/home/{hero,testimonials,how-it-works,faq,book}.yaml`, `src/content/pricing/pricing.yaml` |
+| **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons, About copy, stats | `src/content/settings/settings.yaml` |
 | **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
@@ -356,9 +358,10 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), about.astro, styleguide.astro (private reference, noindex, not linked)
+src/pages/              index.astro (Home), ppf-studios.astro, about.astro, styleguide.astro (private reference, noindex, not linked)
 src/components/ui/      Button, ArrowButton, ContactLinks, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall
+src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutIntro, NowTimeline, PhotoGrid
 src/components/layout/  Nav, Footer
 src/lib/                content.ts (data helpers), design.ts, motion.ts
@@ -370,6 +373,7 @@ netlify.toml            build command, NODE_VERSION 24
 ## C5. Status (2026-12-12)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify.
 - **Home — v2 is finished and committed locally** (commits `dee8b75`, `a760084`). **Not pushed yet**: waiting for Emon's go-ahead.
+- **/ppf-studios built** (2026-12-12, Figma 693:31623). Not linked from the nav yet.
 - **Next:** build the **rest of the pages** from the Figma "Agency Approach" page (node `689:121`), one page at a time, reusing the components above (SectionIntro, Button `photo` / `accent`, `.band`, `.container--narrow`, `.tag-red`, ContactLinks). Give each new page its own Keystatic group (e.g. "About page"), following the Home page pattern.
 - **Uncommitted on purpose:** Emon's own project media edits (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`). Ask before committing them.
 

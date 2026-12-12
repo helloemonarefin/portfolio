@@ -131,6 +131,7 @@ export default config({
     brand: { name: 'Emon Arefin' },
     navigation: {
       'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
+      'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
       Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
       Settings: ['settings'],
       Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
@@ -424,6 +425,136 @@ export default config({
           description: 'e.g. "20 min · Google Meet", "GMT+6".',
           itemLabel: (props) => props.value || 'Text',
         }),
+      },
+    }),
+
+    // ─── PPF Studios page (/ppf-studios), top to bottom. How it works, Pricing, Testimonials and
+    //     Book a call on that page use the Home page entries.
+    ppfHero: singleton({
+      label: 'Hero',
+      path: 'src/content/ppf/hero',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "PPF STUDIOS"' }),
+        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "WEBSITES FOR PPF, CERAMIC & TINT STUDIOS"' }),
+        titleMuted: fields.text({ label: 'Heading — grey start', description: 'Shown in grey before the heading, e.g. "I help".' }),
+        title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Scrolls to Book a call.' }),
+        note: fields.text({ label: 'Small text under the button' }),
+      },
+    }),
+    ppfProblems: singleton({
+      label: 'Sound familiar?',
+      path: 'src/content/ppf/problems',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Sound familiar?' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        items: fields.array(fields.text({ label: 'Quote', multiline: true }), {
+          label: 'Quotes (grey cards)',
+          description: 'Three fit one row. Type the quote marks yourself.',
+          itemLabel: (props) => props.value || 'Quote',
+        }),
+        note: fields.text({ label: 'Text under the cards', multiline: true }),
+      },
+    }),
+    ppfFeatures: singleton({
+      label: 'What you get',
+      path: 'src/content/ppf/features',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'What you get' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true, description: 'Optional. Empty = hidden.' }),
+        items: fields.array(
+          fields.object({ title: fields.text({ label: 'Title', validation: { isRequired: true } }), text: fields.text({ label: 'Text', multiline: true }) }),
+          { label: 'Cards', description: 'Three per row on desktop.', itemLabel: (props) => props.fields.title.value || 'Card' },
+        ),
+      },
+    }),
+    ppfPages: singleton({
+      label: 'Pages included',
+      path: 'src/content/ppf/pages',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Pages your site includes' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        items: fields.array(
+          fields.object({ title: fields.text({ label: 'Page name', validation: { isRequired: true } }), text: fields.text({ label: 'Text', multiline: true }) }),
+          { label: 'Pages', description: 'Three per row on desktop.', itemLabel: (props) => props.fields.title.value || 'Page' },
+        ),
+      },
+    }),
+    ppfAudience: singleton({
+      label: 'Who it’s for',
+      path: 'src/content/ppf/audience',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Who it’s for' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        chips: fields.array(fields.text({ label: 'Text' }), { label: 'Grey chips', itemLabel: (props) => props.value || 'Chip' }),
+        note: fields.text({ label: 'Text under the chips', multiline: true }),
+      },
+    }),
+    ppfExamples: singleton({
+      label: 'Examples',
+      path: 'src/content/ppf/examples',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Examples' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        subtitle: fields.text({ label: 'Subheading', multiline: true }),
+        items: fields.array(
+          fields.object({
+            project: fields.relationship({
+              label: 'Project',
+              collection: 'projects',
+              description: 'Its thumbnail (image or video) and live-site link are used here.',
+              validation: { isRequired: true },
+            }),
+            name: fields.text({ label: 'Name', description: 'Optional. Empty = the project’s title.' }),
+            tag: fields.text({ label: 'Grey tag', description: 'e.g. "Concept"' }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Examples', description: 'Two per row on desktop.', itemLabel: (props) => props.fields.name.value || props.fields.project.value || 'Example' },
+        ),
+      },
+    }),
+    ppfSeo: singleton({
+      label: 'Built to be found',
+      path: 'src/content/ppf/seo',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'Local SEO + AI search' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        text: fields.text({ label: 'Text', multiline: true }),
+        items: fields.array(fields.text({ label: 'Text' }), { label: 'Checklist', itemLabel: (props) => props.value || 'Item' }),
+      },
+    }),
+    ppfFaq: singleton({
+      label: 'FAQ',
+      path: 'src/content/ppf/faq',
+      format: { data: 'yaml' },
+      schema: {
+        eyebrow: fields.text({ label: 'Small label', defaultValue: 'FAQ' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        items: fields.array(
+          fields.object({
+            question: fields.text({ label: 'Question', validation: { isRequired: true } }),
+            answer: fields.text({ label: 'Answer', multiline: true }),
+          }),
+          { label: 'Questions', description: 'The first one starts open. Drag to reorder.', itemLabel: (props) => props.fields.question.value || 'Question' },
+        ),
+        card: fields.object(
+          {
+            title: fields.text({ label: 'Title', defaultValue: 'Can’t find your answer?' }),
+            text: fields.text({ label: 'Text', defaultValue: 'Book a free call and let’s talk it through.' }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
+          },
+          { label: 'Card under the heading', description: 'The email and WhatsApp boxes come from Settings.' },
+        ),
       },
     }),
 

@@ -1,0 +1,18 @@
+eyebrow: Examples
+title: What a studio site can look like.
+subtitle: >-
+  Both are concept projects, designed to show the approach. Your site is built
+  around your packages and your photos.
+items:
+  - project: amperfilm
+    name: amperfilm
+    tag: Concept
+    text: >-
+      An EV-only PPF studio where buyers pick their car and see a price in 60
+      seconds.
+  - project: northvale-atelier
+    name: Northvale Atelier
+    tag: Concept
+    text: >-
+      A by-appointment studio for collector cars, where every section answers a
+      trust question.

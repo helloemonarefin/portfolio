@@ -1,0 +1,61 @@
+---
+/**
+ * Who it's for — Figma 693:31716. Heading, wrapping grey chips, a line of text.
+ * Copy: Keystatic → PPF Studios page → Who it's for.
+ */
+import SectionIntro from '../ui/SectionIntro.astro';
+import { getHomeSection } from '../../lib/content';
+
+const data = await getHomeSection('ppfAudience');
+---
+
+<section class="band aud" aria-labelledby="aud-title">
+  <div class="container container--narrow aud__inner">
+    {data.title && <SectionIntro eyebrow={data.eyebrow} title={data.title} id="aud-title" width="900px" smallEyebrow />}
+    {
+      data.chips.length > 0 && (
+        <ul class="aud__chips" role="list" data-reveal>
+          {data.chips.map((c) => <li class="aud__chip">{c}</li>)}
+        </ul>
+      )
+    }
+    {data.note && <p class="aud__note" data-reveal>{data.note}</p>}
+  </div>
+</section>
+
+<style>
+  .aud { padding-top: 0; }
+  .aud__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .aud__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+  .aud__chip {
+    padding: 10px 16px;
+    background: var(--bg-secondary);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .aud__note {
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  @media (min-width: 1024px) {
+    .aud__inner { gap: 48px; }
+    .aud__chips { gap: 12px; }
+    .aud__chip { padding: 14px 20px; font-size: 17px; line-height: 24px; }
+    .aud__note { font-size: 18px; line-height: 27px; }
+  }
+</style>

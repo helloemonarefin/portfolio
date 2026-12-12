@@ -13,7 +13,12 @@ import ContactLinks from '../ui/ContactLinks.astro';
 import portrait from '../../assets/brand/portrait.jpg';
 import { getHomeSection } from '../../lib/content';
 
-const faq = await getHomeSection('homeFaq');
+interface Props {
+  /** Which page's FAQ to show (Keystatic → Home page / PPF Studios page → FAQ). */
+  section?: 'homeFaq' | 'ppfFaq';
+}
+const { section = 'homeFaq' } = Astro.props;
+const faq = await getHomeSection(section);
 ---
 
 <section class="band faq" aria-labelledby="faq-title">

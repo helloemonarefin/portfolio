@@ -1,0 +1,131 @@
+---
+/**
+ * Examples — Figma 693:31735. Heading, then two project cards: thumbnail (image or video from the
+ * linked project), name + grey tag, text, "View live site ↗" (the project's live-site link).
+ * Copy: Keystatic → PPF Studios page → Examples.
+ */
+import { getEntry } from 'astro:content';
+import SectionIntro from '../ui/SectionIntro.astro';
+import Media from '../ui/Media.astro';
+import RollText from '../ui/RollText.astro';
+import Icon from '../ui/Icon.astro';
+import { getHomeSection } from '../../lib/content';
+
+const data = await getHomeSection('ppfExamples');
+const items = (
+  await Promise.all(
+    data.items.map(async (item) => {
+      const project = await getEntry('projects', item.project);
+      if (!project) console.warn(`[ppf examples] project "${item.project}" not found — skipped`);
+      return project && { ...item, project };
+    }),
+  )
+).filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+{
+  items.length > 0 && (
+    <section class="band ex" aria-labelledby="ex-title">
+      <div class="container container--narrow ex__inner">
+        {data.title && <SectionIntro eyebrow={data.eyebrow} title={data.title} subtitle={data.subtitle} id="ex-title" subWidth="680px" smallEyebrow />}
+        <ul class="ex__grid" role="list">
+          {items.map(({ project, name, tag, text }) => {
+            const live = project.data.liveSite;
+            return (
+              <li class="ex__item" data-reveal>
+                <div class="ex__media">
+                  <Media media={project.data.thumbnail} alt="" widths={[600, 900, 1200]} sizes="(min-width: 1024px) 588px, (min-width: 768px) 50vw, 100vw" />
+                </div>
+                <div class="ex__title-row">
+                  <h3 class="ex__name">{name || project.data.title}</h3>
+                  {tag && <span class="ex__tag">{tag}</span>}
+                </div>
+                {text && <p class="ex__text">{text}</p>}
+                {live.show && live.url && (
+                  <a class="ex__link roll-trigger" href={live.url} {...(live.newTab !== false ? { target: '_blank', rel: 'noopener' } : {})}>
+                    <RollText text={live.label} />
+                    <Icon name="arrow-up-right-sm" />
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .ex__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .ex__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  .ex__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  /* Figma: 588 × 394 at desktop. */
+  .ex__media {
+    width: 100%;
+    aspect-ratio: 588 / 394;
+    overflow: hidden;
+    background: var(--bg-secondary);
+  }
+  .ex__media :global(img),
+  .ex__media :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ex__title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ex__name {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .ex__tag {
+    padding: 3px 8px;
+    background: var(--bg-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--text-secondary);
+  }
+  .ex__text {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-secondary);
+  }
+  .ex__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  @media (min-width: 768px) {
+    .ex__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .ex__inner { gap: 48px; }
+    .ex__text { font-size: 16px; line-height: 25px; }
+  }
+</style>

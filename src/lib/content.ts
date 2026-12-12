@@ -67,9 +67,11 @@ export async function getCategories(projects: Project[]) {
 
 /** Home page sections (Keystatic → Home page). Each lives in src/content/home/<file>.yaml. */
 type HomeSection = 'homeHero' | 'homeTestimonials' | 'homeHow' | 'homeFaq' | 'homeBook';
-export async function getHomeSection<C extends HomeSection>(collection: C) {
+type PpfSection = 'ppfHero' | 'ppfProblems' | 'ppfFeatures' | 'ppfPages' | 'ppfAudience' | 'ppfExamples' | 'ppfSeo' | 'ppfFaq';
+/** One page-section singleton (Keystatic → Home page / PPF Studios page). */
+export async function getHomeSection<C extends HomeSection | PpfSection>(collection: C) {
   const [entry] = await getCollection(collection);
-  if (!entry) throw new Error(`Missing ${collection} — open /keystatic → Home page and save it once.`);
+  if (!entry) throw new Error(`Missing ${collection} — open /keystatic and save that section once.`);
   return entry.data as CollectionEntry<C>['data'];
 }
 

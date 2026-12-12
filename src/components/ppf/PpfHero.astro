@@ -1,0 +1,115 @@
+---
+/**
+ * PPF Studios hero — Figma "Agency Approach" → PPF Studios → Hero (693:31625).
+ * Centred: badge (red tag + grey label), title with grey "I help", subtitle, photo button, small note.
+ * No portrait/arc here (that is Home only). Copy: Keystatic → PPF Studios page → Hero.
+ */
+import Button from '../ui/Button.astro';
+import { getHomeSection } from '../../lib/content';
+
+const hero = await getHomeSection('ppfHero');
+---
+
+<section class="phero" aria-labelledby="phero-title">
+  <div class="container container--narrow phero__inner">
+    {
+      (hero.tag || hero.label) && (
+        <p class="phero__badge phero__in phero__in--1">
+          {hero.tag && <span class="tag-red"><span class="tag-red__dot" aria-hidden="true" />{hero.tag}</span>}
+          {hero.label && <span class="phero__badge-label">{hero.label}</span>}
+        </p>
+      )
+    }
+    <h1 id="phero-title" class="phero__title phero__in phero__in--2">
+      {hero.titleMuted && <span class="phero__muted">{hero.titleMuted} </span>}{hero.title}
+    </h1>
+    {hero.subtitle && <p class="phero__sub phero__in phero__in--3">{hero.subtitle}</p>}
+    <span class="phero__cta phero__in phero__in--4"><Button label={hero.ctaLabel} variant="photo" href="#book" /></span>
+    {hero.note && <p class="phero__note phero__in phero__in--5">{hero.note}</p>}
+  </div>
+</section>
+
+<style>
+  /* Figma: 160 top (nav 85 + 75), 100 bottom; items 20 apart, +12 above the button. */
+  .phero {
+    padding-top: calc(64px + 48px);
+    padding-bottom: 56px;
+    background: var(--bg-primary);
+  }
+  .phero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  /* Badge: white box, 0.5px border, the red tag inside (Figma "Eyebrow / Hero"). */
+  /* Phone: tag above the label (one line won't fit at 390); from 560px one row as in Figma. */
+  .phero__badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 4px 10px 6px;
+    background: var(--button-secondary-bg);
+    border: var(--border-width-thin, 0.5px) solid var(--button-secondary-border);
+  }
+  .phero__badge-label {
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .phero__badge :global(.tag-red) { font-size: 12px; }
+  .phero__title {
+    max-width: 960px;
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    white-space: pre-line;
+  }
+  .phero__muted { color: var(--text-muted); }
+  .phero__sub {
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--text-secondary);
+  }
+  .phero__cta { display: inline-flex; margin-top: 12px; }
+  .phero__note {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  /* Intro: the same fade-up as the Home hero text, one after another. */
+  .phero__in { animation: phero-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .phero__in--1 { animation-delay: 0.1s; }
+  .phero__in--2 { animation-delay: 0.17s; }
+  .phero__in--3 { animation-delay: 0.24s; }
+  .phero__in--4 { animation-delay: 0.31s; }
+  .phero__in--5 { animation-delay: 0.38s; }
+  @keyframes phero-in {
+    from { opacity: 0.001; transform: translateY(20px); } /* 0.001: still counts for LCP */
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 560px) {
+    .phero__badge { flex-direction: row; gap: 8px; padding: 4px 10px 4px 4px; }
+  }
+  @media (min-width: 768px) {
+    .phero__title { font-size: 44px; line-height: 52px; }
+    .phero__badge-label,
+    .phero__badge :global(.tag-red) { font-size: 14px; }
+  }
+  @media (min-width: 1024px) {
+    .phero { padding-top: calc(85px + 75px); padding-bottom: 100px; }
+    .phero__inner { gap: 20px; }
+    .phero__title { font-size: 56px; line-height: 64px; }
+    .phero__sub { font-size: 18px; line-height: 27px; }
+  }
+</style>
