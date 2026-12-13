@@ -360,13 +360,13 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
-| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page) · **Legal pages** (Privacy policy · Terms and conditions) | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
+| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page: hero, filters, labels) · **Legal pages** (Privacy policy · Terms and conditions) | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy,terms}.yaml`, `src/content/resources/page.yaml` |
 | **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
-| **Blog** (under CMS) | Blog posts (guides), incl. each guide's Article | `src/content/guides/<slug>/index.yaml`, covers in `src/assets/guides/<slug>/` |
-| **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
-| **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
-| **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
-| **Motion** | Hero · Hero parallax · Nav · Scroll reveal · Buttons · Cards · Text roll · Modal · Mobile menu | `src/content/motion/*.yaml` → `src/lib/motion.ts` (`--m-*` vars, injected in `Base.astro`) |
+| *CMS folder:* **Blog** | Blog posts (guides), incl. each guide's Article | `src/content/guides/<slug>/index.yaml`, covers in `src/assets/guides/<slug>/` |
+| *CMS folder:* **Projects** · **Showcase, reviews & photos** | Projects · Project order · Categories / Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
+| *Settings folder:* **General** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
+| *Settings folder:* **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
+| *Settings folder:* **Motion** | Hero · Hero parallax · Nav · Scroll reveal · Buttons · Cards · Text roll · Modal · Mobile menu | `src/content/motion/*.yaml` → `src/lib/motion.ts` (`--m-*` vars, injected in `Base.astro`) |
 
 ## B3. How the pieces connect (one field, three places)
 
@@ -398,6 +398,8 @@ Then update the YAML file with a sensible value, so the site builds before anyon
   - Hero spacing → `--hero-*` vars. Card padding → `--card-pad-*`.
 
 ## B5. Dev gotchas (read before debugging "my change doesn't show")
+- **Dashboard blank / won't load:** a `collection(...)` placed inside `singletons` in keystatic.config.ts crashes the whole dashboard ("Singleton paths cannot include *"). Collections (paths with `*`) always go in `collections`. Happened once (fixed in `92bc010`).
+- **Sidebar folders missing:** a group name in `ui.navigation` that isn't listed in a folder in `src/keystatic/nav.ts` still shows, just outside the folders. Add it to the right folder there.
 - **After adding a new collection or field:** stop the dev server (`npx astro dev stop`) and start it again. If new data still doesn't show, **delete `.astro/data-store.json`** and restart; the content cache can go stale. `npm run build` always reads fresh data.
 - **Deleted images:** the dev-only Vite plugin `cleanStaleContentAssets` (in `astro.config.mjs`) removes stale image imports after Keystatic deletes an image.
 - **Netlify edge-functions error:** an "Edge Functions local development server" error in the dev log is harmless.
@@ -431,24 +433,26 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 ## C3. Commands
 - `npm run dev` → http://localhost:4321 (Keystatic at `/keystatic`). Background mode: `npx astro dev --background`; stop with `npx astro dev stop`.
 - `npm run build` → static site in `dist/`. **Run it to verify every change.**
-- **Visual checks (no new packages needed):** `npm run build`, serve `dist/` with `python3 -m http.server 4399`, then a small Node script that starts Chrome headless with `--remote-debugging-port` and talks to it over Node's built-in WebSocket (Page.navigate → scroll down step by step so `[data-reveal]` fires → wait ~2.5s → Page.captureScreenshot; Input.dispatchMouseEvent for hover/click). Crop/resize with `sips`; Python has no PIL. Scripts live in the session scratchpad, so recreate them.
+- **Visual checks (no new packages needed):** `npm run build`, serve `dist/` with `python3 -m http.server 4399`, then a small Node script that starts Chrome headless with `--remote-debugging-port` and talks to it over Node's built-in WebSocket (Page.navigate → scroll down step by step so `[data-reveal]` fires → wait ~2.5s → Page.captureScreenshot; Input.dispatchMouseEvent for hover/click). Crop/resize with `sips` (`-Z` to shrink; `-c` crops from the centre); Python has no PIL. Shortcuts: Chrome's own `--headless=new --screenshot=out.png --window-size=W,H --force-prefers-reduced-motion URL` (reduced motion skips the scroll reveal, so nothing is half-faded). For phone width use CDP `Emulation.setDeviceMetricsOverride` (width 390, mobile true); a plain `--window-size=390` renders wider than 390 and crops the right side. Scripts live in the session scratchpad, so recreate them.
 - **Expected in local screenshots:** raster images (portrait, button photo, avatars) look broken when serving `dist/`, because they go through Netlify's image CDN (`/.netlify/images`). Videos load lazily (some are ~4 MB) and may still be blank in a quick shot. Neither is a bug.
 
 ## C4. File map
 ```
 astro.config.mjs        fonts (Inter, DM Mono), Netlify adapter, sitemap, Keystatic (dev), dev-only Vite plugins
-keystatic.config.ts     dashboard: navigation groups, collections, singletons
+keystatic.config.ts     dashboard: collections, singletons (legalFields() helper for Privacy/Terms)
+src/keystatic/          nav.ts (sidebar folders + groups), sidebar.ts (collapsible sidebar, /keystatic only)
 src/content.config.ts   Zod schemas for every collection
 src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
-public/media/           videos; public/robots.txt
+public/media/           videos; public/robots.txt; public/og.png (share image)
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, services.astro, services/[slug].astro, audit.astro, resources.astro, resources/[slug].astro, styleguide.astro (private reference, noindex, not linked)
+src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, terms.astro, services.astro, services/[slug].astro, audit.astro, resources.astro, resources/[slug].astro, styleguide.astro (private reference, noindex, not linked)
 src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, WhatsAppIcon, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall, BookHead, CalEmbed, BookModal
 src/components/work/    WorkHero
 src/components/services/ ServicesHero, ServiceCards, WhoFor, OtherServices
 src/components/resources/ GuideThumb, GuideCard
+src/components/legal/   LegalPage (Privacy + Terms)
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutHero, AboutStats, AboutTimeline, AboutLens
 src/components/layout/  Nav, Footer
@@ -458,16 +462,17 @@ src/styles/             tokens.css, typography.css, global.css
 netlify.toml            build command, NODE_VERSION 24
 ```
 
-## C5. Status (2026-12-12, end of session)
+## C5. Status (2026-12-13)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify, but the live version is older than the local code.
-- **Committed locally, NOT pushed** (pushing to `main` deploys; always ask Emon first). Everything from `dee8b75` up to `60309e8`:
+- **Committed locally, NOT pushed** (pushing to `main` deploys; always ask Emon first). Everything from `dee8b75` up to `7167554`:
   - Home v2 + rounds 2–3 (`dee8b75`, `a760084`, `cef8b63`)
   - /ppf-studios (`496bc89`, `f9e23b8`), arrow fix + /work (`2890237`), handbook (`a0ee4cc`)
   - Booking modal + FAQ card buttons (`2a22afc`)
   - About, Thank you, 404 (`f6241fe`)
   - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
   - Four service pages + guide page template (`32860bf`); dashboard crash fix (`92bc010`)
-  - 2026-12-13: 9 new blog guides, /terms, new /privacy, share image, collapsible sidebar (see git log)
+  - 2026-12-13: 9 new blog guides, /terms, new /privacy, share image, collapsible sidebar (`7167554`)
+- **2026-12-13 session:** full-site QA (checklist given in chat; open items are now in C6), dashboard crash fix, everything from Figma's 9 new blog frames + Social share + new Privacy + Terms built.
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
 | Page | Figma | Entry point |
@@ -496,7 +501,7 @@ netlify.toml            build command, NODE_VERSION 24
   6. `npm run build`, screenshot desktop 1440 + phone 390 (C3), update CLAUDE.md log + this file, commit (only your files, never Emon's dashboard edits).
 - **All Figma "Agency Approach" pages are built** (2026-12-12). Frame `693:33253` is only the component library (Footer, Check row, FAQ item, Step card, Guide card…), not a page. (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
 - **Next:** Emon's feedback; QA checklist items (2026-12-13 chat); then push / deploy when Emon says so.
-- **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
+- **Uncommitted on purpose (Emon's own dashboard edits; ask before committing, and they must be committed before any push or the live site loses them):** project media + texts (`src/assets/projects/*` incl. the new Valeryn thumbnail, `src/content/projects/*` incl. the deleted "7th Project", `src/content/order/projects.yaml`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`; Settings (social links now have URLs); testimonial photos for Nabil Oueida + Nathanael Moge (`src/assets/testimonials/<slug>/avatar.png`).
 
 ## C6. Open questions for Emon
 1. Push to GitHub (deploy)? Asked at the end of the 2026-12-12 session; no answer yet.
@@ -506,11 +511,13 @@ netlify.toml            build command, NODE_VERSION 24
 5. Resources "Teardowns" filter is hidden until a guide uses that category (same rule as Work filters).
 6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
 7. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
-15. Cost guide: "[Add your own price ranges here.]" placeholder is still in the article (Figma copy). All guides dated 13 December 2026.
-16. Home page title/description (also used in share cards) are still the old "Product Designer & Photographer" text.
-9. Testimonial dots: one per card (9). Figma showed 3.
-10. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
-11. Keystatic GitHub App setup for production editing (env vars in Netlify).
-12. Nav + footer "Work" open /work (used to scroll to #work on Home). Emon hasn't objected.
-13. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not answered yet.
-14. 404 "See the work" button: Figma shows a count "08"; left out (counts were removed elsewhere on 2026-11-22).
+8. Cost guide: "[Add your own price ranges here.]" placeholder is still in the article (Figma copy). All guides dated 13 December 2026.
+9. Home page title/description (also used in share cards) are still the old "Product Designer & Photographer" text.
+10. Testimonial dots: one per card (9). Figma showed 3.
+11. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
+12. Keystatic GitHub App setup for production editing (env vars in Netlify).
+13. Nav + footer "Work" open /work (used to scroll to #work on Home). Emon hasn't objected.
+14. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not answered yet.
+15. **QA leftovers (2026-12-13):** Ajith Murali has no testimonial photo; projects have no gallery images; Quill has no live link; videos are 3–4 MB (Open Door 9.4 MB), aim for under 1 MB; no analytics yet; "100+ clients" claim to confirm; Netlify Forms + Keystatic GitHub env vars (items 2, 12) before launch.
+16. **Clean-up offered, not answered:** delete the empty project folders `7th-project`, `portfolio-for-american-banker`, `sample-project-two`, `sample-project-three` (no index.yaml; Keystatic leftovers) and empty asset folders.
+17. 404 "See the work" button: Figma shows a count "08"; left out (counts were removed elsewhere on 2026-11-22).
