@@ -320,6 +320,122 @@ export default config({
         }),
       },
     }),
+
+    // ─── Service pages (/services/<slug>) — Figma 693:32245 (design), 693:32719 (redesign),
+    //     693:32951 (migration), 693:33102 (conversion). How it works, Pricing, Testimonials, FAQ and
+    //     Book a call are the Home page entries.
+    servicePages: collection({
+      label: 'Service pages',
+      slugField: 'name',
+      path: 'src/content/service-pages/*/',
+      format: { data: 'yaml' },
+      columns: ['name'],
+      schema: {
+        name: fields.slug({
+          name: { label: 'Service name', description: 'e.g. "Website design". Also makes the address: /services/website-design.', validation: { isRequired: true } },
+        }),
+        metaDescription: fields.text({ label: 'Search description', multiline: true, description: 'One or two sentences for Google. Empty = the hero subheading.' }),
+        hero: fields.object(
+          {
+            tag: fields.text({ label: 'Badge — red part', description: 'e.g. "SERVICE"' }),
+            label: fields.text({ label: 'Badge — grey part', description: 'e.g. "WEBSITE DESIGN"' }),
+            titleMuted: fields.text({ label: 'Heading — grey start (optional)', description: 'Shown in grey before the heading, e.g. "I help".' }),
+            title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
+            subtitle: fields.text({ label: 'Subheading', multiline: true }),
+            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Opens the booking window.' }),
+            note: fields.text({ label: 'Small text under the button (optional)' }),
+            titleWidth: fields.integer({ label: 'Heading width on desktop (px)', defaultValue: 900, description: 'Controls where the heading wraps. Figma: 820 for Website design, 900 for the others.' }),
+          },
+          { label: 'Hero' },
+        ),
+        who: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHO IT’S FOR"' }),
+            title: fields.text({ label: 'Heading', multiline: true }),
+            items: fields.array(fields.text({ label: 'Point' }), { label: 'Check list', itemLabel: (props) => props.value || 'Point' }),
+          },
+          { label: 'Who it’s for' },
+        ),
+        included: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHAT’S INCLUDED"' }),
+            title: fields.text({ label: 'Heading', multiline: true }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+                text: fields.text({ label: 'Text', multiline: true }),
+              }),
+              { label: 'Cards (3 per row on desktop)', itemLabel: (props) => props.fields.title.value || 'Card' },
+            ),
+          },
+          { label: 'What’s included' },
+        ),
+        showPricing: fields.checkbox({
+          label: 'Show the Pricing section',
+          description: 'The Home page Pricing (plans + "Not sure yet" box), after How it works.',
+          defaultValue: false,
+        }),
+        draft: fields.checkbox({ label: 'Hidden', description: 'Hidden pages are not built.', defaultValue: false }),
+      },
+    }),
+
+    // ─── Guides (Resources page group) — cards on /resources + /resources/<slug> pages.
+    guides: collection({
+      label: 'Guides',
+      slugField: 'title',
+      path: 'src/content/guides/*/',
+      format: { data: 'yaml' },
+      columns: ['title', 'category', 'order'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
+        category: fields.text({ label: 'Category', description: 'e.g. "Pricing". Matches a filter button on the Resources page.' }),
+        readTime: fields.text({ label: 'Reading time', description: 'e.g. "5 min read"' }),
+        excerpt: fields.text({ label: 'Short summary', multiline: true, description: 'Shown on the featured guide.' }),
+        thumbnail: fields.image({
+          label: 'Thumbnail',
+          description: 'Landscape works best (shown at 384 × 220, or 560 × 360 when featured).',
+          directory: 'src/assets/guides',
+          publicPath: '../../../assets/guides/',
+        }),
+        featured: fields.checkbox({ label: 'Featured', description: 'Shown big at the top. Tick only one.', defaultValue: false }),
+        url: fields.text({
+          label: 'Outside link (optional)',
+          description: 'Only for a guide that lives on another site. When the Article below has content, the guide gets its own page (/resources/<slug>) and links there instead.',
+        }),
+        date: fields.date({ label: 'Date (optional)', description: 'Shown under the title on the guide page. Empty = no date.' }),
+        related: fields.array(fields.relationship({ label: 'Guide', collection: 'guides' }), {
+          label: '"Keep reading" guides (optional)',
+          description: 'Up to 3 shown at the bottom of the guide page. Empty = the next guides in order.',
+          itemLabel: (props) => props.value || 'Guide',
+        }),
+        body: fields.blocks(
+          {
+            heading: { label: 'Heading', schema: fields.text({ label: 'Heading' }), itemLabel: (props) => `H · ${props.value}` },
+            paragraph: { label: 'Paragraph', schema: fields.text({ label: 'Text', multiline: true }), itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph' },
+            list: {
+              label: 'Bullet list',
+              schema: fields.array(fields.text({ label: 'Point' }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
+              itemLabel: (props) => `• ${props.elements.length} points`,
+            },
+            cta: {
+              label: 'Call box (grey box + "Book a Free Call" button)',
+              schema: fields.object({
+                title: fields.text({ label: 'Title' }),
+                text: fields.text({ label: 'Text', multiline: true }),
+                buttonLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
+              }),
+              itemLabel: (props) => `Box · ${props.fields.title.value}`,
+            },
+          },
+          {
+            label: 'Article',
+            description: 'The guide page, block by block. Empty = no page yet (the card on Resources is not clickable, unless it has an outside link).',
+          },
+        ),
+        order: fields.integer({ label: 'Order', description: 'Lowest first.', defaultValue: 0 }),
+        draft: fields.checkbox({ label: 'Hidden', defaultValue: false }),
+      },
+    }),
   },
 
   singletons: {
@@ -661,64 +777,6 @@ export default config({
       },
     }),
 
-    // ─── Service pages (/services/<slug>) — Figma 693:32245 (design), 693:32719 (redesign),
-    //     693:32951 (migration), 693:33102 (conversion). How it works, Pricing, Testimonials, FAQ and
-    //     Book a call are the Home page entries.
-    servicePages: collection({
-      label: 'Service pages',
-      slugField: 'name',
-      path: 'src/content/service-pages/*/',
-      format: { data: 'yaml' },
-      columns: ['name'],
-      schema: {
-        name: fields.slug({
-          name: { label: 'Service name', description: 'e.g. "Website design". Also makes the address: /services/website-design.', validation: { isRequired: true } },
-        }),
-        metaDescription: fields.text({ label: 'Search description', multiline: true, description: 'One or two sentences for Google. Empty = the hero subheading.' }),
-        hero: fields.object(
-          {
-            tag: fields.text({ label: 'Badge — red part', description: 'e.g. "SERVICE"' }),
-            label: fields.text({ label: 'Badge — grey part', description: 'e.g. "WEBSITE DESIGN"' }),
-            titleMuted: fields.text({ label: 'Heading — grey start (optional)', description: 'Shown in grey before the heading, e.g. "I help".' }),
-            title: fields.text({ label: 'Heading', multiline: true, validation: { isRequired: true } }),
-            subtitle: fields.text({ label: 'Subheading', multiline: true }),
-            ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Opens the booking window.' }),
-            note: fields.text({ label: 'Small text under the button (optional)' }),
-            titleWidth: fields.integer({ label: 'Heading width on desktop (px)', defaultValue: 900, description: 'Controls where the heading wraps. Figma: 820 for Website design, 900 for the others.' }),
-          },
-          { label: 'Hero' },
-        ),
-        who: fields.object(
-          {
-            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHO IT’S FOR"' }),
-            title: fields.text({ label: 'Heading', multiline: true }),
-            items: fields.array(fields.text({ label: 'Point' }), { label: 'Check list', itemLabel: (props) => props.value || 'Point' }),
-          },
-          { label: 'Who it’s for' },
-        ),
-        included: fields.object(
-          {
-            eyebrow: fields.text({ label: 'Small label', description: 'e.g. "WHAT’S INCLUDED"' }),
-            title: fields.text({ label: 'Heading', multiline: true }),
-            items: fields.array(
-              fields.object({
-                title: fields.text({ label: 'Title', validation: { isRequired: true } }),
-                text: fields.text({ label: 'Text', multiline: true }),
-              }),
-              { label: 'Cards (3 per row on desktop)', itemLabel: (props) => props.fields.title.value || 'Card' },
-            ),
-          },
-          { label: 'What’s included' },
-        ),
-        showPricing: fields.checkbox({
-          label: 'Show the Pricing section',
-          description: 'The Home page Pricing (plans + "Not sure yet" box), after How it works.',
-          defaultValue: false,
-        }),
-        draft: fields.checkbox({ label: 'Hidden', description: 'Hidden pages are not built.', defaultValue: false }),
-      },
-    }),
-
     // ─── Free audit page (/audit) — Figma 693:32477. Requests arrive in Netlify → Forms ("audit").
     auditPage: singleton({
       label: 'Free audit page',
@@ -788,63 +846,6 @@ export default config({
         relatedTitle: fields.text({ label: 'Guide pages — heading above other guides', defaultValue: 'Keep reading' }),
       },
     }),
-    guides: collection({
-      label: 'Guides',
-      slugField: 'title',
-      path: 'src/content/guides/*/',
-      format: { data: 'yaml' },
-      columns: ['title', 'category', 'order'],
-      schema: {
-        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
-        category: fields.text({ label: 'Category', description: 'e.g. "Pricing". Matches a filter button on the Resources page.' }),
-        readTime: fields.text({ label: 'Reading time', description: 'e.g. "5 min read"' }),
-        excerpt: fields.text({ label: 'Short summary', multiline: true, description: 'Shown on the featured guide.' }),
-        thumbnail: fields.image({
-          label: 'Thumbnail',
-          description: 'Landscape works best (shown at 384 × 220, or 560 × 360 when featured).',
-          directory: 'src/assets/guides',
-          publicPath: '../../../assets/guides/',
-        }),
-        featured: fields.checkbox({ label: 'Featured', description: 'Shown big at the top. Tick only one.', defaultValue: false }),
-        url: fields.text({
-          label: 'Outside link (optional)',
-          description: 'Only for a guide that lives on another site. When the Article below has content, the guide gets its own page (/resources/<slug>) and links there instead.',
-        }),
-        date: fields.date({ label: 'Date (optional)', description: 'Shown under the title on the guide page. Empty = no date.' }),
-        related: fields.array(fields.relationship({ label: 'Guide', collection: 'guides' }), {
-          label: '"Keep reading" guides (optional)',
-          description: 'Up to 3 shown at the bottom of the guide page. Empty = the next guides in order.',
-          itemLabel: (props) => props.value || 'Guide',
-        }),
-        body: fields.blocks(
-          {
-            heading: { label: 'Heading', schema: fields.text({ label: 'Heading' }), itemLabel: (props) => `H · ${props.value}` },
-            paragraph: { label: 'Paragraph', schema: fields.text({ label: 'Text', multiline: true }), itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph' },
-            list: {
-              label: 'Bullet list',
-              schema: fields.array(fields.text({ label: 'Point' }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
-              itemLabel: (props) => `• ${props.elements.length} points`,
-            },
-            cta: {
-              label: 'Call box (grey box + "Book a Free Call" button)',
-              schema: fields.object({
-                title: fields.text({ label: 'Title' }),
-                text: fields.text({ label: 'Text', multiline: true }),
-                buttonLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call' }),
-              }),
-              itemLabel: (props) => `Box · ${props.fields.title.value}`,
-            },
-          },
-          {
-            label: 'Article',
-            description: 'The guide page, block by block. Empty = no page yet (the card on Resources is not clickable, unless it has an outside link).',
-          },
-        ),
-        order: fields.integer({ label: 'Order', description: 'Lowest first.', defaultValue: 0 }),
-        draft: fields.checkbox({ label: 'Hidden', defaultValue: false }),
-      },
-    }),
-
     // ─── Privacy page (/privacy) — Figma 693:32218.
     privacyPage: singleton({
       label: 'Privacy page',
