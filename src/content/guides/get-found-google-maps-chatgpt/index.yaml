@@ -1,0 +1,196 @@
+title: 'How PPF studios get found on Google Maps and ChatGPT'
+category: Getting found
+readTime: 10 min read
+thumbnail: ../../../assets/guides/get-found-google-maps-chatgpt/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - what-a-ppf-website-should-include
+  - website-migration-guide
+  - ppf-vs-ceramic-coating-website
+order: 4
+draft: false
+body:
+  - discriminant: paragraph
+    value: "When someone in your city decides to protect their new car, they usually do one of two things. They search “PPF near me” on Google and look at the map, or, more and more often, they ask an AI assistant like ChatGPT, Gemini or Perplexity: “Who’s the best place for paint protection film in Denver?”"
+  - discriminant: paragraph
+    value: "If your studio doesn’t show up in those answers, it doesn’t matter how good your work is. The buyer never sees you."
+  - discriminant: paragraph
+    value: "I’m a web designer, not an SEO agency, but every website I build for a studio is set up to be found, because a beautiful site nobody visits doesn’t book installs. This guide explains, in plain language, how Google Maps and AI search decide which studios to show, and the practical steps you can take to be one of them. Most of it costs nothing but a few hours."
+  - discriminant: heading
+    value: "How Google decides who shows up on the map"
+  - discriminant: paragraph
+    value: "The map results, sometimes called the “local pack”, are the three or so businesses Google shows above the regular results when someone searches for a local service. For most studios, this is the most valuable spot on the internet."
+  - discriminant: paragraph
+    value: "Google says it ranks local results mainly on three things:"
+  - discriminant: list
+    value:
+      - "Relevance: how well your business matches what the person searched for."
+      - "Distance: how close you are to the person searching, or to the location in their search."
+      - "Prominence: how well known and trusted your business is, based on things like reviews, links and mentions around the web."
+  - discriminant: paragraph
+    value: "You can’t move your shop closer to every customer, but you can do a lot about relevance and prominence. That’s where the work goes."
+  - discriminant: heading
+    value: "Step 1: Get your Google Business Profile right"
+  - discriminant: paragraph
+    value: "Your Google Business Profile is the listing that appears on Maps and in local results. It matters more than your website for map rankings, and many studios leave it half finished."
+  - discriminant: subheading
+    value: "Choose the right categories"
+  - discriminant: paragraph
+    value: "Your primary category is one of the strongest signals you control. Look through the available categories carefully and pick the one closest to your main service. Then add secondary categories for your other services, such as car detailing, window tinting or vehicle wrapping, but only the ones you genuinely offer."
+  - discriminant: subheading
+    value: "Fill in every field"
+  - discriminant: paragraph
+    value: "Business name, address, phone, website, hours, service area, services, products, attributes and a business description. Use your real business name, without stuffing extra keywords into it. Google can suspend listings that do this, and it isn’t worth the risk."
+  - discriminant: subheading
+    value: "Add your services with descriptions"
+  - discriminant: paragraph
+    value: "Google lets you list services and describe them. Add each one: paint protection film, full front PPF, full body PPF, ceramic coating, paint correction, window tint. Write a short, plain description for each. This helps Google connect your listing to the searches people actually make."
+  - discriminant: subheading
+    value: "Upload real photos, regularly"
+  - discriminant: paragraph
+    value: "Photos of your shop front, your bay, your team and lots of finished cars. Keep adding new ones every week or two. Fresh photos signal that the business is active, and buyers browsing the map love to see real work."
+  - discriminant: subheading
+    value: "Post updates"
+  - discriminant: paragraph
+    value: "Google Business Profile posts are quick to write and show up on your listing. Share a recent install, a seasonal tip, or a new package. They won’t transform your rankings on their own, but they keep your profile active and give buyers more reasons to click."
+  - discriminant: heading
+    value: "Step 2: Build a steady flow of reviews"
+  - discriminant: paragraph
+    value: "Reviews are the biggest factor you can directly influence. They affect both your ranking and whether people click on you once they see you."
+  - discriminant: list
+    value:
+      - "Ask every happy customer, every time, ideally at pickup when they’re looking at their car and feeling great."
+      - "Make it easy: send a text with a direct link to your review page right after pickup."
+      - "Ask them to mention the service and their car, like “full front PPF on my Model Y”. Natural keywords in reviews can help relevance, and they help other buyers."
+      - "Reply to every review, good and bad, politely and with specifics."
+      - "Never buy reviews or offer discounts in exchange for them. It breaks Google’s rules and can get reviews removed or your listing penalised."
+  - discriminant: paragraph
+    value: "A steady stream of recent reviews beats a big batch from two years ago. Aim for a few new reviews every month."
+  - discriminant: heading
+    value: "Step 3: Make your website back up your listing"
+  - discriminant: paragraph
+    value: "Your Google Business Profile links to your website, and Google looks at your site to understand what you do. This is where many studios lose ground: a strong listing pointing to a weak, vague website."
+  - discriminant: subheading
+    value: "Create a page for each main service"
+  - discriminant: paragraph
+    value: "A single page that says “we do PPF, ceramic, tint and detailing” isn’t enough. Each main service should have its own page with a clear heading, a plain explanation, your process, packages, starting prices, photos and FAQs. This gives Google, and AI tools, specific pages to match to specific searches."
+  - discriminant: subheading
+    value: "Mention your location naturally"
+  - discriminant: paragraph
+    value: "Say where you are and which areas you serve, in your headlines and text, without sounding robotic. “Paint protection film in Scottsdale, serving Phoenix, Tempe and Mesa” is natural and useful. Repeating “best PPF Scottsdale” ten times on a page is not."
+  - discriminant: subheading
+    value: "Keep your name, address and phone consistent"
+  - discriminant: paragraph
+    value: "Your business name, address and phone number should be written exactly the same on your website, your Google listing, Yelp, Facebook, Instagram and any directories. Small differences, like “Suite 4” in one place and “#4” in another, aren’t a disaster, but consistency helps."
+  - discriminant: subheading
+    value: "Add local business structured data"
+  - discriminant: paragraph
+    value: "Structured data is a small piece of code that tells search engines your business name, address, phone, hours, services and reviews in a format they read easily. Your web designer can add it in an hour. It doesn’t guarantee anything, but it removes guesswork."
+  - discriminant: subheading
+    value: "Make it fast on a phone"
+  - discriminant: paragraph
+    value: "Most local searches happen on phones. A slow site frustrates buyers and can hold back your visibility. Compress your images, avoid heavy video backgrounds and test your site with Google’s PageSpeed Insights."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "How AI assistants find and recommend studios"
+  - discriminant: paragraph
+    value: "AI search is newer, and nobody outside these companies knows exactly how each tool picks its answers. But the patterns are becoming clear. When someone asks ChatGPT, Gemini or Perplexity for a PPF installer, these tools typically draw on a mix of sources:"
+  - discriminant: list
+    value:
+      - "Search results and business listings, including Google and Bing."
+      - "Review sites and directories."
+      - "Your own website, if it explains clearly what you do and where."
+      - "Mentions in articles, forums, Reddit threads and local guides."
+      - "Manufacturer installer directories, if your film brand has one."
+  - discriminant: paragraph
+    value: "The more consistent, specific and positive information exists about your studio across those sources, the more likely an AI tool is to mention you, and to describe you accurately."
+  - discriminant: heading
+    value: "Step 4: Write your site so AI can quote it"
+  - discriminant: paragraph
+    value: "AI tools are good at pulling clear answers out of well-structured pages. You can help them a lot with a few habits."
+  - discriminant: list
+    value:
+      - "Answer common questions directly. A heading like “How much does full front PPF cost in Denver?” followed by a clear, honest answer is easy to quote."
+      - "Put the short answer first, then the detail."
+      - "Use plain language. If a 15-year-old couldn’t follow it, rewrite it."
+      - "Add an FAQ section to your main pages, with real questions from your customers."
+      - "State the facts about your business clearly: years in business, film brands you install, certifications, warranty, service area."
+      - "Publish helpful guides, like a PPF vs ceramic coating comparison or an aftercare guide. These answer exactly the kinds of questions people ask AI tools."
+  - discriminant: heading
+    value: "Step 5: Get mentioned in other places"
+  - discriminant: paragraph
+    value: "For both Google and AI search, what others say about you matters as much as what you say about yourself."
+  - discriminant: list
+    value:
+      - "Make sure you’re listed in the installer directory of the film and coating brands you use, if they have one."
+      - "Claim and complete your profiles on Bing Places, Apple Business Connect, Yelp and Facebook."
+      - "Get involved with local car clubs, cars and coffee events and enthusiast groups. These often lead to mentions and links."
+      - "Partner with local dealerships, tire shops or body shops who can recommend you."
+      - "When a customer posts about their car on Reddit or a forum, a helpful, honest reply from you can lead to future mentions."
+  - discriminant: heading
+    value: "What not to do"
+  - discriminant: paragraph
+    value: "There are plenty of shortcuts on offer. Most of them hurt more than they help."
+  - discriminant: list
+    value:
+      - "Don’t create fake listings in other cities or use a virtual office address. Google regularly removes these, and it can affect your real listing."
+      - "Don’t buy reviews or post reviews from friends who never used your service."
+      - "Don’t create dozens of near-identical city pages with the town name swapped."
+      - "Don’t pay for “guaranteed first page” packages. Nobody can guarantee rankings."
+      - "Don’t ignore negative reviews. A calm, professional reply often impresses buyers more than a perfect score."
+  - discriminant: heading
+    value: "Tracking whether it’s working"
+  - discriminant: paragraph
+    value: "You don’t need complicated reports, but you should know whether your effort is paying off. These free tools tell you most of what you need."
+  - discriminant: list
+    value:
+      - "Google Business Profile performance: how many people viewed your listing, called you, asked for directions or clicked through to your site."
+      - "Google Search Console: which searches show your website, how often people click, and which pages appear most."
+      - "Google Analytics: how many visitors reach your quote page and how many send a request."
+      - "Your own records: ask every new customer how they found you, and write it down."
+  - discriminant: paragraph
+    value: "Check these once a month. Look for trends rather than daily ups and downs. If calls and direction requests from your profile are rising, your local work is paying off."
+  - discriminant: paragraph
+    value: "For AI search, there’s no official dashboard yet. Every few weeks, ask ChatGPT, Gemini and Perplexity the questions your customers would ask, like “best PPF installer near [your city]”, and note whether your studio appears and how it’s described. If the description is wrong or out of date, it usually means a listing or page about you needs updating."
+  - discriminant: paragraph
+    value: "Over time, these simple checks show you which efforts bring in real customers, so you can spend more time on what works."
+  - discriminant: heading
+    value: "A realistic timeline"
+  - discriminant: paragraph
+    value: "Local visibility usually builds over months, not days. Here’s roughly what to expect if you do the work consistently."
+  - discriminant: list
+    value:
+      - "First month: profile completed, website updated, review requests running. You may see more profile views and calls quickly, especially if your listing was incomplete before."
+      - "Months two to four: reviews accumulate, Google understands your services better, and you start appearing for more searches."
+      - "Months four to twelve: steady improvement as reviews, photos, mentions and content add up. AI tools start to describe your studio more often and more accurately."
+  - discriminant: paragraph
+    value: "Results depend on your competition, your location and how much effort you put in. A studio in a small town with few competitors can move faster than one in a big city."
+  - discriminant: heading
+    value: "A one-page checklist"
+  - discriminant: paragraph
+    value: "If you want to get started today, work through this list."
+  - discriminant: numberedList
+    value:
+      - "Claim and verify your Google Business Profile."
+      - "Choose your best primary category and relevant secondary ones."
+      - "Fill in every field, including services with descriptions."
+      - "Upload at least 20 real photos and keep adding more."
+      - "Set up a simple text message to request reviews after every job."
+      - "Reply to all your reviews."
+      - "Make sure your website has a page for each main service."
+      - "Mention your city and service area naturally on your site."
+      - "Make your name, address and phone consistent everywhere."
+      - "Add local business structured data to your site."
+      - "Add FAQs that answer real customer questions."
+      - "Get listed in your film brand’s installer directory and on Bing, Apple and Yelp."
+  - discriminant: heading
+    value: "Where your website fits in"
+  - discriminant: paragraph
+    value: "Your Google listing gets you seen. Your website gets you chosen. When a buyer clicks from the map to your site, they’re comparing you with two or three other studios. A clear, fast site with real photos, packages and reviews is what turns that click into a quote request."
+  - discriminant: paragraph
+    value: "Every studio website I build includes the foundations from this guide: service pages, clear location details, structured data, FAQs written for real questions, and fast loading on mobile. If you’d like to see what yours could look like, book a free call. I’ll design your homepage before you pay anything."

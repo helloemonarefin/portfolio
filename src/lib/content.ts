@@ -71,7 +71,7 @@ type PpfSection = 'ppfHero' | 'ppfProblems' | 'ppfFeatures' | 'ppfPages' | 'ppfA
 /** One page-section singleton (Keystatic → Home page / PPF Studios page). */
 type OtherSection =
   | 'workHero' | 'aboutHero' | 'aboutStats' | 'aboutTimeline' | 'aboutLens' | 'thanksPage' | 'notFoundPage'
-  | 'privacyPage' | 'servicesHero' | 'servicesCards' | 'auditPage' | 'resourcesPage';
+  | 'privacyPage' | 'termsPage' | 'servicesHero' | 'servicesCards' | 'auditPage' | 'resourcesPage';
 export async function getHomeSection<C extends HomeSection | PpfSection | OtherSection>(collection: C) {
   const [entry] = await getCollection(collection);
   if (!entry) throw new Error(`Missing ${collection} — open /keystatic and save that section once.`);

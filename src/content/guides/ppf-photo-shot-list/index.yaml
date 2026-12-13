@@ -1,0 +1,226 @@
+title: 'A simple photo shot list that sells PPF installs'
+category: Website
+readTime: 10 min read
+thumbnail: ../../../assets/guides/ppf-photo-shot-list/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - what-a-ppf-website-should-include
+  - how-i-design-a-ppf-studio-website
+  - get-found-google-maps-chatgpt
+order: 5
+draft: false
+body:
+  - discriminant: paragraph
+    value: "Paint protection film has a strange problem: when it’s done well, you can barely see it. That’s the whole point. But it makes selling PPF online harder than selling almost any other car service. A wrap changes the colour. Tint changes the windows. Good PPF just makes the car look like itself, only cleaner."
+  - discriminant: paragraph
+    value: "That’s why photos matter so much on a PPF studio website. They have to show something that’s designed to be invisible. When I design websites for studios, the photos are the part that most often makes or breaks the result. A great layout with weak photos looks generic. A simple layout with great photos sells."
+  - discriminant: paragraph
+    value: "This guide is the shot list I give my clients. You don’t need a professional photographer or expensive gear to follow it. A recent phone, good light and a bit of planning will get you most of the way."
+  - discriminant: heading
+    value: "Why your photos do the selling"
+  - discriminant: paragraph
+    value: "Buyers looking at PPF are about to spend a significant amount of money on something they’ve probably never bought before. They’re asking themselves three questions while they scroll:"
+  - discriminant: list
+    value:
+      - "Is this studio actually good at this?"
+      - "Will the film be visible, and will it look cheap?"
+      - "Do they work on cars like mine?"
+  - discriminant: paragraph
+    value: "Your photos answer all three, faster and more convincingly than any paragraph. Close-ups of clean edges answer the first. Glossy, distortion-free reflections answer the second. A gallery full of cars similar to theirs answers the third."
+  - discriminant: heading
+    value: "Before you start: light, location and gear"
+  - discriminant: subheading
+    value: "Light"
+  - discriminant: paragraph
+    value: "Light is the single biggest factor in a good car photo. Avoid harsh midday sun, which creates hot spots and hard shadows. Overcast days and the hour after sunrise or before sunset give soft, even light. Inside your bay, use your install lighting and turn off any mixed coloured lights that give the paint a strange tint."
+  - discriminant: subheading
+    value: "Location"
+  - discriminant: paragraph
+    value: "A clean, uncluttered background makes the car the hero. Your bay works well if it’s tidy: put away tools, coil up hoses and move bins out of frame. Outdoors, look for a plain wall, an empty car park level or an open space without other cars and signs."
+  - discriminant: subheading
+    value: "Gear"
+  - discriminant: paragraph
+    value: "A recent smartphone is enough for website photos. Clean the lens before every shoot, because a smudged lens is the most common cause of hazy photos. Use the main camera rather than the ultra-wide one for close-ups, since wide lenses distort the shape of the car. If you can, use a cheap tripod for consistent framing and sharper shots."
+  - discriminant: subheading
+    value: "Prepare the car"
+  - discriminant: paragraph
+    value: "Wash and dry the car before the final shots, remove dust from the film and check for fingerprints. A single smudge on a black hood will show up in a close-up. Turn the wheels so the face of the wheel points slightly towards the camera in three-quarter shots."
+  - discriminant: heading
+    value: "The shot list"
+  - discriminant: paragraph
+    value: "Here’s the core list, grouped by what each shot proves. You won’t need every shot for every car, but aim to capture most of them on your best jobs."
+  - discriminant: subheading
+    value: "1. The hero shots"
+  - discriminant: paragraph
+    value: "These are the photos for your homepage, service pages and social posts. They show the finished car looking its best."
+  - discriminant: list
+    value:
+      - "Front three-quarter view, low angle, at about headlight height. This is the classic car shot and the one you’ll use most."
+      - "Rear three-quarter view, same height."
+      - "Straight-on front view, centred, showing the full front end that most PPF packages cover."
+      - "Side profile, so buyers can see the overall shape and finish."
+      - "A detail shot of the badge or grille, with reflections showing the gloss."
+  - discriminant: subheading
+    value: "2. The proof shots"
+  - discriminant: paragraph
+    value: "These are the photos that prove your quality. They’re the ones serious buyers zoom into."
+  - discriminant: list
+    value:
+      - "Wrapped edges: close-ups of film tucked around the edge of the hood, the doors or the bumper. Clean wrapped edges are the clearest sign of a skilled installer."
+      - "Seams and relief cuts, if any: show how cleanly they’re placed."
+      - "Sensors and badges: film cleanly cut around parking sensors, emblems and cameras."
+      - "Headlights and mirrors: complex curves covered without lifting or distortion."
+      - "A reflection shot: a straight line, like a light strip in your bay, reflected cleanly across a filmed panel. It proves there’s no orange peel or distortion."
+  - discriminant: subheading
+    value: "3. The process shots"
+  - discriminant: paragraph
+    value: "Buyers trust what they understand. A few photos of the work in progress show that you take care, and make the price feel justified."
+  - discriminant: list
+    value:
+      - "The car arriving, before any work."
+      - "Decontamination and prep: washing, clay bar, paint correction if included."
+      - "Film being cut or plotted, if you use a plotter."
+      - "Film being installed: hands, squeegee, the panel coming to life."
+      - "Final inspection under lights."
+  - discriminant: subheading
+    value: "4. Before and after"
+  - discriminant: paragraph
+    value: "Before and after photos are among the most persuasive images on any studio site, especially for paint correction and ceramic coating. For PPF, they work best when the car had visible damage or swirls before work started."
+  - discriminant: list
+    value:
+      - "Shoot the before and after from exactly the same position, angle and height. A tripod or marks on the floor help."
+      - "Use the same lighting for both."
+      - "Show the same panel up close, like rock chips on a bumper before and a smooth filmed bumper after."
+  - discriminant: subheading
+    value: "5. The car in context"
+  - discriminant: paragraph
+    value: "A couple of shots of the car outside your studio, or driving on a local road, help buyers imagine their own car. If your shop front looks good, include it in one photo. It shows you’re a real, established business."
+  - discriminant: subheading
+    value: "6. The people"
+  - discriminant: paragraph
+    value: "Photos of you and your team at work, and a simple portrait for your about page, build more trust than you’d expect. People like to see who will be handling their car."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "How to shoot each type well"
+  - discriminant: subheading
+    value: "Get low for hero shots"
+  - discriminant: paragraph
+    value: "Most people shoot cars from standing height, which makes them look smaller and flatter. Crouch down so the camera is level with the headlights. The car will look more powerful and the photo more professional immediately."
+  - discriminant: subheading
+    value: "Fill the frame for details"
+  - discriminant: paragraph
+    value: "For edge and seam close-ups, get close enough that the detail fills most of the frame. Tap to focus on the edge itself. Take several shots, because focus can be tricky at close range."
+  - discriminant: subheading
+    value: "Use reflections on purpose"
+  - discriminant: paragraph
+    value: "Film quality shows in reflections. Position the car so a straight line, like a ceiling light strip or the edge of a building, reflects across the filmed panel. A clean, unbroken reflection says more about your install than any claim."
+  - discriminant: subheading
+    value: "Keep the horizon straight"
+  - discriminant: paragraph
+    value: "Turn on the grid in your camera settings and keep lines level. Crooked photos look amateur, even when the car is perfect."
+  - discriminant: subheading
+    value: "Shoot more than you need"
+  - discriminant: paragraph
+    value: "Take five shots of every angle. It costs nothing, and you’ll pick the best one later."
+  - discriminant: heading
+    value: "Video: the quick wins"
+  - discriminant: paragraph
+    value: "Short video clips are great for social media and can be used on your website, too. Keep them short and simple."
+  - discriminant: list
+    value:
+      - "A slow walk-around of the finished car, five to ten seconds."
+      - "Water being poured over a coated, filmed panel, showing the beading."
+      - "A squeegee pass during installation."
+      - "A light sweeping across the paint in a dark bay, showing the gloss."
+  - discriminant: paragraph
+    value: "On your website, keep video files small and avoid auto-playing videos with sound. A short, muted loop in your hero section can work well, as long as it loads quickly on a phone."
+  - discriminant: heading
+    value: "Organising your gallery"
+  - discriminant: paragraph
+    value: "Good photos can still get lost in a messy gallery. Here’s how I usually organise studio galleries:"
+  - discriminant: list
+    value:
+      - "By service: PPF, ceramic coating, tint, paint correction. Buyers looking for one service see only relevant work."
+      - "By job: group photos of each car together, with a short caption like “2025 Porsche 911, full front PPF and ceramic coating”."
+      - "Best first: lead with your strongest, most popular car types."
+      - "Quality over quantity: 20 excellent jobs beat 200 average photos."
+  - discriminant: paragraph
+    value: "Add a short caption to each job with the car, the service and anything special. These captions help buyers and give search engines more context about your work."
+  - discriminant: heading
+    value: "Preparing photos for your website"
+  - discriminant: paragraph
+    value: "Photos straight from your phone are often several megabytes each. Upload twenty of those to a page and it will crawl on mobile. Before uploading:"
+  - discriminant: list
+    value:
+      - "Resize photos to around 2,000 pixels wide for full-width images, and smaller for thumbnails."
+      - "Compress them with a free tool like Squoosh or TinyPNG, or let your website platform do it automatically."
+      - "Use modern formats like WebP where your platform supports them."
+      - "Rename files to describe the image, like porsche-911-full-front-ppf.jpg, instead of IMG_4823.jpg."
+      - "Write short alt text that describes what’s in the photo."
+  - discriminant: heading
+    value: "Getting permission and respecting privacy"
+  - discriminant: paragraph
+    value: "Always ask customers if you can photograph and share their car. Most will be happy, and many will be proud. Blur or crop out licence plates unless the customer is happy to show them, and avoid showing anything personal inside the car."
+  - discriminant: heading
+    value: "Common photo mistakes to avoid"
+  - discriminant: list
+    value:
+      - "Shooting in a dark or cluttered bay, with tools, bins and other cars in the background."
+      - "Using the ultra-wide lens for close-ups, which bends the car’s lines and makes it look cartoonish."
+      - "Heavy filters or over-edited colours. Buyers want to see how the finish really looks."
+      - "Shooting dirty cars or dusty film. Every speck shows up in a close-up."
+      - "Photographing only exotic cars. If most of your customers drive Teslas and SUVs, show those too, so everyday buyers can picture their own car."
+      - "Leaving licence plates visible without permission."
+      - "Uploading huge files straight from the camera, which slows the gallery down on phones."
+      - "Only ever showing the finished car. Without proof and process shots, buyers can’t see what makes your work better."
+  - discriminant: heading
+    value: "Simple editing that keeps photos honest"
+  - discriminant: paragraph
+    value: "You don’t need professional editing software. The built-in editor on your phone, or a free app like Lightroom Mobile or Snapseed, is enough. Keep the edits light."
+  - discriminant: list
+    value:
+      - "Straighten the horizon and crop out distractions."
+      - "Lift the shadows slightly so dark cars don’t turn into black shapes."
+      - "Adjust the white balance if your shop lights make the paint look too yellow or too blue."
+      - "Add a little contrast or clarity for punch, but stop before it looks fake."
+  - discriminant: paragraph
+    value: "The goal is for the photo to look like the car does in person on a good day. If a customer collects their car and it looks worse than your photos, you’ve gone too far."
+  - discriminant: paragraph
+    value: "Edit a batch of photos from the same shoot together, using the same settings, so your gallery feels consistent. Consistency makes a gallery look professional, even when the photos come from a phone."
+  - discriminant: heading
+    value: "Using your photos beyond the website"
+  - discriminant: paragraph
+    value: "The same photos work hard in other places. Upload them to your Google Business Profile every week to keep your listing fresh. Use the hero shots in Instagram posts and the proof shots in stories, where people love close-ups. Send a few finished photos to the customer, too. Many will share them, tag you and leave a review, which brings in more work. One good shoot can feed your website, your Google listing and your social media for weeks."
+  - discriminant: paragraph
+    value: "Save your best shots in folders by service and car, so you can find them quickly when you need a photo for a new page or post."
+  - discriminant: heading
+    value: "Make it a habit"
+  - discriminant: paragraph
+    value: "The studios with the best galleries aren’t the ones that hire a photographer once a year. They’re the ones that take ten good photos of every great job, every week. Build it into your process: after final inspection, before the customer arrives, spend ten minutes on photos. In six months, you’ll have a gallery your competitors can’t match."
+  - discriminant: heading
+    value: "A quick checklist to print and pin up"
+  - discriminant: numberedList
+    value:
+      - "Clean the car and the lens."
+      - "Find soft, even light."
+      - "Clear the background."
+      - "Front three-quarter, low angle."
+      - "Rear three-quarter."
+      - "Straight-on front."
+      - "Wrapped edges close-up."
+      - "Sensors, badges or headlights close-up."
+      - "Reflection shot."
+      - "One process shot."
+      - "Before and after, same angle."
+      - "Short walk-around video."
+  - discriminant: heading
+    value: "How I use your photos"
+  - discriminant: paragraph
+    value: "When I design a studio website, your photos become the backbone of the design. I plan the layout around your best shots, choose which images go where, and prepare them so the site stays fast. If you don’t have great photos yet, I’ll tell you exactly which shots to take, using a list like this one."
+  - discriminant: paragraph
+    value: "Want to see how your work would look on a new site? Book a free call, and I’ll design your homepage with your own photos before you pay anything."

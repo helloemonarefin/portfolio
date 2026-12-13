@@ -1,0 +1,188 @@
+title: 'How I design a website for a PPF studio, step by step'
+category: Design process
+readTime: 10 min read
+thumbnail: ../../../assets/guides/how-i-design-a-ppf-studio-website/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - ppf-website-cost
+  - what-a-ppf-website-should-include
+  - ppf-photo-shot-list
+order: 7
+draft: false
+body:
+  - discriminant: paragraph
+    value: "Most studio owners have never hired a web designer before. They don’t know what the process looks like, how long it takes, what they’ll need to provide, or when they’ll actually see something. That uncertainty is one of the main reasons good studios put off fixing a website they know isn’t working."
+  - discriminant: paragraph
+    value: "So in this post, I’m going to open up my whole process. This is exactly how I design and build a website for a PPF, ceramic coating, tint or detailing studio, from the first call to launch day and beyond. Even if you never work with me, it will show you what a good process looks like, and what to ask any designer you’re considering."
+  - discriminant: paragraph
+    value: "A quick introduction: I’m Emon Arefin, a web designer and developer. I build websites in Framer and Astro, and I focus on studios that protect and care for cars. My offer is simple: I design your homepage first, for free, and you only pay if you want to go ahead."
+  - discriminant: heading
+    value: "The principle behind everything I design"
+  - discriminant: paragraph
+    value: "Before the steps, one idea shapes every decision I make. A studio website isn’t there to look impressive to other designers. It’s there to help a car owner feel confident enough to ask you for a quote."
+  - discriminant: paragraph
+    value: "Your buyers already want what you sell. They want their new car to stay perfect, or they’re tired of rock chips and swirl marks. My job isn’t to convince them of anything. It’s to show them, clearly and quickly, that you understand what they want, that you do it well, and that booking with you is easy. When a site does that, quote requests follow."
+  - discriminant: paragraph
+    value: "That’s why my designs are simple: one typeface, plenty of white space, your photos front and centre, and a clear path to the quote form. Simple doesn’t mean empty. It means every element has a job."
+  - discriminant: heading
+    value: "Step 1: The free discovery call"
+  - discriminant: paragraph
+    value: "Everything starts with a short video call, usually 20 to 30 minutes. I’m not there to pitch. I’m there to understand your business well enough to design a homepage that feels like yours."
+  - discriminant: paragraph
+    value: "Here are the kinds of questions I ask:"
+  - discriminant: list
+    value:
+      - "Which services bring in the most money, and which ones do you want more of?"
+      - "What does your ideal customer drive, and how do they usually find you?"
+      - "What questions do people ask you on the phone again and again?"
+      - "Which film and coating brands do you install, and what warranties come with them?"
+      - "What do you like and dislike about your current website?"
+      - "Which competitors do you respect, and which ones frustrate you?"
+      - "What would a great month look like for you, in bookings?"
+  - discriminant: paragraph
+    value: "I also look at your current site, your Google Business Profile, your Instagram and your reviews before the call, so we don’t waste time on things I can find myself."
+  - discriminant: heading
+    value: "Step 2: Research and structure"
+  - discriminant: paragraph
+    value: "After the call, I spend time on the part most people never see: working out what your site needs to say, and in what order."
+  - discriminant: subheading
+    value: "Looking at your market"
+  - discriminant: paragraph
+    value: "I search for your services in your area the way a buyer would, on Google and in AI tools like ChatGPT. I look at which studios show up, what their sites do well, and where they leave gaps. Often the gap is obvious: nobody in your area explains packages clearly, or nobody shows real prices, or every site uses the same stock photos."
+  - discriminant: subheading
+    value: "Planning the pages"
+  - discriminant: paragraph
+    value: "Next, I map out the sitemap. For most studios, that’s the homepage, a page for each main service, packages, gallery, about and contact, within the six pages of my Studio Website. If you need more, like location pages or extra services, we talk about it upfront."
+  - discriminant: subheading
+    value: "Planning the homepage sections"
+  - discriminant: paragraph
+    value: "Then I outline the homepage section by section, deciding what each one needs to prove. A typical outline looks like this:"
+  - discriminant: numberedList
+    value:
+      - "Hero: what you do, where, and a clear quote button, over your best photo or a short video."
+      - "Trust strip: Google rating, film brand certifications, years in business."
+      - "Services: short cards linking to each service page."
+      - "Packages: three or four options with starting prices."
+      - "Gallery preview: your strongest before and after shots."
+      - "How it works: request a quote, book, drop off, drive away protected."
+      - "Reviews: real customers, with their cars."
+      - "FAQ: the questions you hear every week."
+      - "Final call to action, plus location and hours."
+  - discriminant: heading
+    value: "Step 3: Writing the words first"
+  - discriminant: paragraph
+    value: "Most designers start with colours and layouts. I start with words. A beautiful layout filled with vague copy doesn’t book installs, and it’s much easier to design around real content than around placeholder text."
+  - discriminant: paragraph
+    value: "I write the homepage copy based on our call, your reviews and the way your customers talk. I follow a simple formula for the headline: who you help, the result they want, and how you deliver it. For example: “Paint protection film and ceramic coating for Tampa drivers who want their car to stay new.”"
+  - discriminant: paragraph
+    value: "I keep the language plain. Buyers should understand every sentence without knowing what TPU or SiO2 means. Where a technical term matters, I explain it in the same sentence."
+  - discriminant: paragraph
+    value: "You can rewrite anything, of course. But having a strong first draft saves you weeks of staring at a blank page."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "Step 4: Designing your homepage, for free"
+  - discriminant: paragraph
+    value: "This is the step that makes my process different. I design your full homepage in Figma, with your real copy, your real photos and your real packages, before you pay anything."
+  - discriminant: paragraph
+    value: "Here’s what goes into that design:"
+  - discriminant: list
+    value:
+      - "Your photos, chosen and cropped to show your best work. If your photos aren’t strong enough, I’ll tell you, and give you a shot list."
+      - "A clean type system using one typeface, so the site feels calm and premium rather than busy."
+      - "A restrained colour palette, usually built around your brand colour used sparingly, so your car photos stay the focus."
+      - "Clear buttons in the places buyers decide: the hero, the packages, the end of the page."
+      - "A mobile version, because most of your visitors will see the site on a phone first."
+  - discriminant: paragraph
+    value: "I then send you the design with a short walkthrough video explaining the decisions, so you understand why each section is there."
+  - discriminant: subheading
+    value: "Why I design the homepage first"
+  - discriminant: paragraph
+    value: "Hiring a designer is a risk. You’re paying for something you can’t see yet. Designing the homepage first removes that risk. You see exactly what you’ll get. If you love it, we continue. If you don’t, you walk away and owe nothing. It also means I have to do my best work from day one, which is how it should be."
+  - discriminant: heading
+    value: "Step 5: Feedback and approval"
+  - discriminant: paragraph
+    value: "Once you’ve seen the homepage, we refine it together. You can ask for as many changes as you like within the agreed scope: different photos, different wording, a different order of sections. I want you to be proud to send people to it."
+  - discriminant: paragraph
+    value: "When you’re happy, you approve the homepage and pay the first 50% of the Studio Website. That’s when the rest of the build starts."
+  - discriminant: heading
+    value: "Step 6: Designing the rest of the site"
+  - discriminant: paragraph
+    value: "With the homepage approved, the rest of the pages follow its style. Each service page gets its own structure: what the service is, who it’s for, what’s included, packages and prices, a gallery of that service, FAQs and a quote button. The gallery is organised by service and by car. The about page tells your story with real photos of you and your team. The contact page includes a short, mobile-friendly quote form."
+  - discriminant: paragraph
+    value: "I share these pages as I go, so you can give feedback early rather than all at once at the end."
+  - discriminant: heading
+    value: "Step 7: Building the site in Framer or Astro"
+  - discriminant: paragraph
+    value: "Once the designs are approved, I build the site. I use two tools, depending on what suits you best."
+  - discriminant: list
+    value:
+      - "Framer, if you want to edit text, prices and photos yourself. It’s visual and easy to learn, and the sites it produces are fast and modern."
+      - "Astro, if you want the fastest possible site and are happy for me to handle updates. Astro sites are extremely light and cheap to host."
+  - discriminant: paragraph
+    value: "Either way, the site is responsive, so it looks right on phones, tablets and desktops, and it’s built to load quickly even on a mobile connection."
+  - discriminant: heading
+    value: "Step 8: Setting up search and tracking"
+  - discriminant: paragraph
+    value: "Before launch, I set up the foundations that help Google and AI tools understand your studio:"
+  - discriminant: list
+    value:
+      - "Page titles and descriptions for every page, with your services and city."
+      - "Local business structured data with your name, address, phone, hours and services."
+      - "Clean, descriptive image names and alt text."
+      - "A sitemap, submitted to Google Search Console."
+      - "Google Analytics, so you can see how many people visit and request quotes."
+      - "Redirects from your old pages, if you’re moving from an existing site, so you don’t lose the rankings you already have."
+  - discriminant: heading
+    value: "Step 9: Testing and launch"
+  - discriminant: paragraph
+    value: "I test the site on real phones and browsers, check every link and form, test the quote form end to end, and run speed tests. Then we pick a launch time, I connect your domain, and the site goes live. The second 50% is due at launch."
+  - discriminant: paragraph
+    value: "After launch, I check that everything is indexed and working, and I walk you through how to make simple updates if you’re on Framer."
+  - discriminant: heading
+    value: "Step 10: After launch, the Care Plan"
+  - discriminant: paragraph
+    value: "A website works best when it keeps growing. New cars in the gallery, updated packages, seasonal offers, fresh reviews. Many owners don’t have time for this, so I offer an optional Care Plan at $200 a month. It covers your domain and hosting, content and image updates, maintenance and regular uploads of your new work. You can cancel any time with 30 days’ notice, and you keep everything."
+  - discriminant: heading
+    value: "What makes my process different"
+  - discriminant: paragraph
+    value: "Plenty of designers can make a good-looking website. These are the things studio owners tell me they value most about working this way."
+  - discriminant: list
+    value:
+      - "You see your homepage before you pay anything, so there’s no leap of faith."
+      - "You work directly with me, the person designing and building your site, not an account manager."
+      - "I focus on studios, so you don’t have to explain what PPF, ceramic coating or paint correction is."
+      - "The copy is written for your buyers in plain language, not filled with industry jargon."
+      - "Your site is built to bring in quote requests, with packages, proof and a short form in the right places."
+      - "Unlimited revisions on the pages we agree, until you’re happy."
+      - "You own everything: the domain, the site and the logins."
+      - "Clear pricing: a fixed price for the Studio Website and an optional monthly plan, with nothing hidden."
+  - discriminant: paragraph
+    value: "Because I work from Bangladesh, my prices are lower than most US agencies, but the process and attention to detail are the same as I’d want for my own business. And because every project starts with a free homepage, you can judge my work on your own business, not on someone else’s portfolio."
+  - discriminant: heading
+    value: "What I need from you"
+  - discriminant: paragraph
+    value: "A good website is a collaboration. To keep things moving, here’s what I usually ask studio owners for:"
+  - discriminant: list
+    value:
+      - "Your best 20 to 40 photos, or time to take new ones using my shot list."
+      - "Your current packages, prices and warranties."
+      - "Your logo, if you have one."
+      - "Login access to your domain and Google Business Profile when we get closer to launch."
+      - "Feedback within a few days at each review stage."
+  - discriminant: heading
+    value: "How long it takes"
+  - discriminant: paragraph
+    value: "The free homepage design is usually ready within a few days of our call. After approval, the full site typically takes two to four weeks, depending on how many pages you need and how quickly content and feedback come in. The main thing that slows projects down isn’t design or code. It’s waiting for photos and approvals."
+  - discriminant: heading
+    value: "What it costs"
+  - discriminant: paragraph
+    value: "The Studio Website is $1,000, one-time, for up to six pages. You pay nothing for the homepage design. If you go ahead, you pay 50% when you approve the homepage and 50% at launch. The optional Care Plan is $200 a month after launch. There are no hidden fees, and you own the site once it’s paid for."
+  - discriminant: heading
+    value: "Ready to see your homepage?"
+  - discriminant: paragraph
+    value: "If your current website doesn’t show how good your work really is, let’s fix that. Book a free call, tell me about your studio, and I’ll design your new homepage before you pay anything. If you like it, we build the rest together. If not, you’ve lost nothing but half an hour."

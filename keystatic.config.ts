@@ -7,6 +7,7 @@
  * Content model: DESIGN_SYSTEM.md §10 / BUILD_PROMPT.md §4.
  */
 import { config, collection, singleton, fields } from '@keystatic/core';
+import { navigation } from './src/keystatic/nav';
 
 /**
  * Media field: an Image / Video switch.
@@ -120,6 +121,34 @@ const color = (label: string, defaultValue: string, description?: string) =>
     validation: { isRequired: true, pattern: { regex: COLOR, message: 'Use a hex colour like #162026 or rgba(0,0,0,.12)' } },
   });
 
+/** Fields shared by the legal pages (Privacy, Terms): badge, heading, date, sections (paragraphs + bullet lists), contact. */
+const legalFields = (badge: string) => ({
+  tag: fields.text({ label: 'Badge — red part', description: 'e.g. "LEGAL"' }),
+  label: fields.text({ label: 'Badge — grey part', description: `e.g. "${badge}"` }),
+  title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+  updated: fields.text({ label: 'Last updated line', description: 'e.g. "Last updated: December 13, 2026". Change it whenever you edit the page.' }),
+  metaDescription: fields.text({ label: 'Search description', multiline: true, description: 'One sentence for Google.' }),
+  sections: fields.array(
+    fields.object({
+      heading: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+      content: fields.blocks(
+        {
+          paragraph: { label: 'Paragraph', schema: fields.text({ label: 'Text', multiline: true }), itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph' },
+          list: {
+            label: 'Bullet list',
+            schema: fields.array(fields.text({ label: 'Point', multiline: true }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
+            itemLabel: (props) => `• ${props.elements.length} points`,
+          },
+        },
+        { label: 'Content' },
+      ),
+    }),
+    { label: 'Sections', itemLabel: (props) => props.fields.heading.value || 'Section' },
+  ),
+  contactHeading: fields.text({ label: 'Contact heading', description: 'Shown above the email + WhatsApp boxes (from Settings). Empty = no contact block.' }),
+  contactNote: fields.text({ label: 'Contact note', multiline: true, description: 'One line between the heading and the boxes.' }),
+});
+
 export default config({
   // On your computer (npm run dev): edits are saved straight into this project folder.
   // On the live site: edits are saved as commits to GitHub, and Netlify rebuilds the site automatically.
@@ -129,22 +158,8 @@ export default config({
 
   ui: {
     brand: { name: 'Emon Arefin' },
-    navigation: {
-      'Home page': ['homeHero', 'homeTestimonials', 'homeHow', 'pricing', 'homeFaq', 'homeBook'],
-      'Work page': ['workHero'],
-      'About page': ['aboutHero', 'aboutStats', 'aboutTimeline', 'aboutLens'],
-      'Services page': ['servicesHero', 'servicesCards', 'servicePages'],
-      'Free audit page': ['auditPage'],
-      'Resources page': ['resourcesPage', 'guides'],
-      'Thank you page': ['thanksPage'],
-      'Privacy page': ['privacyPage'],
-      '404 page': ['notFoundPage'],
-      'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
-      Content: ['projects', 'projectOrder', 'categories', 'showcase', 'testimonials', 'photos'],
-      Settings: ['settings'],
-      Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
-      Motion: ['motionHero', 'motionParallax', 'motionNav', 'motionReveal', 'motionButtons', 'motionCards', 'motionTextRoll', 'motionModal', 'motionMenu'],
-    },
+    // Collapsible folders (Pages / CMS / Settings): edit the tree in src/keystatic/nav.ts.
+    navigation,
   },
 
   collections: {
@@ -381,14 +396,18 @@ export default config({
 
     // ─── Guides (Resources page group) — cards on /resources + /resources/<slug> pages.
     guides: collection({
-      label: 'Guides',
+      label: 'Blog posts (guides)',
       slugField: 'title',
       path: 'src/content/guides/*/',
       format: { data: 'yaml' },
       columns: ['title', 'category', 'order'],
       schema: {
-        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
-        category: fields.text({ label: 'Category', description: 'e.g. "Pricing". Matches a filter button on the Resources page.' }),
+        title: fields.slug({
+          name: { label: 'Title', validation: { isRequired: true } },
+          slug: { label: 'Page address', description: 'The post lives at /resources/<this>. Keep it short, e.g. "ppf-website-cost".' },
+        }),
+        cardTitle: fields.text({ label: 'Short title for cards (optional)', description: 'Shown on guide cards instead of the full title. Empty = the title.' }),
+        category: fields.text({ label: 'Category', description: 'e.g. "Pricing". Matches a filter button on the Resources page (Resources page → Page → Filter buttons).' }),
         readTime: fields.text({ label: 'Reading time', description: 'e.g. "5 min read"' }),
         excerpt: fields.text({ label: 'Short summary', multiline: true, description: 'Shown on the featured guide.' }),
         thumbnail: fields.image({
@@ -410,12 +429,23 @@ export default config({
         }),
         body: fields.blocks(
           {
-            heading: { label: 'Heading', schema: fields.text({ label: 'Heading' }), itemLabel: (props) => `H · ${props.value}` },
+            heading: { label: 'Heading (H2)', schema: fields.text({ label: 'Heading' }), itemLabel: (props) => `H2 · ${props.value}` },
+            subheading: { label: 'Subheading (H3)', schema: fields.text({ label: 'Subheading' }), itemLabel: (props) => `H3 · ${props.value}` },
             paragraph: { label: 'Paragraph', schema: fields.text({ label: 'Text', multiline: true }), itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph' },
             list: {
               label: 'Bullet list',
-              schema: fields.array(fields.text({ label: 'Point' }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
+              schema: fields.array(fields.text({ label: 'Point', multiline: true }), { label: 'Points', itemLabel: (props) => props.value || 'Point' }),
               itemLabel: (props) => `• ${props.elements.length} points`,
+            },
+            numberedList: {
+              label: 'Numbered list',
+              schema: fields.array(fields.text({ label: 'Step', multiline: true }), { label: 'Steps', itemLabel: (props) => props.value || 'Step' }),
+              itemLabel: (props) => `1. ${props.elements.length} steps`,
+            },
+            note: {
+              label: 'Note (grey box)',
+              schema: fields.text({ label: 'Text', multiline: true }),
+              itemLabel: (props) => `Note · ${props.value.slice(0, 50)}`,
             },
             cta: {
               label: 'Call box (grey box + "Book a Free Call" button)',
@@ -846,26 +876,9 @@ export default config({
         relatedTitle: fields.text({ label: 'Guide pages — heading above other guides', defaultValue: 'Keep reading' }),
       },
     }),
-    // ─── Privacy page (/privacy) — Figma 693:32218.
-    privacyPage: singleton({
-      label: 'Privacy page',
-      path: 'src/content/pages/privacy',
-      format: { data: 'yaml' },
-      schema: {
-        tag: fields.text({ label: 'Badge — red part', description: 'e.g. "LEGAL"' }),
-        label: fields.text({ label: 'Badge — grey part', description: 'e.g. "PRIVACY POLICY"' }),
-        title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
-        updated: fields.text({ label: 'Last updated line', description: 'e.g. "Last updated: 12 December 2026"' }),
-        sections: fields.array(
-          fields.object({
-            heading: fields.text({ label: 'Heading', validation: { isRequired: true } }),
-            body: fields.text({ label: 'Text', multiline: true }),
-          }),
-          { label: 'Sections', itemLabel: (props) => props.fields.heading.value || 'Section' },
-        ),
-        contactHeading: fields.text({ label: 'Contact heading', description: 'Shown above the email + WhatsApp boxes (from Settings). Empty = no contact block.' }),
-      },
-    }),
+    // ─── Legal pages: Privacy (/privacy, Figma 699:58343) and Terms (/terms, Figma 699:36093). Same fields.
+    privacyPage: singleton({ label: 'Privacy policy', path: 'src/content/pages/privacy', format: { data: 'yaml' }, schema: legalFields('PRIVACY POLICY') }),
+    termsPage: singleton({ label: 'Terms and conditions', path: 'src/content/pages/terms', format: { data: 'yaml' }, schema: legalFields('TERMS AND CONDITIONS') }),
 
     // ─── Thank you page (/thank-you) — shown after someone books a call (Cal.com).
     thanksPage: singleton({

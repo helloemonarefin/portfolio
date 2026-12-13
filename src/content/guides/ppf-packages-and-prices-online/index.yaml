@@ -1,0 +1,191 @@
+title: 'How to show your PPF packages and prices online'
+category: Pricing
+readTime: 10 min read
+thumbnail: ../../../assets/guides/ppf-packages-and-prices-online/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - ppf-website-cost
+  - ppf-vs-ceramic-coating-website
+  - quote-form-fixes
+order: 3
+draft: false
+body:
+  - discriminant: paragraph
+    value: "Should you put prices on your PPF website? It’s one of the most common questions I hear from studio owners, and one of the most emotional. Some owners are sure that showing prices scares buyers away. Others worry that competitors will undercut them. A few have simply never got around to it."
+  - discriminant: paragraph
+    value: "I design websites for PPF and ceramic coating studios, and my answer is almost always the same: show your packages, and show at least a starting price. In this guide, I’ll explain why, how to structure your packages so they’re easy to understand, how to present them on the page, and how to handle the cases where a fixed price really doesn’t work."
+  - discriminant: heading
+    value: "Why hiding your prices costs you bookings"
+  - discriminant: paragraph
+    value: "Think about how a typical buyer finds you. They’ve just picked up a new car, or they’re sick of rock chips on their hood. They search “PPF near me”, open three or four studio sites in tabs, and start comparing. One site shows clear packages with starting prices. The others say “contact us for a quote”."
+  - discriminant: paragraph
+    value: "Which one do they contact first? In my experience, it’s usually the one that gave them enough information to feel safe. A starting price answers the silent question every buyer has: “Can I afford this, or am I about to waste my time and feel embarrassed on the phone?”"
+  - discriminant: paragraph
+    value: "When you hide prices, three things tend to happen:"
+  - discriminant: list
+    value:
+      - "Some buyers assume you’re the most expensive option and leave without asking."
+      - "Some send a quote request just to find out the price, then disappear when they see it. You spend time on leads that were never going to buy."
+      - "Some call a competitor who did show prices, and book there because it felt easier."
+  - discriminant: paragraph
+    value: "Showing prices doesn’t mean competing on price. It means respecting the buyer’s time, and your own."
+  - discriminant: heading
+    value: "“But my competitors will see my prices”"
+  - discriminant: paragraph
+    value: "They can already find them. Any competitor who wants to know your prices can call you, send a fake quote request or ask a friend. Hiding your prices from the public doesn’t protect you from competitors. It only creates friction for your real customers."
+  - discriminant: paragraph
+    value: "And if a competitor undercuts you by $200, that’s fine. The buyers who choose purely on the lowest price are rarely the ones you want anyway. Your website’s job is to show why your work is worth what you charge, with your photos, your reviews, your warranty and your process."
+  - discriminant: heading
+    value: "“But every car is different”"
+  - discriminant: paragraph
+    value: "This is the most reasonable objection, and it’s true. A full front on a Tesla Model 3 isn’t the same job as a full front on a Porsche 911 GT3 with complex bumper shapes. Paint correction needs vary. Some cars need more prep than others."
+  - discriminant: paragraph
+    value: "That’s exactly why you show starting prices, not fixed prices. “Full front from $1,800” tells the buyer the ballpark, while making it clear that their exact quote depends on the car. Add one short line explaining what affects the price, and you’ve covered yourself."
+  - discriminant: note
+    value: "Example line: “Prices depend on your vehicle’s size, body shape and paint condition. Send us your car’s make and model for an exact quote within 24 hours.”"
+  - discriminant: heading
+    value: "Structure your packages so they’re easy to choose"
+  - discriminant: paragraph
+    value: "Before you think about design, look at the packages themselves. Most studios I work with have too many options, named in ways only installers understand. A buyer facing nine options with names like “Track Pack Elite” and “Partial Front Plus” freezes."
+  - discriminant: subheading
+    value: "Keep it to three or four main packages per service"
+  - discriminant: paragraph
+    value: "Three options is the sweet spot for most buyers. It gives them a choice without overwhelming them. For PPF, a common structure is:"
+  - discriminant: list
+    value:
+      - "Partial front: bumper, part of the hood, part of the fenders and mirrors. The entry option for daily drivers."
+      - "Full front: full bumper, full hood, full fenders, mirrors and headlights. The most popular option for most cars."
+      - "Track or extended front: full front plus rocker panels, A-pillars and roof edge. For highway drivers and enthusiasts."
+      - "Full body: every painted panel. For high-end cars and owners who want total peace of mind."
+  - discriminant: paragraph
+    value: "Use the names your customers already understand. “Full front” is better than a clever brand name nobody searches for."
+  - discriminant: subheading
+    value: "Make the most popular option obvious"
+  - discriminant: paragraph
+    value: "If most of your customers choose the full front, label it “Most popular” and make it visually stand out. Buyers find comfort in choosing what others choose. It also stops people defaulting to the cheapest option because they weren’t sure."
+  - discriminant: subheading
+    value: "Show what’s included, in plain words"
+  - discriminant: paragraph
+    value: "For each package, list the panels covered, the film you use, the warranty, the finish options and roughly how long the car stays with you. A simple diagram showing the covered areas is one of the most useful things you can add. People understand a picture of a car with the bumper and hood highlighted much faster than a list of panel names."
+  - discriminant: subheading
+    value: "Offer one or two add-ons, not ten"
+  - discriminant: paragraph
+    value: "Ceramic coating over the film, interior protection, wheel coating, windshield film. Pick the add-ons people actually buy and show them as simple extras with prices. A long menu of add-ons turns a simple decision into a project."
+  - discriminant: subheading
+    value: "Create a combined package"
+  - discriminant: paragraph
+    value: "Many buyers want PPF and ceramic coating but don’t know how to combine them. A ready-made package, like full front PPF plus a full-car ceramic coating, makes the decision easy and often increases your average job value."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "How to present packages on the page"
+  - discriminant: paragraph
+    value: "Once your packages are clear, presenting them well is the easy part. Here’s the layout I use on most studio sites."
+  - discriminant: subheading
+    value: "Use cards, side by side"
+  - discriminant: paragraph
+    value: "Three or four cards in a row on desktop, stacked on mobile. Each card has the package name, a one-line description of who it’s for, the starting price, the list of what’s included and a button. Keep the cards the same height and structure so they’re easy to compare."
+  - discriminant: subheading
+    value: "Put the price where people look for it"
+  - discriminant: paragraph
+    value: "The starting price should be the second most visible thing on the card, right after the package name. Use “From $1,800”, not small print at the bottom. If you offer financing, add a small line under the price, like “or about $150 a month”, using your real financing terms."
+  - discriminant: subheading
+    value: "Use a clear button on every card"
+  - discriminant: paragraph
+    value: "“Get a quote for full front” is better than a generic “Learn more”. When the buyer clicks it, take them to your quote form with the package already selected, if your form supports it. It saves them a step and tells you what they want."
+  - discriminant: subheading
+    value: "Add proof next to the prices"
+  - discriminant: paragraph
+    value: "Right under your package cards, add a review or two that mention the result, not just “great service”. Something like “Six months of highway driving and the front end still looks brand new” does more to justify a price than any sales copy."
+  - discriminant: subheading
+    value: "Answer price questions right there"
+  - discriminant: paragraph
+    value: "Add a short FAQ below the packages: What affects the final price? Do you offer financing? Is the warranty included? Do you need a deposit? How long does the install take? Answering these next to the prices removes the last bits of doubt."
+  - discriminant: heading
+    value: "Where to put your prices on the site"
+  - discriminant: paragraph
+    value: "Prices should appear in more than one place, but always consistently."
+  - discriminant: list
+    value:
+      - "On a dedicated Packages or Pricing page, with all services."
+      - "On each service page, showing the packages for that service."
+      - "As a short preview on the homepage, with starting prices and a link to the full page."
+      - "In your FAQ, briefly, for people who search for price questions."
+  - discriminant: paragraph
+    value: "Make sure the numbers match everywhere. If your homepage says “from $1,500” and your PPF page says “from $1,800”, buyers will either feel misled or ask for the lower number."
+  - discriminant: heading
+    value: "What about ceramic coating, tint and detailing?"
+  - discriminant: paragraph
+    value: "The same principles apply to every service, with small differences."
+  - discriminant: list
+    value:
+      - "Ceramic coating: packages are usually based on how long the coating lasts and how much paint correction is included. Show the years of protection and the prep level clearly."
+      - "Window tint: prices often depend on the film type and how many windows. A simple table by vehicle type works well."
+      - "Paint correction: harder to price in advance. Show a starting price per stage, and explain that you’ll confirm after inspecting the paint."
+      - "Detailing: easy to show fixed prices by vehicle size, and buyers expect it."
+  - discriminant: heading
+    value: "Pricing language that builds trust"
+  - discriminant: paragraph
+    value: "The words around your prices matter almost as much as the numbers."
+  - discriminant: list
+    value:
+      - "Say “from” or “starting at” clearly, so nobody feels tricked."
+      - "Explain what affects the final price in one sentence."
+      - "Avoid “call for price” on anything you can give a starting price for."
+      - "Don’t use fake discounts or countdown timers. They make a premium service feel cheap."
+      - "Mention the warranty near the price. It reframes the cost as an investment in years of protection."
+  - discriminant: heading
+    value: "A real example of the structure"
+  - discriminant: paragraph
+    value: "Here’s a simplified version of a pricing section I might design for a studio. The numbers are placeholders, so use your own."
+  - discriminant: numberedList
+    value:
+      - "Heading: Paint protection film packages"
+      - "Short line: Clear, self-healing film that protects your paint from rock chips and scratches. All packages include a 10-year film warranty."
+      - "Card one: Partial front, from $X. For daily drivers. Bumper, partial hood and fenders, mirrors."
+      - "Card two, most popular: Full front, from $X. Full bumper, hood, fenders, mirrors and headlights."
+      - "Card three: Extended front, from $X. Full front plus rockers, A-pillars and roof edge."
+      - "Card four: Full body, from $X. Every painted panel."
+      - "Add-ons: ceramic coating over film, from $X. Wheel coating, from $X."
+      - "Line under the cards: Final price depends on your vehicle. Send your make and model for an exact quote within 24 hours."
+      - "Two short reviews and a five-question FAQ."
+  - discriminant: paragraph
+    value: "Replace the warranty length with the warranty that actually comes with the film you install."
+  - discriminant: heading
+    value: "Common mistakes I fix on studio sites"
+  - discriminant: list
+    value:
+      - "Packages listed only as a PDF download. Nobody downloads a PDF on a phone."
+      - "Prices only inside images, which search engines and screen readers can’t read."
+      - "Too many packages with tiny differences between them."
+      - "No starting price anywhere, only “contact us”."
+      - "Prices that haven’t been updated in two years and don’t match what you quote."
+      - "A pricing page with no button to request a quote."
+  - discriminant: heading
+    value: "Should you offer financing?"
+  - discriminant: paragraph
+    value: "For full front and full body PPF, the price can be a real stretch for some buyers, even when they love the idea. Offering financing through a provider your studio works with can turn a “maybe later” into a booking today."
+  - discriminant: paragraph
+    value: "If you offer it, show it clearly: a small line under the price with a realistic monthly figure based on your provider’s actual terms, and a short note on how to apply. Don’t bury it in the FAQ. And don’t invent a monthly number. Use the provider’s calculator or the terms they give you."
+  - discriminant: paragraph
+    value: "If you don’t offer financing, that’s fine. Make the starting prices clear and consider a smaller entry package, like a partial front, so more buyers have a way in."
+  - discriminant: heading
+    value: "Keeping prices up to date"
+  - discriminant: paragraph
+    value: "Film costs, labour and demand change, so your prices will too. Put a reminder in your calendar to review your packages page every quarter. When you change prices, update every place they appear: the website, your Google Business Profile services and any price lists you send by message. An out-of-date price on your site creates an awkward conversation with a buyer who thought they’d got a deal."
+  - discriminant: paragraph
+    value: "A simple rule: if you wouldn’t be happy to honour the price on your site today, change it today."
+  - discriminant: heading
+    value: "What happens after you show prices"
+  - discriminant: paragraph
+    value: "Studios that start showing clear packages and starting prices usually notice a change in the quality of their leads. Fewer people ask “how much?” and disappear. More people arrive already knowing which package they want and asking about dates. Your phone calls get shorter and your quotes turn into bookings more often."
+  - discriminant: paragraph
+    value: "That’s the real value of transparent pricing. It doesn’t replace the conversation with your customer. It makes the conversation start in a better place."
+  - discriminant: heading
+    value: "Want help with your packages page?"
+  - discriminant: paragraph
+    value: "When I design a studio website, the packages section gets as much attention as the homepage hero. If you’d like to see how your packages could look, book a free call. I’ll design your homepage, including your packages, before you pay anything."

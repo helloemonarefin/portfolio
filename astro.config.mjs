@@ -10,6 +10,23 @@ import netlify from '@astrojs/netlify';
 import sitemap from '@astrojs/sitemap';
 
 /**
+ * Collapsible Keystatic sidebar (Pages / CMS / Settings folders, see src/keystatic/nav.ts + sidebar.ts).
+ * Keystatic has no option for this, so this plugin adds one import to Keystatic's own page module.
+ * Runs in dev and in the build (so the live /keystatic gets it too); public pages are not affected.
+ * @returns {import('vite').Plugin}
+ */
+function keystaticSidebar() {
+  const script = '/src/keystatic/sidebar.ts'; // project-root path: Vite resolves it in dev and build
+  return {
+    name: 'keystatic-sidebar',
+    transform(code, id) {
+      if (!id.split('?')[0].replace(/\\/g, '/').endsWith('@keystatic/astro/internal/keystatic-page.js')) return null;
+      return { code: `${code}\nimport ${JSON.stringify(script)};\n`, map: null };
+    },
+  };
+}
+
+/**
  * Dev-only fix for an Astro bug: Astro keeps a generated list of every image used by your content
  * (.astro/content-assets.mjs) but never removes an entry when the content stops using that image.
  * So when Keystatic deletes an image (e.g. you switch a Showcase item from Image to Video), every page
@@ -152,7 +169,7 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [cleanStaleContentAssets(), syncProjectOrder()],
+    plugins: [cleanStaleContentAssets(), syncProjectOrder(), keystaticSidebar()],
     // Dev: pre-bundle the page libraries at start-up. Otherwise Vite can re-bundle them mid-session and an open tab
     // gets "504 Outdated Optimize Dep" — the Showcase script then never runs (no loop, arrows, autoplay or drag).
     optimizeDeps: { include: ['embla-carousel', 'embla-carousel-autoplay', 'lenis'] },

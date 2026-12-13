@@ -1,0 +1,132 @@
+---
+/**
+ * Legal page layout, shared by /privacy (Figma 699:58343) and /terms (Figma 699:36093).
+ * 720 column, left-aligned, 40 between blocks: badge + 56/64 title + "Last updated", then sections
+ * (22/30 heading, 12 below; 17/27 grey paragraphs and bullet lists, items 8 apart) and Contact
+ * (heading, note, email + WhatsApp boxes from Settings; 16 apart).
+ * Copy: Keystatic → Pages → Legal pages.
+ */
+import Base from '../../layouts/Base.astro';
+import Nav from '../layout/Nav.astro';
+import Footer from '../layout/Footer.astro';
+import HeroBadge from '../ui/HeroBadge.astro';
+import ContactLinks from '../ui/ContactLinks.astro';
+import { getHomeSection } from '../../lib/content';
+
+interface Props {
+  page: 'privacyPage' | 'termsPage';
+}
+const data = await getHomeSection(Astro.props.page);
+const firstText = data.sections.flatMap((s) => s.content).find((b) => b.discriminant === 'paragraph');
+const fallback = firstText && typeof firstText.value === 'string' ? firstText.value : '';
+const description = data.metaDescription || (fallback.length > 160 ? `${fallback.slice(0, 157).trimEnd()}…` : fallback);
+---
+
+<Base title={`${data.title} — Emon Arefin`} description={description || undefined}>
+  <Nav />
+  <main>
+    <article class="policy" aria-labelledby="policy-title">
+      <div class="container policy__inner">
+        <header class="policy__head">
+          {(data.tag || data.label) && <div class="policy__in policy__in--1"><HeroBadge tag={data.tag} label={data.label} /></div>}
+          <h1 id="policy-title" class="policy__title policy__in policy__in--2">{data.title}</h1>
+          {data.updated && <p class="policy__updated policy__in policy__in--3">{data.updated}</p>}
+        </header>
+        {
+          data.sections.map((s) => (
+            <section class="policy__section" data-reveal>
+              <h2 class="policy__h2">{s.heading}</h2>
+              {s.content.map((b) =>
+                b.discriminant === 'paragraph'
+                  ? b.value && <p class="policy__body">{b.value}</p>
+                  : b.value.length > 0 && (
+                      <ul class="policy__list">
+                        {b.value.map((item) => <li>{item}</li>)}
+                      </ul>
+                    ),
+              )}
+            </section>
+          ))
+        }
+        {
+          data.contactHeading && (
+            <section class="policy__section policy__contact" data-reveal>
+              <h2 class="policy__h2">{data.contactHeading}</h2>
+              {data.contactNote && <p class="policy__body">{data.contactNote}</p>}
+              <ContactLinks />
+            </section>
+          )
+        }
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Figma: 160 top (nav 85 + 75), 120 bottom. */
+  .policy { padding: calc(64px + 48px) 0 72px; }
+  .policy__inner {
+    max-width: calc(720px + 2 * 32px); /* 720 content + the container side padding */
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .policy__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .policy__title {
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+  .policy__updated { font-size: 15px; line-height: 22px; color: var(--text-secondary); }
+  .policy__section { display: flex; flex-direction: column; gap: 12px; }
+  .policy__contact { gap: 16px; }
+  .policy__h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .policy__body,
+  .policy__list {
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--text-secondary);
+  }
+
+  .policy__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .policy__list li { position: relative; padding-left: 20px; }
+  .policy__list li::before { content: '•'; position: absolute; left: 0; }
+
+  .policy__in { animation: policy-in 0.7s cubic-bezier(.22, 1, .36, 1) both; }
+  .policy__in--1 { animation-delay: 0.1s; }
+  .policy__in--2 { animation-delay: 0.17s; }
+  .policy__in--3 { animation-delay: 0.24s; }
+  @keyframes policy-in {
+    from { opacity: 0.001; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (min-width: 768px) {
+    .policy__title { font-size: 44px; line-height: 52px; }
+  }
+  @media (min-width: 1024px) {
+    .policy { padding: calc(85px + 75px) 0 120px; }
+    .policy__inner { gap: 40px; }
+    .policy__title { font-size: 56px; line-height: 64px; }
+    .policy__h2 { font-size: 22px; line-height: 30px; }
+    .policy__body,
+    .policy__list { font-size: 17px; line-height: 27px; }
+  }
+</style>

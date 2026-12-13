@@ -1,0 +1,197 @@
+title: 'Does your studio website need a redesign? 12 signs, and what to fix first'
+category: Design process
+readTime: 10 min read
+thumbnail: ../../../assets/guides/website-redesign-signs/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - quote-form-fixes
+  - website-migration-guide
+  - how-i-design-a-ppf-studio-website
+order: 9
+draft: false
+body:
+  - discriminant: paragraph
+    value: "Most studio owners know, deep down, when their website isn’t pulling its weight. Maybe a customer said “I almost didn’t call because your site looked closed.” Maybe you’re embarrassed to send people the link. Or maybe it’s just a feeling that the site doesn’t match the quality of the work coming out of your bay."
+  - discriminant: paragraph
+    value: "But a redesign is a real investment of money and time, so it’s worth being sure. I redesign websites for PPF, ceramic coating, tint and detailing studios, and these are the twelve signs I look for when an owner asks me whether they need a new site. For each one, I’ll explain why it matters and what to fix first, so you can decide whether you need a full redesign or just a few targeted changes."
+  - discriminant: heading
+    value: "Sign 1: It’s slow on a phone"
+  - discriminant: paragraph
+    value: "Open your site on your phone, on mobile data rather than Wi-Fi, and count. If it takes more than about three seconds before you can see and use the page, many visitors will leave before they see your work. Slow sites also tend to perform worse in search."
+  - discriminant: paragraph
+    value: "What to fix first: compress and resize your images, remove heavy background videos and unused plugins or apps, and test with Google’s free PageSpeed Insights. If the platform itself is the bottleneck, a redesign on a faster platform may be the real fix."
+  - discriminant: heading
+    value: "Sign 2: Visitors can’t tell what you do in five seconds"
+  - discriminant: paragraph
+    value: "Show your homepage to a friend for five seconds, then hide it. Can they tell you what your business does and where? If your headline says something like “Driven by passion” over a dark photo, the answer is probably no."
+  - discriminant: paragraph
+    value: "What to fix first: rewrite your headline to say your service and location plainly, like “Paint protection film and ceramic coating in Charlotte”. Put a clear “Get a quote” button right under it."
+  - discriminant: heading
+    value: "Sign 3: It doesn’t look like your work"
+  - discriminant: paragraph
+    value: "Your bay is clean, your installs are flawless, your customers drive beautiful cars. If your website looks dated, cluttered or generic, buyers assume your work is too. This is the most common reason studios redesign: the site simply doesn’t match the quality of the business anymore."
+  - discriminant: paragraph
+    value: "What to fix first: replace stock photos with your own best work, remove clutter, and simplify the colours and fonts. If that still doesn’t get close, it’s time for a proper redesign."
+  - discriminant: heading
+    value: "Sign 4: You’re using stock photos"
+  - discriminant: paragraph
+    value: "Buyers recognise stock photos instantly, especially the ones of perfect cars in empty studios that appear on dozens of detailing sites. Stock images quietly tell buyers you’re hiding something, or that you haven’t done enough work to show."
+  - discriminant: paragraph
+    value: "What to fix first: take real photos of recent jobs. A good phone and a simple shot list will give you a gallery that beats any stock library."
+  - discriminant: heading
+    value: "Sign 5: There are no prices anywhere"
+  - discriminant: paragraph
+    value: "If a buyer can’t find even a starting price, many will assume you’re out of their range and move on, or send a quote request just to ask the price and then vanish."
+  - discriminant: paragraph
+    value: "What to fix first: add a packages section with three or four clear options and starting prices, and a line explaining what affects the final quote."
+  - discriminant: heading
+    value: "Sign 6: All your services are on one page"
+  - discriminant: paragraph
+    value: "A single “Services” page listing PPF, ceramic coating, tint, paint correction and detailing in a few paragraphs doesn’t help buyers or search engines. Someone searching for ceramic coating wants a page about ceramic coating."
+  - discriminant: paragraph
+    value: "What to fix first: create a dedicated page for each main service, with an explanation, packages, photos, FAQs and a quote button."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "Sign 7: The quote form is long or hard to find"
+  - discriminant: paragraph
+    value: "If your form asks for ten or more fields, or the only way to reach it is a small “Contact” link in the menu, you’re losing bookings at the very last step."
+  - discriminant: paragraph
+    value: "What to fix first: cut your form to the essentials, such as name, contact, vehicle, service and an optional message, and add a quote button to every page."
+  - discriminant: heading
+    value: "Sign 8: You can’t update it yourself"
+  - discriminant: paragraph
+    value: "If changing a price or adding photos means emailing a designer and waiting a week, or wrestling with a page builder that breaks the layout, your site will always be out of date. Out-of-date sites lose trust: old prices, last year’s promotions, a gallery that stopped in 2022."
+  - discriminant: paragraph
+    value: "What to fix first: decide whether you want to edit the site yourself or have someone handle it. If you want to do it yourself, a redesign on an easy platform like Framer solves this. If not, a maintenance plan does."
+  - discriminant: heading
+    value: "Sign 9: Your reviews are hidden"
+  - discriminant: paragraph
+    value: "Many studios have dozens of five-star Google reviews that never appear on their website, or appear only on a separate page nobody visits. Reviews are some of the most persuasive content you have."
+  - discriminant: paragraph
+    value: "What to fix first: add your Google rating near the top of your homepage, and place a relevant review next to your packages and your quote form."
+  - discriminant: heading
+    value: "Sign 10: It doesn’t show up when people search"
+  - discriminant: paragraph
+    value: "Search for your main service and city on Google and in an AI tool like ChatGPT. If your studio doesn’t appear, or a competitor with worse work shows up first, your site may be missing basic search foundations."
+  - discriminant: paragraph
+    value: "What to fix first: make sure every page has a clear title and description with your service and city, add local business structured data, complete your Google Business Profile and create proper service pages."
+  - discriminant: heading
+    value: "Sign 11: Something is broken"
+  - discriminant: paragraph
+    value: "Broken links, images that don’t load, a form that sends nowhere, a copyright year from years ago, an Instagram feed that stopped working, a security warning in the browser. Each one is small, but together they tell buyers that nobody is looking after the site, and by extension, maybe not the business."
+  - discriminant: paragraph
+    value: "What to fix first: click every link and button on your site, submit your own form, and check that your site uses HTTPS. Fix what’s broken today."
+  - discriminant: heading
+    value: "Sign 12: You don’t own it"
+  - discriminant: paragraph
+    value: "This one isn’t visible to visitors, but it matters a lot. If a previous designer registered your domain, holds your logins, or built the site on a platform you can’t access, you don’t really own your website. I’ve seen studios lose their site and their domain overnight because of this."
+  - discriminant: paragraph
+    value: "What to fix first: confirm you have access to your domain registrar, your website platform, your Google Business Profile, Analytics and Search Console. If you don’t, get access before anything else."
+  - discriminant: heading
+    value: "Fixes you can make this week"
+  - discriminant: paragraph
+    value: "If you’re not ready for a full redesign, these quick fixes give you the biggest gains for the least effort. Most take an hour or less."
+  - discriminant: numberedList
+    value:
+      - "Rewrite your homepage headline to say what you do and where."
+      - "Add a “Get a quote” button to the top of every page."
+      - "Replace any stock photos on your homepage with your own work."
+      - "Add your Google rating and two short reviews near the top of the homepage."
+      - "Add starting prices to your main packages."
+      - "Shorten your quote form to five or six fields."
+      - "Make your phone number tappable on mobile."
+      - "Compress your largest images."
+      - "Update your copyright year, hours and any old promotions."
+      - "Check you have access to your domain and Google Business Profile."
+  - discriminant: paragraph
+    value: "None of these fixes need a designer. If you’re on Wix, Squarespace or WordPress, you can make most of them yourself in an afternoon."
+  - discriminant: paragraph
+    value: "Make these changes, then watch your enquiries over the next month. If they improve, you’ll know your site has potential. If they don’t, the problem is deeper, and a redesign is likely the better investment."
+  - discriminant: heading
+    value: "What to prepare before a redesign"
+  - discriminant: paragraph
+    value: "If you do decide to redesign, a little preparation makes the project faster and the result better."
+  - discriminant: list
+    value:
+      - "Collect your best 20 to 40 photos, organised by service."
+      - "Write down your current packages, prices and warranties."
+      - "List the questions customers ask you most often. These become your FAQs."
+      - "Note three studio or brand websites you like, and what you like about them."
+      - "Gather your logins: domain, current website, Google Business Profile, Analytics and Search Console."
+      - "Think about which services you want more of. The new site should push those first."
+  - discriminant: paragraph
+    value: "It also helps to decide early who will approve the design. Projects move fastest when one person gives feedback and makes the final call, rather than several people sending different opinions at different times."
+  - discriminant: heading
+    value: "Questions to ask any designer before a redesign"
+  - discriminant: list
+    value:
+      - "Will you keep or redirect my existing pages so I don’t lose search traffic?"
+      - "Can I see a design for my homepage before I commit?"
+      - "Who writes the new copy?"
+      - "Which platform will you use, and can I edit it myself?"
+      - "Will I own the domain, the site and all the logins?"
+      - "What happens after launch if I need changes?"
+  - discriminant: paragraph
+    value: "A good designer will answer each of these clearly and without hesitation. If the answers are vague, especially about ownership and redirects, be careful."
+  - discriminant: heading
+    value: "How to score your site"
+  - discriminant: paragraph
+    value: "Count how many of the twelve signs apply to your current site."
+  - discriminant: list
+    value:
+      - "Zero to two: your site is in decent shape. Fix the specific issues and keep improving it."
+      - "Three to five: you’ll get real gains from targeted fixes, and a redesign is worth considering in the next few months."
+      - "Six or more: your website is likely costing you bookings every week. A redesign will probably pay for itself quickly."
+  - discriminant: heading
+    value: "Redesign or fix? How to decide"
+  - discriminant: paragraph
+    value: "Not every problem needs a new website. Here’s a simple way to think about it."
+  - discriminant: subheading
+    value: "Fix what you have if"
+  - discriminant: list
+    value:
+      - "The design still looks good and matches your brand."
+      - "The platform is fast and easy to update."
+      - "The problems are mostly content: photos, prices, headlines, reviews."
+  - discriminant: subheading
+    value: "Redesign if"
+  - discriminant: list
+    value:
+      - "The design looks dated or generic, even after content fixes."
+      - "The platform is slow, hard to edit or expensive to keep running."
+      - "The structure is wrong, such as all services crammed onto one page."
+      - "You’ve outgrown it: new services, a bigger shop, a more premium market."
+  - discriminant: heading
+    value: "What a good redesign should change"
+  - discriminant: paragraph
+    value: "A redesign isn’t just a new coat of paint. When I redesign a studio site, these are the things that change:"
+  - discriminant: list
+    value:
+      - "A clear headline and message that say what you do and for whom."
+      - "A structure with a page for each main service and a packages page."
+      - "Your own photos, presented so they do the selling."
+      - "Trust signals everywhere buyers make decisions."
+      - "A short, mobile-friendly quote form and a proper thank-you page."
+      - "Fast loading on phones."
+      - "Search foundations: titles, structured data, FAQs and redirects from old pages."
+      - "A platform you can edit, or a plan that keeps it updated for you."
+      - "Full ownership of the domain, site and logins."
+  - discriminant: heading
+    value: "What a redesign shouldn’t do"
+  - discriminant: paragraph
+    value: "A redesign should never throw away what already works. If certain pages bring in traffic, their content and addresses need to be kept or redirected. If customers love a particular section or phrase, keep it. Good redesigns build on what works and fix what doesn’t."
+  - discriminant: heading
+    value: "How long a redesign takes"
+  - discriminant: paragraph
+    value: "For a typical studio site, a redesign takes two to six weeks from the first call to launch, depending on the number of pages and how quickly photos and feedback come in. Your old site stays live the whole time, so there’s no gap in bookings."
+  - discriminant: heading
+    value: "How I handle redesigns"
+  - discriminant: paragraph
+    value: "I start every redesign by reviewing your current site against this list, so we know exactly what to keep and what to change. Then I design your new homepage, for free, so you can see the difference before you commit. If you go ahead, the Studio Website is $1,000 for up to six pages: 50% when you approve the homepage and 50% at launch. If your current site is on Wix, Squarespace or WordPress, I can move it to Framer or Astro as part of the redesign, with redirects so you keep your rankings."
+  - discriminant: paragraph
+    value: "Not sure yet? Request a free website audit and I’ll send you a short video with three fixes for your current site. Or book a call, and I’ll design your new homepage before you pay anything."

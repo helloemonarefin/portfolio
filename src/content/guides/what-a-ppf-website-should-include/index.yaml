@@ -1,0 +1,218 @@
+title: 'What should a PPF studio website include?'
+category: Website
+readTime: 10 min read
+thumbnail: ../../../assets/guides/what-a-ppf-website-should-include/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - ppf-website-cost
+  - ppf-photo-shot-list
+  - website-redesign-signs
+order: 2
+draft: false
+body:
+  - discriminant: paragraph
+    value: "A PPF studio website has one job: turn a car owner who is thinking about protection into someone who asks you for a quote. Everything on the site either helps with that job or gets in the way."
+  - discriminant: paragraph
+    value: "I design websites for PPF, ceramic coating and detailing studios, and when I review a studio’s existing site, I check it against the same list every time. This guide is that list. It covers the pages your site needs, what goes on each one, and the small details that separate a site that looks nice from a site that actually brings in installs."
+  - discriminant: paragraph
+    value: "Use it as a checklist for your current site, or as a brief if you’re planning a new one."
+  - discriminant: heading
+    value: "First, know who you’re talking to"
+  - discriminant: paragraph
+    value: "Before pages and layouts, think about the person on the other side of the screen. Most of your visitors fall into a few groups."
+  - discriminant: list
+    value:
+      - "The new car owner who just picked up their car and wants to keep it perfect."
+      - "The enthusiast who knows exactly what PPF is and is comparing film brands and installers."
+      - "The daily driver who is tired of rock chips on the front end after highway commutes."
+      - "The person who got a referral or saw your work on Instagram and wants to check you out before calling."
+  - discriminant: paragraph
+    value: "Each of them wants slightly different things, but they all want to know the same core answers: What do you do? Is it any good? What does it cost? How do I book? A good site answers those four questions within seconds, on a phone."
+  - discriminant: heading
+    value: "The pages your site needs"
+  - discriminant: paragraph
+    value: "Most studios need between five and nine pages. More isn’t better. Every page should earn its place."
+  - discriminant: subheading
+    value: "1. Homepage"
+  - discriminant: paragraph
+    value: "Your homepage is a summary of the whole site. It should tell visitors in one screen what you do, where you are and how to get a quote. Here’s what I include on almost every studio homepage, top to bottom:"
+  - discriminant: list
+    value:
+      - "A clear headline with your service and location, like “Paint protection film and ceramic coating in Phoenix”."
+      - "A strong hero image or short video of a car in your bay, not a stock photo."
+      - "A primary button that says what happens next, like “Get a quote”."
+      - "Trust signals right under the hero: your Google rating, the film brands you’re certified for, years in business."
+      - "A short overview of your main services, each linking to its own page."
+      - "Featured packages with starting prices."
+      - "A gallery preview with your best before and after shots."
+      - "Reviews from real customers, with names and car models if they agree."
+      - "A simple “how it works” section: request a quote, book a date, drop off, pick up."
+      - "Your location, hours and service area."
+      - "A final call to action."
+  - discriminant: subheading
+    value: "2. A page for each main service"
+  - discriminant: paragraph
+    value: "PPF, ceramic coating, window tint, paint correction, vinyl wraps, detailing. Each main service deserves its own page. This matters for buyers, because someone looking for tint doesn’t want to wade through PPF content, and it matters for search, because Google ranks pages, not websites. A page about “ceramic coating in Phoenix” has a much better chance of ranking for that search than a homepage that mentions it in passing."
+  - discriminant: paragraph
+    value: "Each service page should explain what the service is in plain words, who it’s for, what’s included, how long it takes, the warranty, the starting price, a gallery of that service only, a few FAQs and a quote button."
+  - discriminant: subheading
+    value: "3. Packages and pricing"
+  - discriminant: paragraph
+    value: "This is one of the most visited pages on any studio site, and one of the most often missing. Buyers want a ballpark before they call. If you hide prices completely, many will assume you’re expensive and leave. Show your main packages with what’s included and a starting price. I go deep on this in my guide on showing PPF packages and prices online."
+  - discriminant: subheading
+    value: "4. Gallery"
+  - discriminant: paragraph
+    value: "Your gallery is your proof. Organise it by service and, if you can, by car. Show before and after shots, close-ups of edges and seams, and finished cars in good light. Twenty great photos beat two hundred average ones."
+  - discriminant: subheading
+    value: "5. About"
+  - discriminant: paragraph
+    value: "People buy from people. Show the owner and the team, the bay, your story and why you care about the work. Mention certifications and training. Keep it short and real. Nobody needs your mission statement, but they do want to see who will be working on their car."
+  - discriminant: subheading
+    value: "6. Reviews"
+  - discriminant: paragraph
+    value: "You can show reviews on the homepage and service pages, but a dedicated reviews page with your Google reviews, video testimonials and car-specific stories gives serious buyers more to dig into."
+  - discriminant: subheading
+    value: "7. Contact and quote"
+  - discriminant: paragraph
+    value: "A clear page with your quote form, phone number, address, map, hours and service area. Make it easy to reach you in the way the buyer prefers: form, call or text."
+  - discriminant: subheading
+    value: "8. FAQ"
+  - discriminant: paragraph
+    value: "Answer the questions you hear every week: how long does it take, can I wash my car after, is it removable, what’s the warranty, do you offer financing. A good FAQ saves you time and helps you show up in Google and AI search answers."
+  - discriminant: subheading
+    value: "9. Optional: location pages and guides"
+  - discriminant: paragraph
+    value: "If you serve several cities, a page for each main area can help you show up locally, as long as each page has real, specific content and isn’t just a copy with the city name swapped. Guides like “PPF vs ceramic coating” are also worth adding once the core pages are done."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "The details that make the difference"
+  - discriminant: paragraph
+    value: "Pages are the skeleton. These details are what make a studio site actually work."
+  - discriminant: subheading
+    value: "A headline that says what you do"
+  - discriminant: paragraph
+    value: "“Elevate your ride” and “Perfection in every detail” tell a buyer nothing. Say what you do and where. If your studio has a clear specialty, like exotic cars, Teslas or full-body installs, say that too."
+  - discriminant: subheading
+    value: "Prices, or at least starting prices"
+  - discriminant: paragraph
+    value: "I know some owners worry that prices online will scare people away or tip off competitors. In practice, a starting price filters out people who were never going to buy and gives everyone else the confidence to ask for a quote. Your competitors can find your prices with one phone call anyway."
+  - discriminant: subheading
+    value: "Real photos of your work"
+  - discriminant: paragraph
+    value: "Stock photos are the fastest way to make a studio look generic. Use your own work, shot well. Even good phone photos in natural light beat polished stock images."
+  - discriminant: subheading
+    value: "Proof everywhere, not just on one page"
+  - discriminant: paragraph
+    value: "Put a review near every important decision point: under the hero, next to your packages, near the quote form. Mention your warranty and certifications where people are deciding, not just on the about page."
+  - discriminant: subheading
+    value: "A quote form that doesn’t feel like homework"
+  - discriminant: paragraph
+    value: "Ask for what you need to give a useful quote: name, contact, vehicle, service and maybe a timeframe. Keep it short. Every extra field loses people. My guide on quote forms covers this in detail."
+  - discriminant: subheading
+    value: "Speed on a phone"
+  - discriminant: paragraph
+    value: "Most of your visitors are on a phone, and many are on a mobile connection. Huge uncompressed images and heavy video backgrounds make the site slow, and slow sites lose people. Your site should load in a couple of seconds on mobile."
+  - discriminant: subheading
+    value: "Click-to-call and click-to-text"
+  - discriminant: paragraph
+    value: "On mobile, your phone number should be tappable. If you accept texts, add a text button. Many buyers would rather send a quick message than fill in a form."
+  - discriminant: subheading
+    value: "Clear location and hours"
+  - discriminant: paragraph
+    value: "Put your address, a map and your hours in the footer of every page. It helps buyers and it helps Google understand where you are."
+  - discriminant: heading
+    value: "What to leave out"
+  - discriminant: paragraph
+    value: "Just as important as what you include is what you leave out. These are things I often remove when I redesign a studio site."
+  - discriminant: list
+    value:
+      - "Auto-playing music or loud video. Nobody wants it, especially at work."
+      - "Pop-ups that appear before the visitor has read anything."
+      - "Long paragraphs of company history on the homepage."
+      - "Social media feeds that pull in random posts and slow the page down."
+      - "Pages that exist only because a template had them, like an empty blog or a “shop” with nothing in it."
+      - "Vague claims like “best in town” without proof."
+  - discriminant: heading
+    value: "SEO basics every studio site should have"
+  - discriminant: paragraph
+    value: "You don’t need to become an SEO expert, but your site should cover these basics from day one."
+  - discriminant: list
+    value:
+      - "A unique page title and description for every page, including your service and city."
+      - "One clear main heading on each page."
+      - "Service pages that use the words people search, like “PPF”, “clear bra” and “paint protection film”."
+      - "Your business name, address and phone number written the same way everywhere, matching your Google Business Profile."
+      - "Local business structured data, so search engines understand your details."
+      - "Image file names and alt text that describe the photo."
+      - "A sitemap submitted to Google Search Console."
+  - discriminant: paragraph
+    value: "These basics also help AI tools like ChatGPT and Google’s AI answers understand your studio and recommend it when people ask for options in your area."
+  - discriminant: heading
+    value: "Technical things you should own"
+  - discriminant: paragraph
+    value: "This part is boring but important. Make sure that at the end of any website project, you own and can access:"
+  - discriminant: list
+    value:
+      - "Your domain name, registered in your name or your business’s name."
+      - "The website account or hosting, or at least an admin login."
+      - "Your Google Business Profile, Google Analytics and Search Console."
+      - "All the photos and copy used on the site."
+  - discriminant: paragraph
+    value: "I’ve seen studios lose their site entirely because a previous designer registered the domain in their own name and then disappeared. Don’t let that be you."
+  - discriminant: heading
+    value: "A quick checklist"
+  - discriminant: paragraph
+    value: "Open your site on your phone and go through this list. Be honest."
+  - discriminant: numberedList
+    value:
+      - "Can a stranger tell what you do and where within five seconds?"
+      - "Is there a quote or call button visible without scrolling?"
+      - "Does each main service have its own page?"
+      - "Can a buyer see a starting price for your main packages?"
+      - "Are the photos your own work?"
+      - "Are there reviews near the top of the homepage?"
+      - "Does the site load in a couple of seconds on mobile data?"
+      - "Is the phone number tappable?"
+      - "Is the quote form short?"
+      - "Are your address, hours and map in the footer?"
+      - "Do you own your domain and logins?"
+  - discriminant: paragraph
+    value: "If you answered no to three or more, your site is probably costing you bookings."
+  - discriminant: heading
+    value: "A typical studio sitemap"
+  - discriminant: paragraph
+    value: "To make this concrete, here’s the sitemap I start with for most PPF and ceramic coating studios. Adjust it to your own services."
+  - discriminant: list
+    value:
+      - "Home (/)"
+      - "Paint protection film (/ppf)"
+      - "Ceramic coating (/ceramic-coating)"
+      - "Window tint or paint correction (/window-tint, /paint-correction), if you offer them"
+      - "Packages and pricing (/packages)"
+      - "Gallery (/gallery)"
+      - "About (/about)"
+      - "Contact and quote (/contact)"
+      - "FAQ (/faq), or FAQs on each service page"
+  - discriminant: paragraph
+    value: "Keep your page addresses short and descriptive. /ppf is better than /services/our-paint-protection-film-solutions. Short addresses are easier to share, easier to remember and clearer to search engines."
+  - discriminant: paragraph
+    value: "Your main menu should match this structure, with a quote button that stays visible. On mobile, keep the menu simple: the main pages and a quote button are enough. Anything more belongs in the footer."
+  - discriminant: paragraph
+    value: "If you’re working with a smaller budget, the first five pages matter most: home, your main service, packages, gallery and contact. You can add the rest as the business grows."
+  - discriminant: heading
+    value: "How I approach this for studios"
+  - discriminant: paragraph
+    value: "When I design a studio website, I start with the homepage, because it sets the structure for everything else. I design it before you pay anything, so you can see exactly how your services, packages, photos and reviews will come together. If you like it, we build the rest of the site from there: usually the homepage, service pages, packages, gallery, about and contact."
+  - discriminant: paragraph
+    value: "The Studio Website is $1,000 for up to six pages, with 50% paid when you approve the homepage and 50% at launch."
+  - discriminant: heading
+    value: "The bottom line"
+  - discriminant: paragraph
+    value: "A PPF studio website doesn’t need to be big or fancy. It needs to answer four questions quickly and clearly: what you do, how good you are, roughly what it costs and how to book. Get those right, back them up with real photos and real reviews, and make it fast on a phone. Everything else is a bonus."
+  - discriminant: paragraph
+    value: "If you want a second opinion on your current site, request a free website audit, or book a call and I’ll design your new homepage before you pay a thing."

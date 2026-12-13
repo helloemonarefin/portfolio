@@ -1,27 +1,87 @@
 tag: LEGAL
 label: PRIVACY POLICY
 title: Privacy policy
-updated: 'Last updated: [date]'
+updated: 'Last updated: December 13, 2026'
+metaDescription: How emonarefin.com collects and uses your information.
 sections:
-  - heading: The short version
-    body: >-
-      I collect only what I need to reply to you and run this site. I never sell
-      your data.
-  - heading: What I collect
-    body: >-
-      When you book a call or send a form: your name, email, website and any
-      notes you write. When you visit: anonymous analytics, like which pages are
-      viewed. [Confirm the tools you use.]
-  - heading: How I use it
-    body: >-
-      To reply to you, prepare for our call, and improve this website. Nothing
-      else.
-  - heading: Tools I use
-    body: >-
-      Cal.com for booking calls, [analytics tool] for visits, and [hosting
-      provider] to run the site. Each has its own privacy policy.
-  - heading: Your rights
-    body: >-
-      You can ask me to show, correct or delete anything I hold about you. Email
-      me and I’ll do it within 30 days.
+  - heading: "The short version"
+    content:
+      - discriminant: paragraph
+        value: "I’m Emon Arefin, a freelance web designer and developer based in Madaripur, Bangladesh. This policy explains what happens to your information when you visit emonarefin.com, book a call or send me a form."
+      - discriminant: paragraph
+        value: "I collect only what I need to reply to you, do the work and run this site. I never sell your data, and I don’t use it for advertising."
+  - heading: "Who is responsible"
+    content:
+      - discriminant: paragraph
+        value: "This website is run by Emon Arefin, a sole freelancer (“I”, “me”). I decide how your information is used, and I’m the person to contact about it at emon@emonarefin.com."
+  - heading: "What I collect"
+    content:
+      - discriminant: list
+        value:
+          - "Information you give me. When you book a call, request a free website audit or email me, I receive your name, email address, business name, website address and anything you write in the form or message."
+          - "Information collected when you visit. Google Analytics records how the site is used: the pages you view, how long you stay, your device and browser, your approximate location (city or country) and how you found the site. Netlify, which hosts the site, keeps standard server logs, including IP addresses, for security and reliability."
+          - "Project information. If we work together, I also hold what you share for the project, such as brand files, photos, copy, invoices and any logins you choose to give me."
+  - heading: "How I use it"
+    content:
+      - discriminant: list
+        value:
+          - "To reply to your messages and prepare for our call"
+          - "To design your free homepage or record your website audit"
+          - "To build, launch and maintain your website, including the Care Plan"
+          - "To send invoices and keep business records"
+          - "To see which pages are useful, so I can improve this site"
+          - "To keep this site secure"
+      - discriminant: paragraph
+        value: "I don’t send newsletters or marketing emails unless you ask for them."
+  - heading: "Legal basis (EU and UK visitors)"
+    content:
+      - discriminant: paragraph
+        value: "I use your information because you consented (analytics cookies), because you asked me to do something before we agree a project (booking a call or requesting an audit), because we have a contract (once we work together), or because of my legitimate interest in running and securing a small business website."
+  - heading: "Tools I use"
+    content:
+      - discriminant: list
+        value:
+          - "Netlify hosts this website and receives the free audit form through Netlify Forms. Form submissions are stored in my Netlify account."
+          - "Google Analytics measures visits using cookies. Google Analytics 4 does not log or store IP addresses."
+          - "Cal.com handles call bookings. When you book, it receives your name, email and the notes you add, and sends the calendar invite."
+          - "Contra handles invoices and payments. Your card or bank details go to Contra and its payment partners. I never see or store them."
+      - discriminant: paragraph
+        value: "Each of these services has its own privacy policy and may process data outside your country."
+  - heading: "Cookies"
+    content:
+      - discriminant: paragraph
+        value: "This site uses cookies only for Google Analytics, never for ads. Where the law requires it, analytics runs only after you agree in the cookie banner. You can block or delete cookies in your browser at any time, and the site will still work normally."
+  - heading: "How long I keep it"
+    content:
+      - discriminant: list
+        value:
+          - "Call and form details: up to 24 months after our last contact, then deleted"
+          - "Client project files: for as long as we work together"
+          - "Invoices and business records: up to 6 years, for tax purposes"
+          - "Analytics data: 14 months, then deleted automatically"
+  - heading: "Who I share it with"
+    content:
+      - discriminant: paragraph
+        value: "I don’t sell or rent your information. I share it only with the tools listed above so they can do their job, with someone you ask me to involve, or when the law requires it."
+  - heading: "International transfers"
+    content:
+      - discriminant: paragraph
+        value: "I work from Bangladesh, and the tools above store data in the United States and other countries. Your information may be processed outside your country. I only use providers with established privacy and security practices."
+  - heading: "Security"
+    content:
+      - discriminant: paragraph
+        value: "I use strong, unique passwords, two-factor authentication and HTTPS. Logins you share for a project are kept in a password manager, and you can change them once the work is done. No system is perfectly secure, so please share passwords through a secure method rather than plain email."
+  - heading: "Your rights"
+    content:
+      - discriminant: paragraph
+        value: "You can ask me to see, correct, export or delete the information I hold about you, or to stop using it. If you’re in the EU, UK or California, the GDPR, UK GDPR or CCPA give you these rights. Email me and I’ll reply within 30 days. You can also complain to your local data protection authority."
+  - heading: "Children"
+    content:
+      - discriminant: paragraph
+        value: "This site is for business owners. It isn’t meant for anyone under 16, and I don’t knowingly collect their information."
+  - heading: "Changes to this policy"
+    content:
+      - discriminant: paragraph
+        value: "If I change this policy, I’ll update the date at the top of this page. If a change is significant, I’ll note it on the site."
 contactHeading: Contact
+contactNote: "Questions about your data, or want something deleted? Email me or send a WhatsApp message."

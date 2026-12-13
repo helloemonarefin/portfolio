@@ -310,16 +310,28 @@ const notFoundPage = defineCollection({
 });
 
 // ─── Privacy page (/privacy) — Figma 693:32218 ──────────────────────────────
+/** Legal pages (Privacy, Terms): heading, then sections of paragraphs + bullet lists, then Contact. */
+const legalBlock = z.discriminatedUnion('discriminant', [
+  z.object({ discriminant: z.literal('paragraph'), value: z.string().nullish().transform((v) => v ?? '') }),
+  z.object({ discriminant: z.literal('list'), value: z.array(z.string()).default([]) }),
+]);
+const legalSchema = z.object({
+  tag: optionalText,
+  label: optionalText,
+  title: z.string(),
+  updated: optionalText,
+  metaDescription: optionalText,
+  sections: z.array(z.object({ heading: z.string(), content: z.array(legalBlock).default([]) })).default([]),
+  contactHeading: optionalText,
+  contactNote: optionalText,
+});
 const privacyPage = defineCollection({
   loader: glob({ pattern: 'privacy.yaml', base: './src/content/pages' }),
-  schema: z.object({
-    tag: optionalText,
-    label: optionalText,
-    title: z.string(),
-    updated: optionalText,
-    sections: z.array(z.object({ heading: z.string(), body: optionalText })).default([]),
-    contactHeading: optionalText,
-  }),
+  schema: legalSchema,
+});
+const termsPage = defineCollection({
+  loader: glob({ pattern: 'terms.yaml', base: './src/content/pages' }),
+  schema: legalSchema,
 });
 
 // ─── Services page (/services) — Figma 693:32632 ────────────────────────────
@@ -407,7 +419,10 @@ const resourcesPage = defineCollection({
 const guideBlock = z.discriminatedUnion('discriminant', [
   z.object({ discriminant: z.literal('heading'), value: z.string().nullish().transform((v) => v ?? '') }),
   z.object({ discriminant: z.literal('paragraph'), value: z.string().nullish().transform((v) => v ?? '') }),
+  z.object({ discriminant: z.literal('subheading'), value: z.string().nullish().transform((v) => v ?? '') }),
   z.object({ discriminant: z.literal('list'), value: z.array(z.string()).default([]) }),
+  z.object({ discriminant: z.literal('numberedList'), value: z.array(z.string()).default([]) }),
+  z.object({ discriminant: z.literal('note'), value: z.string().nullish().transform((v) => v ?? '') }),
   z.object({
     discriminant: z.literal('cta'),
     value: z.object({ title: optionalText, text: optionalText, buttonLabel: z.string().nullish().transform((v) => v || 'Book a Free Call') }),
@@ -418,6 +433,7 @@ const guides = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      cardTitle: optionalText,
       category: optionalText,
       readTime: optionalText,
       excerpt: optionalText,
@@ -520,5 +536,5 @@ export const collections = {
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
   workHero, aboutHero, aboutStats, aboutTimeline, aboutLens, thanksPage, notFoundPage,
-  privacyPage, servicesHero, servicesCards, servicePages, auditPage, resourcesPage, guides,
+  privacyPage, termsPage, servicesHero, servicesCards, servicePages, auditPage, resourcesPage, guides,
 };

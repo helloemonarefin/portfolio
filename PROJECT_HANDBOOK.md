@@ -18,7 +18,7 @@
 ---
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; 2026-12-13: 10 blog guides, /terms, new /privacy, share image, collapsible dashboard sidebar; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -276,7 +276,9 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 
 **404** (`src/pages/404.astro`, Figma `693:32206`): badge, big "404" (222px), title, text, "Back to home" + "See the work".
 
-**/privacy** (Figma `693:32218`): 720 column, badge + title + "Last updated", sections (heading + text), Contact (ContactLinks). Copy still has Figma's [placeholders] for Emon to fill.
+**/privacy** (Figma `699:58343`, updated 2026-12-13) and **/terms** (Figma `699:36093`): one shared layout `legal/LegalPage.astro` (pages are just `<LegalPage page="privacyPage|termsPage" />`). 720 column, badge + title + "Last updated", sections (heading + paragraphs / bullet lists), Contact (note + ContactLinks). Keystatic → Pages → Legal pages (`src/content/pages/{privacy,terms}.yaml`, same fields via `legalFields()` in keystatic.config.ts / `legalSchema` in content.config.ts). Empty search description → first paragraph.
+
+**Share image:** `public/og.png` (Figma Social share `699:36216`, 1200 × 630). `Base.astro` writes canonical, Open Graph and Twitter tags for every page (title + description from the page, image = /og.png, site = https://emonarefin.com).
 
 **/services** (Figma `693:32632`): `services/ServicesHero` (centred) + `ServiceCards` (2 columns, numbered; "Learn more" only when a card has a link), then Home How it works, Testimonials, Book a call.
 
@@ -291,7 +293,8 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 
 **Guide pages `/resources/<slug>`** (`src/pages/resources/[slug].astro`, one template; Figma `693:32582`):
 - Header (HeroBadge "GUIDE" + "CATEGORY · N MIN READ", 52/60 title, byline "By Emon Arefin · 6 min read · date"), cover = the guide's thumbnail (1200 × 560), article in a centred 720 column (18/30 `--text-article`, headings 28/36, bullet lists, grey call box with the photo button → booking modal), "Keep reading" (3 guide cards), footer. No Book a call section (as in Figma).
-- A guide gets a page **only when its Article (Keystatic → Resources page → Guides → Article, a blocks field: Heading / Paragraph / Bullet list / Call box) has content**. `guideHref()` in `lib/content.ts`: Article → `/resources/<slug>`, else the outside link, else not clickable. Only "What does a PPF studio website cost?" has an Article (copy from Figma); the other 6 guides have no Figma copy yet.
+- A guide gets a page **only when its Article (Keystatic → CMS → Blog → Blog posts (guides) → Article, a blocks field: Heading (H2) / Subheading (H3) / Paragraph / Bullet list / Numbered list / Note (grey box) / Call box) has content**. `guideHref()` in `lib/content.ts`: Article → `/resources/<slug>`, else the outside link, else not clickable.
+- **All 10 guides have Articles** (2026-12-13, full copy from Figma's 9 new blog frames + the cost guide). Addresses = Figma's slugs: ppf-website-cost, ppf-vs-ceramic-coating-website, what-a-ppf-website-should-include, ppf-packages-and-prices-online, get-found-google-maps-chatgpt, ppf-photo-shot-list, quote-form-fixes, how-i-design-a-ppf-studio-website, website-migration-guide, website-redesign-signs. Optional `cardTitle` = a shorter title on cards (used by the migration guide, as in Figma). Empty search description → first paragraph (157 chars).
 - "Keep reading" = the guide's `related` picks (Figma's three for the cost guide), else the next guides in order. Labels (GUIDE, byline, "Keep reading"): Resources page → Page.
 - The guide card is shared: `resources/GuideCard.astro` (Resources grid + Keep reading).
 
@@ -345,7 +348,9 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
   - **Never ask for or paste these secrets in chat.**
 - **Server code:** the pages stay static. Only `/keystatic` and `/api/keystatic` run as a Netlify Function (`@astrojs/netlify`).
 
-## B2. Sidebar structure (`keystatic.config.ts` → `ui.navigation`)
+## B2. Sidebar structure (`src/keystatic/nav.ts` → `ui.navigation`)
+
+**Collapsible tree (2026-12-13):** the groups are listed in `src/keystatic/nav.ts` under three folders: **Pages** (Home … 404), **CMS** (Blog · Projects · Showcase, reviews & photos) and **Settings** (General · Design · Motion). Keystatic itself only supports flat groups, so `src/keystatic/sidebar.ts` (loaded only on /keystatic by the `keystaticSidebar()` Vite plugin in astro.config.mjs) adds the folder buttons and makes every group title a toggle with an arrow. Everything starts closed; the folder + group of the page you are editing open on their own; open/closed is remembered in the browser (localStorage `ks-sidebar-closed`). To move a group, edit `nav.ts` (group names must match there and in the folder lists).
 
 The dashboard is organised **page by page** (the "rigid, Framer-like" direction Emon asked for). Content only; the design stays in code.
 
@@ -355,8 +360,9 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
-| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page + Guides, incl. each guide's Article) · **Privacy page** | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
+| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page) · **Legal pages** (Privacy policy · Terms and conditions) | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy}.yaml`, `src/content/resources/page.yaml`, `src/content/guides/<slug>/index.yaml` |
 | **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
+| **Blog** (under CMS) | Blog posts (guides), incl. each guide's Article | `src/content/guides/<slug>/index.yaml`, covers in `src/assets/guides/<slug>/` |
 | **Content** | Projects · Project order · Categories · Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | **Settings** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
 | **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
@@ -460,7 +466,8 @@ netlify.toml            build command, NODE_VERSION 24
   - Booking modal + FAQ card buttons (`2a22afc`)
   - About, Thank you, 404 (`f6241fe`)
   - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
-  - Four service pages + guide page template (`32860bf`)
+  - Four service pages + guide page template (`32860bf`); dashboard crash fix (`92bc010`)
+  - 2026-12-13: 9 new blog guides, /terms, new /privacy, share image, collapsible sidebar (see git log)
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
 | Page | Figma | Entry point |
@@ -471,10 +478,11 @@ netlify.toml            build command, NODE_VERSION 24
 | `/about` | `693:32075` | nav + footer "About" |
 | `/services` | `693:32632` | footer → Services → "All services" |
 | `/services/website-design` · `-redesign` · `-migration` · `/services/conversion-improvement` | `693:32245` · `693:32719` · `693:32951` · `693:33102` | footer → Services; /services cards ("Learn more →"); Other services on each service page |
-| `/resources/what-does-a-ppf-studio-website-cost` | `693:32582` | its card on /resources (featured); Keep reading on future guides |
+| `/resources/<slug>` (10 guides) | `693:32582` + 9 blog frames | their cards on /resources; Keep reading on other guides |
 | `/audit` | `693:32477` | footer → Services → "Free website audit"; Resources CTA box |
 | `/resources` | `693:32532` | footer "Resources" |
-| `/privacy` | `693:32218` | footer "Privacy Policy" |
+| `/privacy` | `699:58343` | footer "Privacy Policy" |
+| `/terms` | `699:36093` | footer "Terms & Conditions" |
 | `/thank-you` | `693:32180` | Cal.com booking redirect (noindex, not in sitemap) |
 | 404 | `693:32206` | any unknown address |
 
@@ -487,20 +495,19 @@ netlify.toml            build command, NODE_VERSION 24
   5. **Link it from an entry point.** If none fits, ask Emon.
   6. `npm run build`, screenshot desktop 1440 + phone 390 (C3), update CLAUDE.md log + this file, commit (only your files, never Emon's dashboard edits).
 - **All Figma "Agency Approach" pages are built** (2026-12-12). Frame `693:33253` is only the component library (Footer, Check row, FAQ item, Step card, Guide card…), not a page. (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
-- **Next:** Emon's feedback on the new pages; the other 6 guides need their article copy (Keystatic → Resources page → Guides → Article) before they get pages; then push / deploy when Emon says so.
+- **Next:** Emon's feedback; QA checklist items (2026-12-13 chat); then push / deploy when Emon says so.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing):** project media (`src/assets/projects/*`, `src/content/projects/*`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`.
 
 ## C6. Open questions for Emon
 1. Push to GitHub (deploy)? Asked at the end of the 2026-12-12 session; no answer yet.
 2. Audit form: enable form detection in Netlify → Forms and set up email notifications, or requests won't arrive. The success message after sending is Claude's copy (editable in Keystatic).
-3. Privacy page still shows Figma's placeholders: [date], [analytics tool], [hosting provider] (= Netlify), [Confirm the tools you use.].
+3. New Privacy text (Figma) mentions Google Analytics and a cookie banner; the site has neither. Add them or change the text.
 4. Cal.com → /thank-you redirect uses the embed's booking event; untested without a real booking. Alternative: set the redirect in the Cal.com event settings.
 5. Resources "Teardowns" filter is hidden until a guide uses that category (same rule as Work filters).
 6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
 7. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
-8. "Terms & Conditions" (footer) has no page or Figma frame.
-15. Guide page: Figma has "[Date]" and "[Add your own price ranges here.]" placeholders. Date left empty (hidden) until Emon sets one in Keystatic; the price-range placeholder is still in the article text.
-16. The other 6 guides: write their articles (or send copy) so they get pages too.
+15. Cost guide: "[Add your own price ranges here.]" placeholder is still in the article (Figma copy). All guides dated 13 December 2026.
+16. Home page title/description (also used in share cards) are still the old "Product Designer & Photographer" text.
 9. Testimonial dots: one per card (9). Figma showed 3.
 10. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
 11. Keystatic GitHub App setup for production editing (env vars in Netlify).

@@ -21,7 +21,7 @@ const Tag = href ? 'a' : 'div';
 <Tag class:list={['guide', { 'guide--link': href }]} {...(href ? { href } : {})}>
   <GuideThumb guide={guide} class="guide__thumb" sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
   <p class="guide__meta">{guideMeta(guide)}</p>
-  <H class="guide__title">{guide.data.title}</H>
+  <H class="guide__title">{guide.data.cardTitle || guide.data.title}</H>
 </Tag>
 
 <style>

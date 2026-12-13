@@ -3,7 +3,8 @@
  * Guide pages — /resources/<slug>. One template for every guide whose Article (Keystatic → Resources page →
  * Guides → Article) has content. Figma "Agency Approach" → "Guide — /resources/ppf-website-cost" (693:32582).
  * Header (badge, 52/60 title, byline) · cover (the guide's thumbnail, 1200 × 560) · article (720 column:
- * paragraphs, headings, bullet lists, grey call box with the photo button) · Keep reading (3 guide cards) · Footer.
+ * paragraphs, H2 + H3 headings, bullet + numbered lists, grey note box, grey call box with the photo button)
+ * · Keep reading (3 guide cards) · Footer. Block styles follow the 9 guides of 2026-12-13 (Figma 699:36227 …).
  * Entry point: the guide's card on /resources (and Keep reading on other guides).
  */
 import { Image } from 'astro:assets';
@@ -35,9 +36,13 @@ const dateText = date
   ? new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   : '';
 const byline = [page.byline, readTime].filter(Boolean);
+// Google description: the summary, else the first paragraph (shortened).
+const firstPara = body.find((b) => b.discriminant === 'paragraph');
+const intro = firstPara && typeof firstPara.value === 'string' ? firstPara.value : '';
+const description = excerpt || (intro.length > 160 ? `${intro.slice(0, 157).trimEnd()}…` : intro);
 ---
 
-<Base title={`${title} — Emon Arefin`} description={excerpt || undefined}>
+<Base title={`${title} — Emon Arefin`} description={description || undefined}>
   <Nav />
   <main>
     <article>
@@ -88,14 +93,26 @@ const byline = [page.byline, readTime].filter(Boolean);
                 switch (block.discriminant) {
                   case 'heading':
                     return block.value && <h2 class="gbody__h" data-reveal>{block.value}</h2>;
+                  case 'subheading':
+                    return block.value && <h3 class="gbody__h3" data-reveal>{block.value}</h3>;
                   case 'paragraph':
                     return block.value && <p class="gbody__p" data-reveal>{block.value}</p>;
+                  case 'note':
+                    return block.value && <p class="gbody__note" data-reveal>{block.value}</p>;
                   case 'list':
                     return (
                       block.value.length > 0 && (
                         <ul class="gbody__list" data-reveal>
                           {block.value.map((item) => <li>{item}</li>)}
                         </ul>
+                      )
+                    );
+                  case 'numberedList':
+                    return (
+                      block.value.length > 0 && (
+                        <ol class="gbody__list gbody__list--num" data-reveal>
+                          {block.value.map((item) => <li>{item}</li>)}
+                        </ol>
                       )
                     );
                   case 'cta':
@@ -204,12 +221,31 @@ const byline = [page.byline, readTime].filter(Boolean);
     color: var(--text-article);
     white-space: pre-line;
   }
+  /* H2: 24 extra space above (Figma pt 24 on top of the 20 gap); H3: 8 extra. */
   .gbody__h {
+    margin-top: 16px;
     font-size: 22px;
     line-height: 28px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--text-primary);
+  }
+  .gbody__h3 {
+    margin-top: 4px;
+    font-size: 19px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  /* Note — grey box, padding 20/24, 16/25 grey text. */
+  .gbody__note {
+    padding: 16px 20px;
+    background: var(--bg-secondary);
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-secondary);
+    white-space: pre-line;
   }
   .gbody__list {
     display: flex;
@@ -219,15 +255,19 @@ const byline = [page.byline, readTime].filter(Boolean);
     padding: 0;
     list-style: none;
   }
+  /* Marker column 18 wide + 12 gap (Figma), so the text starts 30 in. */
   .gbody__list li {
     position: relative;
-    padding-left: 18px;
+    padding-left: 26px;
   }
   .gbody__list li::before {
     content: '•';
     position: absolute;
     left: 0;
   }
+  .gbody__list--num { counter-reset: gstep; }
+  .gbody__list--num li { counter-increment: gstep; }
+  .gbody__list--num li::before { content: counter(gstep) '.'; }
 
   /* Call box — grey, padding 28, 20 between text and button; title 20/28, text 16/25. */
   .gcta {
@@ -265,11 +305,13 @@ const byline = [page.byline, readTime].filter(Boolean);
     .gcover { padding-bottom: 64px; }
     .gcover__box { aspect-ratio: auto; height: 560px; }
     .gbody { padding-bottom: 96px; }
-    .gbody__col { gap: 24px; }
+    .gbody__col { gap: 20px; }
     .gbody__p,
     .gbody__list { font-size: 18px; line-height: 30px; }
-    .gbody__list li { padding-left: 22px; }
-    .gbody__h { font-size: 28px; line-height: 36px; }
+    .gbody__list li { padding-left: 30px; }
+    .gbody__h { margin-top: 24px; font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
+    .gbody__h3 { margin-top: 8px; font-size: 21px; line-height: 30px; }
+    .gbody__note { padding: 20px 24px; font-size: 16px; line-height: 25px; }
     .gcta { padding: 28px; }
     .gcta__text { gap: 16px; }
     .gcta__sub { font-size: 16px; line-height: 25px; }

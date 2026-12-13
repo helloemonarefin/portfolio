@@ -1,0 +1,110 @@
+tag: LEGAL
+label: TERMS AND CONDITIONS
+title: Terms and conditions
+updated: 'Last updated: December 13, 2026'
+metaDescription: ''
+sections:
+  - heading: "The short version"
+    content:
+      - discriminant: paragraph
+        value: "I design the homepage of your new website for free. If you like it, we go ahead: 50% when you approve the homepage, 50% at launch. You get unlimited revisions on the agreed pages, and the website is fully yours once the final payment is made. The Care Plan is monthly, and you can cancel it with 30 days’ notice."
+  - heading: "About these terms"
+    content:
+      - discriminant: paragraph
+        value: "These terms apply to emonarefin.com and to all website work I do for you, unless we agree something different in writing, like a proposal or an email. “I” and “me” means Emon Arefin, a freelance web designer and developer based in Bangladesh. “You” means the person or business hiring me or using this site."
+      - discriminant: paragraph
+        value: "By booking a call, approving a homepage design or paying an invoice, you accept these terms."
+  - heading: "My services"
+    content:
+      - discriminant: paragraph
+        value: "I offer website design, website redesign, website migration (from Wix, Squarespace or WordPress), conversion improvement and free website audits. Before work starts, we agree in writing which pages and features your project includes. That written agreement is your project scope."
+  - heading: "The free homepage"
+    content:
+      - discriminant: list
+        value:
+          - "After our call, I design your homepage at no cost and with no obligation."
+          - "If you decide not to go ahead, you owe nothing. The design stays mine, and it can’t be used, copied or handed to another designer."
+          - "If you want to go ahead, you approve the homepage and pay the first 50% to start the build."
+  - heading: "Pricing and payment"
+    content:
+      - discriminant: list
+        value:
+          - "Studio Website: USD 1,000 one-time, for up to 6 pages."
+          - "50% is due when you approve the homepage. The other 50% is due at launch, before the site goes live on your domain."
+          - "Migration, conversion improvement, extra pages and custom features are quoted separately."
+          - "I send invoices through Contra. You can pay by card or bank transfer. Prices are in US dollars and don’t include third-party costs, such as paid fonts, stock photos or apps."
+          - "Invoices are due within 7 days. If a payment is late, I may pause the work until it’s paid."
+  - heading: "Refunds"
+    content:
+      - discriminant: paragraph
+        value: "The free homepage lets you see my work before you pay anything. Because of that, the first 50% is not refundable once you’ve approved the homepage and the build has started."
+      - discriminant: paragraph
+        value: "If I can’t deliver the agreed website, I’ll refund the part of your payment that covers work not done. Care Plan payments aren’t refunded for a month that has already started."
+  - heading: "Revisions"
+    content:
+      - discriminant: paragraph
+        value: "You get unlimited revisions on the pages and features in your project scope until you’re happy. A revision is a change to work in scope, such as text, images, layout or colours."
+      - discriminant: paragraph
+        value: "New pages, new features or a new design direction after you’ve approved the homepage count as new work. I’ll quote them before starting."
+  - heading: "What I need from you"
+    content:
+      - discriminant: list
+        value:
+          - "Your content, such as text, photos, logo and prices, or your approval of content I write"
+          - "Feedback within 7 days of each review"
+          - "Access to your domain, hosting or old website when the project needs it"
+      - discriminant: paragraph
+        value: "Deadlines move if content, feedback or access arrive late. If a project is on hold for more than 60 days because I’m waiting on you, I may close it and invoice for the work completed so far."
+  - heading: "Timeline"
+    content:
+      - discriminant: paragraph
+        value: "When we agree your scope, I’ll give you an expected launch date. I’ll keep you updated if anything changes on my side."
+  - heading: "Who owns the website"
+    content:
+      - discriminant: paragraph
+        value: "Once the final payment is made, you own your website: the design, the code and the content I made for you. Until then, the work remains mine."
+      - discriminant: paragraph
+        value: "Everything you give me, like your logo, photos and text, stays yours. Fonts, stock photos, plugins and other third-party items stay under their own licences."
+  - heading: "Portfolio use"
+    content:
+      - discriminant: paragraph
+        value: "I may show your finished website in my portfolio, on social media and in case studies, with a link to your site. If you’d rather I didn’t, tell me in writing and I won’t."
+  - heading: "Care Plan"
+    content:
+      - discriminant: list
+        value:
+          - "USD 200 per month, starting after your website goes live"
+          - "Covers domain and hosting, content and image updates, maintenance and regular uploads, within reasonable monthly use"
+          - "Billed monthly in advance, with no minimum term"
+          - "Either of us can cancel with 30 days’ written notice"
+          - "When the plan ends, I hand over your domain, hosting access and website files so you can manage them yourself or with someone else"
+  - heading: "Third-party services"
+    content:
+      - discriminant: paragraph
+        value: "Your website relies on services I don’t control, such as Netlify, domain registrars, Cal.com and Google. I’m not responsible for their outages or changes to their prices or policies, but I’ll help you deal with them."
+  - heading: "Results"
+    content:
+      - discriminant: paragraph
+        value: "I build websites to be fast, clear and easy for Google and AI search to understand. But nobody can guarantee search rankings, traffic or a number of bookings, and I don’t."
+  - heading: "Liability"
+    content:
+      - discriminant: paragraph
+        value: "I take care to deliver work that works. As far as the law allows, my total liability for any claim is limited to the amount you paid me for that project, and I’m not liable for lost profits or indirect losses. Please keep your own copies of your content."
+  - heading: "Ending a project"
+    content:
+      - discriminant: paragraph
+        value: "You can end a project at any time by telling me in writing. You pay for the work done up to that point, and I hand over everything that has been paid for. I can end a project if invoices go unpaid or these terms are broken, after telling you in writing."
+  - heading: "Using this website"
+    content:
+      - discriminant: paragraph
+        value: "The text, designs and images on emonarefin.com belong to me unless stated otherwise. Please don’t copy them without permission. The guides on this site are general information, not legal or financial advice."
+  - heading: "Governing law"
+    content:
+      - discriminant: paragraph
+        value: "These terms are governed by the laws of Bangladesh. If we disagree about something, we’ll first try to sort it out by talking. If that doesn’t work, the courts of Bangladesh will decide."
+  - heading: "Changes to these terms"
+    content:
+      - discriminant: paragraph
+        value: "I may update these terms from time to time. The date at the top shows the latest version. Changes don’t apply to a project we’ve already agreed, unless we both agree."
+contactHeading: Contact
+contactNote: "Questions about these terms? Email me or send a WhatsApp message."

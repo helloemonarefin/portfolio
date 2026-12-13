@@ -1,0 +1,203 @@
+title: 'Moving your studio website off Wix, Squarespace or WordPress (without losing Google)'
+cardTitle: 'Moving your studio website off Wix, Squarespace or WordPress'
+category: Design process
+readTime: 10 min read
+thumbnail: ../../../assets/guides/website-migration-guide/thumbnail.jpg
+featured: false
+date: '2026-12-13'
+related:
+  - get-found-google-maps-chatgpt
+  - website-redesign-signs
+  - how-i-design-a-ppf-studio-website
+order: 8
+draft: false
+body:
+  - discriminant: paragraph
+    value: "Lots of studios start on Wix, Squarespace or WordPress. It makes sense. They’re easy to sign up for, there are thousands of templates, and you can get something online in a weekend. But a few years in, many owners feel stuck. The site is slow on phones, it looks like everyone else’s, every change is a chore, and the monthly bills keep creeping up."
+  - discriminant: paragraph
+    value: "The problem is fear. “If I move my site, will I lose my Google rankings?” “Will my emails stop working?” “What if something breaks and I lose bookings for a month?” Those are fair worries. A badly handled move can absolutely cost you traffic."
+  - discriminant: paragraph
+    value: "I move studio websites from Wix, Squarespace and WordPress to faster sites built in Framer or Astro. This guide explains when moving is worth it, what can go wrong, and the exact steps that protect your rankings, your emails and your bookings during the switch."
+  - discriminant: heading
+    value: "Signs it’s time to move"
+  - discriminant: paragraph
+    value: "Not every studio needs to migrate. If your site is fast, you can update it easily and it brings in quote requests, keep it. But these are the signs I see most often in studios that would benefit from moving."
+  - discriminant: list
+    value:
+      - "Your site takes more than a few seconds to load on a phone, especially on mobile data."
+      - "Simple changes, like updating a price or adding photos, take far longer than they should."
+      - "On WordPress, you’re nervous about updates because plugins keep breaking things."
+      - "Your site looks like a template, and you’ve seen the same layout on other studios’ sites."
+      - "You’re paying for several plugins, apps or add-ons just to keep basic features working."
+      - "You want a redesign anyway, and the current platform makes it hard to build what you want."
+      - "You don’t fully control the site, because a previous designer or agency set it up and holds the logins."
+  - discriminant: heading
+    value: "Why studios move to Framer or Astro"
+  - discriminant: paragraph
+    value: "There’s no perfect platform for everyone, but here’s why I recommend these two for most studios."
+  - discriminant: subheading
+    value: "Framer"
+  - discriminant: paragraph
+    value: "Framer is a modern website builder that designers love because it produces fast, polished sites. For you as an owner, the big advantage is editing: you can change text, prices and photos visually, without breaking the layout. Hosting is included, it handles security for you, and there are no plugins to update."
+  - discriminant: subheading
+    value: "Astro"
+  - discriminant: paragraph
+    value: "Astro is a modern framework for building very fast websites. Pages are delivered as lightweight files, so they load almost instantly, even on slow connections. Hosting on services like Netlify is very cheap or free for most studio sites. The trade-off is that edits usually go through a developer, which is why I pair Astro sites with my Care Plan."
+  - discriminant: subheading
+    value: "How they compare to where you are now"
+  - discriminant: list
+    value:
+      - "Compared with Wix and Squarespace: usually faster, more unique-looking and more flexible in design."
+      - "Compared with WordPress: no plugin updates, fewer security worries and generally much better speed out of the box."
+      - "Compared with all three: you get a site designed specifically for your studio, rather than a template adjusted to fit."
+  - discriminant: heading
+    value: "What can go wrong when you move"
+  - discriminant: paragraph
+    value: "Understanding the risks is the best way to avoid them. These are the most common problems I see after migrations done in a hurry."
+  - discriminant: list
+    value:
+      - "Lost rankings because old page addresses now show a “page not found” error, and Google drops them."
+      - "Lost page titles, descriptions and headings that were helping you rank."
+      - "Broken email, because domain settings were changed without checking the email records."
+      - "A gap of hours or days where the site is down during the switch."
+      - "Missing images, forms that send to nowhere, or analytics that stop recording."
+      - "Losing access to the domain because it was registered through the old platform or an old designer."
+  - discriminant: paragraph
+    value: "The good news: every one of these is avoidable with a careful plan."
+  - discriminant: heading
+    value: "Step 1: Take stock of what you have"
+  - discriminant: paragraph
+    value: "Before touching anything, I make a full inventory of your current site."
+  - discriminant: list
+    value:
+      - "Every page address on your site, including old blog posts and service pages."
+      - "Which pages get traffic and which searches bring people in, using Google Search Console and Analytics if they’re set up."
+      - "All page titles, descriptions and main headings."
+      - "Every image, video and PDF worth keeping."
+      - "All forms and where they send submissions."
+      - "Any tracking codes, like Google Analytics or the Meta pixel."
+      - "Where your domain is registered, and who controls it."
+      - "Where your email is hosted, such as Google Workspace or Microsoft 365."
+  - discriminant: paragraph
+    value: "If you don’t have Google Search Console set up, it’s worth doing a few weeks before the move, so you have data to compare before and after."
+  - discriminant: heading
+    value: "Step 2: Secure your domain"
+  - discriminant: paragraph
+    value: "Your domain is the most important thing you own online. Before a migration, make sure it’s registered in your name, that you can log in to the registrar, and that it isn’t about to expire. If it was bought through Wix or Squarespace, you can usually either keep it there and point it to the new site, or transfer it to a registrar of your choice. Both work. What matters is that you control it."
+  - discriminant: heading
+    value: "Step 3: Plan the new structure"
+  - discriminant: paragraph
+    value: "A migration is a great chance to improve your site’s structure, not just copy it. I plan the new sitemap with a page for each main service, a clear packages page, a gallery, about and contact. Where an old page has value, I keep its content and, ideally, its address. Where an old page is thin or outdated, I merge it into a stronger page."
+  - discriminant: paragraph
+    value: "Then I write a redirect map: a simple list matching every old page address to its new address. This is the single most important document in any migration."
+  - discriminant: cta
+    value:
+      title: "See your homepage before you pay"
+      text: "My Studio Website is $1,000, one-time. I design your homepage first, for free. You only pay if you want to go ahead."
+      buttonLabel: "Book a Free Call"
+  - discriminant: heading
+    value: "Step 4: Build the new site without touching the old one"
+  - discriminant: paragraph
+    value: "The new site is designed and built on a temporary address while your current site stays live and keeps bringing in bookings. You review it, we fix anything that needs fixing, and nothing changes for your customers until everything is ready."
+  - discriminant: paragraph
+    value: "During the build, I carry over everything that helps you rank:"
+  - discriminant: list
+    value:
+      - "Page titles and descriptions, improved where they were weak."
+      - "Headings and the main text on pages that perform well."
+      - "Image alt text and descriptive file names."
+      - "Local business structured data with your details."
+      - "Your Google Analytics tracking, or a fresh setup if you didn’t have one."
+  - discriminant: heading
+    value: "Step 5: Set up redirects"
+  - discriminant: paragraph
+    value: "Redirects tell browsers and Google that a page has moved permanently to a new address. They’re the reason a careful migration keeps its rankings and a careless one loses them."
+  - discriminant: paragraph
+    value: "Using the redirect map from Step 3, I set up a permanent (301) redirect from every old address to the most relevant new page. For example, if your old ceramic coating page lived at /services-1/ceramic and the new one is at /ceramic-coating, anyone who clicks an old link, including Google, lands on the right page."
+  - discriminant: note
+    value: "Wix, Squarespace and WordPress often create page addresses that look a little messy. A migration is the right moment to clean them up, as long as every old address redirects properly."
+  - discriminant: heading
+    value: "Step 6: Check email before you switch"
+  - discriminant: paragraph
+    value: "If your email uses your domain, like hello@yourstudio.com, it relies on DNS records that sit alongside your website records. When the domain is pointed to the new site, only the website records should change. I check the email records before and after the switch, so your inbox keeps working without interruption."
+  - discriminant: heading
+    value: "Step 7: Launch at a quiet time"
+  - discriminant: paragraph
+    value: "We choose a quiet moment for the switch, often early in the week and outside your busiest hours. I update the domain settings to point to the new site. Most visitors see the new site within minutes, though it can take a little longer for some networks to catch up. Because the old site stays in place until the switch, there’s no downtime in between."
+  - discriminant: heading
+    value: "Step 8: Check everything after launch"
+  - discriminant: paragraph
+    value: "Launch day isn’t the end. In the hours and weeks after, I check:"
+  - discriminant: list
+    value:
+      - "That every old address redirects to the right new page."
+      - "That the quote form works and submissions arrive."
+      - "That Google Analytics is recording visits."
+      - "That the new sitemap is submitted to Google Search Console."
+      - "That Search Console isn’t reporting new errors."
+      - "That your Google Business Profile links to the right page."
+      - "That the site loads quickly on real phones."
+  - discriminant: paragraph
+    value: "It’s normal for rankings to wobble a little for a few weeks while Google processes the changes. With proper redirects and a faster, clearer site, they usually settle, and often improve."
+  - discriminant: heading
+    value: "How long a migration takes"
+  - discriminant: paragraph
+    value: "For a typical studio site of five to ten pages, a migration with a redesign usually takes two to four weeks from start to launch. The switch itself takes minutes. Most of the time goes into design, content and testing, not the move."
+  - discriminant: heading
+    value: "What happens to the old platform"
+  - discriminant: paragraph
+    value: "Once the new site is live and checked, you can cancel your old Wix or Squarespace plan, or your WordPress hosting. I recommend waiting a couple of weeks before cancelling, just in case you need to grab an old file. If your domain is registered through the old platform, keep that part active or transfer it before cancelling anything."
+  - discriminant: heading
+    value: "What a migration costs"
+  - discriminant: paragraph
+    value: "Migration costs depend on the size of your current site and whether you’re redesigning at the same time. A small studio site moved to a new design usually costs about the same as a new website, because most of the work is design, content and setup. The extra migration work, such as the inventory, the redirects and the checks, adds a little on top."
+  - discriminant: paragraph
+    value: "Moving a large WordPress site with hundreds of blog posts is a bigger job, mostly because every post needs to be moved, checked and redirected. In those cases, it’s worth deciding which old posts are still useful before you pay to move them all."
+  - discriminant: paragraph
+    value: "When I quote a migration, I look at your current site first and give you a fixed price with a written list of what’s included, so there are no surprises halfway through."
+  - discriminant: heading
+    value: "DIY migration: what to watch out for"
+  - discriminant: paragraph
+    value: "If you decide to move the site yourself, the redirect map is the part not to skip. Export a list of every page on your current site, match each one to its new address, and set up permanent redirects before you switch the domain. Check your email records, keep the old site running until the new one is live, and watch Google Search Console closely for the first month. Most migration disasters come from rushing those steps, not from the platform itself."
+  - discriminant: heading
+    value: "Questions owners usually ask"
+  - discriminant: subheading
+    value: "Will I lose my Google reviews?"
+  - discriminant: paragraph
+    value: "No. Your reviews live on your Google Business Profile, not your website. Moving your website doesn’t affect them."
+  - discriminant: subheading
+    value: "Can I keep my domain name?"
+  - discriminant: paragraph
+    value: "Yes. Your domain stays the same. We simply point it to the new site."
+  - discriminant: subheading
+    value: "Will my site be down during the move?"
+  - discriminant: paragraph
+    value: "No. The new site is built separately and the switch happens in one step, so there’s no gap."
+  - discriminant: subheading
+    value: "Can I still edit my own site?"
+  - discriminant: paragraph
+    value: "On Framer, yes, easily. On Astro, edits usually go through me, which the Care Plan covers."
+  - discriminant: subheading
+    value: "What about my blog posts?"
+  - discriminant: paragraph
+    value: "Posts that bring in traffic or help buyers are moved and redirected. Old, thin posts can be merged or retired, with redirects so nothing breaks."
+  - discriminant: heading
+    value: "A short migration checklist"
+  - discriminant: numberedList
+    value:
+      - "List every page and its traffic."
+      - "Confirm you control your domain and know where your email is hosted."
+      - "Plan the new sitemap and write a redirect map."
+      - "Build the new site on a temporary address."
+      - "Carry over titles, descriptions, headings and structured data."
+      - "Set up permanent redirects for every old page."
+      - "Check email DNS records before switching."
+      - "Switch the domain at a quiet time."
+      - "Test forms, redirects, analytics and speed."
+      - "Submit the new sitemap and watch Search Console for a few weeks."
+  - discriminant: heading
+    value: "Moving with me"
+  - discriminant: paragraph
+    value: "Website migration is one of the services I offer studios, usually combined with a redesign. I handle the inventory, the redirect map, the build, the switch and the checks afterwards, and you stay in the loop at every step. As always, I design your new homepage first, so you can see where you’re moving to before you commit."
+  - discriminant: paragraph
+    value: "If your site is stuck on Wix, Squarespace or WordPress and you’d like something faster that you actually own, book a free call. We’ll look at your current site together and plan the safest way to move."
