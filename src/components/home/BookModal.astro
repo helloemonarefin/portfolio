@@ -33,6 +33,7 @@ const { calLink } = await getSettings();
 <script>
   import { lockScroll } from '../../scripts/scroll';
   import { mountCal } from '../../scripts/cal';
+  import { track } from '../../scripts/analytics';
 
   const dialog = document.querySelector<HTMLDialogElement>('dialog[data-book-modal]');
   if (dialog) {
@@ -66,6 +67,7 @@ const { calLink } = await getSettings();
       if (dialog.open) return;
       pausePageVideos();
       dialog.showModal();
+      track('book_call_open');
       dialog.scrollTop = 0;
       lockScroll(true);
       warm();

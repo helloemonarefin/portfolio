@@ -1,21 +1,25 @@
-title: "Jessica Lee — Designer Portfolio"
+title: Jessica Lee — Designer Portfolio
 category: portfolio
 tags:
-  - "Portfolio"
-  - "Framer"
-  - "Case Studies"
-summary: "Jessica Lee is a visual designer whose work runs from branding to game UI, and she needed one place that showed all of it. I designed and built an image-led portfolio in Framer, with a selected-work grid, a full case study page for each project, and a personal \"off the clock\" section, so clients get her work and her personality in one scroll."
+  - Portfolio
+  - Framer
+  - Case Studies
+summary: >-
+  Jessica Lee is a visual designer whose work runs from branding to game UI, and
+  she needed one place that showed all of it. I designed and built an image-led
+  portfolio in Framer, with a selected-work grid, a full case study page for
+  each project, and a personal "off the clock" section, so clients get her work
+  and her personality in one scroll.
 thumbnail:
-  discriminant: image
-  value: ../../../assets/projects/jessica-lee/thumbnail.png
+  discriminant: video
+  value:
+    file: /media/projects/jessica-lee/thumbnail/value/file.webm
 gallery: []
 liveSite:
   show: true
   label: View live site
-  url: "https://jessica-lee.framer.website/"
+  url: https://jessica-lee.framer.website/
   newTab: true
 showPriceRange: true
-priceRange: ""
-duration: ""
-scope: "Design + Framer build"
+scope: Design + Framer build
 draft: false

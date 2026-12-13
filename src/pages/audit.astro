@@ -103,6 +103,7 @@ const inputs = [
 </Base>
 
 <script>
+  import { track } from '../scripts/analytics';
   // Send the audit request in the background (Netlify Forms accepts a URL-encoded POST to any page),
   // then show the thank-you message in place of the form.
   const box = document.querySelector<HTMLElement>('[data-audit]');
@@ -118,6 +119,7 @@ const inputs = [
       const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
       if (!res.ok) throw new Error(String(res.status));
+      track('generate_lead', { method: 'audit' });
       form.hidden = true;
       done.hidden = false;
       done.focus();

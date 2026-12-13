@@ -22,7 +22,9 @@ body:
     value: >-
       It depends less on the number of pages and more on who writes the copy,
       who takes the photos, and whether the site is built to bring in quote
-      requests. [Add your own price ranges here.]
+      requests. For reference, my Studio Website is $1,000 one-time: up to 6
+      pages, copy written for you, a quote form and a fast, mobile-first build.
+      If you want it fully handled after launch, the Care Plan is $200 a month.
   - discriminant: heading
     value: What changes the price
   - discriminant: list

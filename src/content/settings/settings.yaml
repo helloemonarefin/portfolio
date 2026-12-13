@@ -1,20 +1,27 @@
 email: emon@emonarefin.com
 whatsapp: '+8801998192226'
 calLink: helloemonarefin/30min
+homeTitle: Website Designer for PPF & Ceramic Coating Studios — Emon Arefin
 siteDescription: >-
-  Framer designer and developer crafting fast, considered websites for startups,
-  studios and creators.
+  I design websites for PPF, ceramic coating and detailing studios that turn
+  visitors into quote requests. Your homepage is designed free; pay only if you
+  like it.
+analytics:
+  gaId: ''
+  clarityId: ''
 socialLinks:
   - label: LinkedIn
+    url: https://www.linkedin.com/in/helloemonarefin/
     showInMenu: true
   - label: X / Twitter
+    url: https://x.com/helloemonarefin
     showInMenu: true
   - label: Dribbble
+    url: https://dribbble.com/helloemonarefin
     showInMenu: true
   - label: Behance
+    url: https://www.behance.net/helloemonarefin
     showInMenu: true
-  - label: Resume
-    showInMenu: false
 industries:
   heading: Services
   items:

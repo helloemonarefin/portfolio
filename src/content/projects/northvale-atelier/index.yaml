@@ -1,21 +1,25 @@
-title: "Northvale Atelier — Luxury Car Protection Studio"
+title: Northvale Atelier — Luxury Car Protection Studio
 category: business
 tags:
-  - "Landing Page"
-  - "Premium"
-  - "Astro"
-summary: "Northvale Atelier is a by-appointment paint protection studio for exotic and collector car owners in Scottsdale. The design feels quiet and premium, while the page does the selling: a clear problem, one signature package, a guarantee, a portfolio of builds and a consultation form. Designed in Figma and hand-built in code."
+  - Landing Page
+  - Premium
+  - Astro
+summary: >-
+  Northvale Atelier is a by-appointment paint protection studio for exotic and
+  collector car owners in Scottsdale. The design feels quiet and premium, while
+  the page does the selling: a clear problem, one signature package, a
+  guarantee, a portfolio of builds and a consultation form. Designed in Figma
+  and hand-built in code.
 thumbnail:
-  discriminant: image
-  value: ../../../assets/projects/northvale-atelier/thumbnail.png
+  discriminant: video
+  value:
+    file: /media/projects/northvale-atelier/thumbnail/value/file.webm
 gallery: []
 liveSite:
   show: true
   label: View live site
-  url: "https://northvaleatelier.netlify.app/"
+  url: https://northvaleatelier.netlify.app/
   newTab: true
 showPriceRange: true
-priceRange: ""
-duration: ""
-scope: "Design + Astro build (Netlify)"
+scope: Design + Astro build (Netlify)
 draft: false

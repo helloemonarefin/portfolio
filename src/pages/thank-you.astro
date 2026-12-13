@@ -20,7 +20,8 @@ const { email } = await getSettings();
 
 <Base title="You’re booked — Emon Arefin" description="Your call is booked." noindex>
   <Nav />
-  <main>
+  <!-- Analytics: a booked call (sent once consent is given; src/scripts/analytics.ts). -->
+  <main data-track-load="generate_lead" data-track-method="booking">
     <section class="thanks" aria-labelledby="thanks-title">
       <div class="container thanks__inner">
         <span class="thanks__icon thanks__in thanks__in--1" aria-hidden="true"><Booked /></span>

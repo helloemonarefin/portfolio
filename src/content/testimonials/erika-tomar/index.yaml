@@ -1,7 +1,9 @@
-name: "Dr Erika Tomar"
-role: "CEO, YA Innovation Lab"
-tag: Client
-quote: "“Thank you for your work—we really appreciated it! It was a pleasure working with you.”"
-avatar: ../../../assets/testimonials/erika-tomar.png
+name: Dr Erika Tomar
+role: CEO, YA Innovation Lab
+tag: Cabo Verde
+quote: >-
+  “Thank you for your work—we really appreciated it! It was a pleasure working
+  with you.”
+avatar: ../../../assets/testimonials/erika-tomar/avatar.png
 order: 8
 draft: false

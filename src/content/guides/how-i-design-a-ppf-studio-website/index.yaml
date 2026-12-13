@@ -28,7 +28,7 @@ body:
   - discriminant: heading
     value: "Step 1: The free discovery call"
   - discriminant: paragraph
-    value: "Everything starts with a short video call, usually 20 to 30 minutes. I’m not there to pitch. I’m there to understand your business well enough to design a homepage that feels like yours."
+    value: "Everything starts with a short video call, about 30 minutes. I’m not there to pitch. I’m there to understand your business well enough to design a homepage that feels like yours."
   - discriminant: paragraph
     value: "Here are the kinds of questions I ask:"
   - discriminant: list

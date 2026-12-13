@@ -21,6 +21,7 @@ import Testimonials from '../../components/home/Testimonials.astro';
 import Faq from '../../components/home/Faq.astro';
 import BookCall from '../../components/home/BookCall.astro';
 import { getServicePages, getSettings, type ServicePage } from '../../lib/content';
+import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const pages = await getServicePages();
@@ -30,11 +31,21 @@ export async function getStaticPaths() {
 const { page } = Astro.props as { page: ServicePage };
 const { name, hero, who, included, showPricing } = page.data;
 const settings = await getSettings();
+const description = page.data.metaDescription || hero.subtitle || undefined;
+const path = `/services/${page.id}/`;
+const schema = [
+  await serviceSchema({ name: `${name} for PPF & detailing studios`, description, path, serviceType: name, withPricing: showPricing }),
+  breadcrumbSchema([
+    { name: 'Services', path: '/services/' },
+    { name, path },
+  ]),
+];
 ---
 
 <Base
   title={`${name} for PPF & detailing studios — Emon Arefin`}
-  description={page.data.metaDescription || hero.subtitle || undefined}
+  description={description}
+  schema={schema}
 >
   <Nav />
   <main>

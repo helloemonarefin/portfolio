@@ -13,6 +13,7 @@ import Button from '../ui/Button.astro';
 import ContactLinks from '../ui/ContactLinks.astro';
 import portrait from '../../assets/brand/portrait.jpg';
 import { getHomeSection } from '../../lib/content';
+import { faqSchema, toJsonLd } from '../../lib/schema';
 
 interface Props {
   /** Which page's FAQ to show (Keystatic → Home page / PPF Studios page → FAQ). */
@@ -20,7 +21,11 @@ interface Props {
 }
 const { section = 'homeFaq' } = Astro.props;
 const faq = await getHomeSection(section);
+// Structured data: the questions + answers (Google / AI assistants can quote them).
+const faqData = faqSchema(faq.items);
+const faqJsonLd = faqData ? toJsonLd([faqData]) : '';
 ---
+{faqJsonLd && <script type="application/ld+json" set:html={faqJsonLd} />}
 
 <section class="band faq" aria-labelledby="faq-title">
   <div class="container container--narrow faq__grid">

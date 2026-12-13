@@ -22,15 +22,18 @@
 | Owner | Emon Arefin, web designer, based in Bangladesh, works remotely with clients worldwide |
 | What he sells | Websites for **PPF (paint protection film), ceramic coating, tint and detailing studios**, plus website design, redesign, migration and conversion improvement for service businesses. Free homepage design first; pay only if you like it. |
 | Contact | email `emon@emonarefin.com` (Google Workspace), WhatsApp `+880 1998 192226`, booking via Cal.com `cal.com/helloemonarefin/30min` |
+| Website | A custom **Astro** site (static pages, fast, no WordPress / Wix / Framer), built by Claude Code. Content (texts, prices, projects, guides, settings) is edited in a **Keystatic dashboard** at `/keystatic`, which saves plain files in the code project. |
+| Analytics settings | Keystatic → **Settings → General → Analytics** has two fields: **Google Analytics 4 Measurement ID** (`G-XXXXXXXXXX`) and **Microsoft Clarity Project ID**. Both are empty until you create the accounts. While both are empty, nothing is tracked and no cookie banner shows. Once an ID is in, GA4/Clarity load only after a visitor clicks **Accept** in the cookie banner. |
+| AI pages | **`/llms.txt`** (summary of Emon for AI tools), **`/llms-full.txt`** (the same plus all 10 guides), and **`/ai-crawlers/`**, the same summary as a normal web page, linked in the footer next to Privacy and Terms. All three are generated from the dashboard, so they stay up to date. |
 | Hosting | **Netlify** (site connected to the private GitHub repo `helloemonarefin/portfolio`; every push to `main` rebuilds the live site) |
 | Domain registrar + DNS | **Namecheap** (name servers `dns1/dns2.registrar-servers.com`). DNS records are edited in Namecheap → Domain List → emonarefin.com → Manage → **Advanced DNS** |
 | Already in DNS | a `google-site-verification=…` TXT record and a Google SPF record. Don't delete or change either. |
-| Sitemap | `https://emonarefin.com/sitemap-index.xml` (lists all 23 public pages) |
+| Sitemap | `https://emonarefin.com/sitemap-index.xml` (lists all 24 public pages) |
 | robots.txt | allows every crawler, including AI crawlers, and points to the sitemap |
 | Social profiles | linkedin.com/in/helloemonarefin · x.com/helloemonarefin · dribbble.com/helloemonarefin · behance.net/helloemonarefin |
 
 **Main pages** (use these when you request indexing or test):
-`/` · `/ppf-studios/` · `/services/` · `/services/website-design/` · `/services/website-redesign/` · `/services/website-migration/` · `/services/conversion-improvement/` · `/work/` · `/about/` · `/audit/` · `/resources/` and 10 guides under `/resources/<slug>/`.
+`/` · `/ppf-studios/` · `/services/` · `/services/website-design/` · `/services/website-redesign/` · `/services/website-migration/` · `/services/conversion-improvement/` · `/work/` · `/about/` · `/audit/` · `/resources/` · `/ai-crawlers/` and 10 guides under `/resources/<slug>/`.
 
 **Not for search:** `/thank-you/` (shown after a booking) and `/styleguide/`. Both are `noindex` on purpose.
 
@@ -40,6 +43,22 @@
 3. **DNS: only add records. Never delete or edit existing ones** (email would break).
 4. **Do the steps in order.** Stop and tell Emon if something looks different from this guide; menus change over time, so find the closest equivalent and say what you did.
 5. Use Emon's Google account `emon@emonarefin.com` for all Google products, so they can be linked to each other.
+
+---
+
+## Google Analytics vs Google Search Console: two different tools
+
+Emon asked whether Google Analytics covers Search Console. **It doesn't. They're separate, both free, and you need both.**
+
+| | **Google Search Console** | **Google Analytics 4 (GA4)** |
+|---|---|---|
+| Answers | *How does Google see my site?* | *What do people do once they arrive?* |
+| Shows | Which searches show the site, positions, clicks from Google, which pages are indexed, errors, sitemap status | Visitors from every source (Google, LinkedIn, ChatGPT, direct …), pages viewed, time on site, bookings and audit requests (key events) |
+| Setup | Verify the domain (DNS), submit the sitemap. **No code on the site.** | Create a property, copy the Measurement ID into Keystatic → Settings → Analytics. |
+| Cookie banner | Not involved | Only loads after Accept |
+| This guide | Step **D** | Step **F** |
+
+They can be **linked** (step I1), so GA4 also shows the Google search queries, but each still needs its own setup. **Microsoft Clarity** (step G) is a third tool, for heatmaps and recordings, and **Bing Webmaster Tools** (step E) is Bing's version of Search Console.
 
 ---
 
@@ -63,23 +82,24 @@
 
 ---
 
-## A. Pre-launch code pass (Claude Code; listed so you know what exists)
+## A. Pre-launch code pass (Claude Code; done 2026-12-13, listed so you know what exists)
 
-Claude Code does this in VS Code before deploying. When you start, check with Emon that it's done:
-- [ ] **Home page title and description** updated. The old ones said "Product Designer & Photographer" and "Framer designer". The new ones describe the PPF studio and website design offer.
-- [ ] **Structured data (JSON-LD)**, which tells Google and AI assistants exactly who Emon is and what he sells:
-  - `Person` + `ProfessionalService` + `WebSite` on every page;
-  - `Service` on each service page;
+- [x] **Home page title:** "Website Designer for PPF & Ceramic Coating Studios — Emon Arefin". New description too. Both are editable in Keystatic → Settings → General.
+- [x] **Structured data (JSON-LD)**, which tells Google and AI assistants exactly who Emon is and what he sells:
+  - `Person` + `WebSite` on every page;
+  - `Service` with the $1,000 / $200-per-month offers on Home, /ppf-studios/ and the service pages;
   - `Article` + `BreadcrumbList` on guides;
   - `FAQPage` where FAQs are shown.
-- [ ] **`/llms.txt`:** a plain-text summary of the site for AI tools (who, what, prices, key pages).
-- [ ] **Cookie banner + analytics slots:** GA4 and Clarity load from IDs in the code. The Privacy page already promises a cookie banner and Google Analytics, so this makes the site match it.
-- [ ] **Tracked actions** sent to GA4 and Clarity:
+- [x] **`/ai-crawlers/` page** (footer link next to Privacy and Terms): the same summary as a designed web page. Header text in Keystatic → Pages → Legal pages → AI crawlers. (2026-12-13: an "An error occurred" on this page in local dev was a dev server started before the page existed; the live build was never affected. The page now falls back to its default text instead of erroring.)
+- [x] **`/llms.txt`** (summary for AI tools: who, offer, prices, process, FAQ, projects, reviews, guides, contact) and **`/llms-full.txt`** (the same plus the full text of every guide). Both are generated from the dashboard on every build.
+- [x] **robots.txt** names the AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended …) as allowed.
+- [x] **Cookie banner** (Accept / Decline) + **"Cookie settings"** link in the footer. GA4 and Clarity load only after Accept. **The banner stays hidden until an ID is entered.** The Privacy page now mentions Clarity too.
+- [x] **Tracked actions** sent to GA4 and Clarity:
   - `book_call_open` (booking window opened);
-  - `generate_lead` (call booked, or audit form sent);
+  - `generate_lead` with `method` = `booking` (the /thank-you page after a Cal.com booking) or `audit` (audit form sent);
   - `whatsapp_click`;
   - `email_click`.
-- [ ] Apple touch icon (home-screen icon on iPhones).
+- [x] Apple touch icon (home-screen icon on iPhones).
 
 ## B. Deploy (Claude Code)
 Claude Code commits Emon's own dashboard edits (project media, logos, testimonial photos) together with the code, then pushes to GitHub. Netlify builds and publishes in about 2–4 minutes.
@@ -119,7 +139,7 @@ Go to **search.google.com/search-console**, signed in as `emon@emonarefin.com`.
    8. `https://emonarefin.com/resources/ppf-website-cost/`
    9. `https://emonarefin.com/resources/get-found-google-maps-chatgpt/`
    10. `https://emonarefin.com/audit/`
-   - Next day: the other three service pages and the other guides.
+   - Next day: the other three service pages, `/ai-crawlers/` and the other guides.
 4. **Settings → Users and permissions:** leave as is (Emon = owner).
 5. Later (step K): check **Pages** (indexing), **Performance** (search queries) and **Enhancements** (structured data such as FAQ and Breadcrumbs).
 
@@ -172,7 +192,7 @@ Go to **clarity.microsoft.com** → sign in (Google with `emon@emonarefin.com` i
 6. Cookie and consent settings: Claude Code sends consent signals from the cookie banner. If Clarity shows a "Consent required" or "Cookies" option, ask Emon. The recommended setting is that Clarity waits for the banner's consent in the EU/UK.
 
 ## H. Claude Code adds the IDs (VS Code)
-Emon gives Claude Code the GA4 Measurement ID and the Clarity Project ID. Claude Code adds them, deploys, and confirms both tags fire (GA4 → Reports → **Realtime** shows Emon's visit after he accepts the banner; Clarity → Dashboard shows "Recording live" within about 2 hours).
+The IDs go in **Keystatic → Settings → General → Analytics** (fields "Google Analytics 4 Measurement ID" and "Microsoft Clarity Project ID"). No code change is needed. Emon gives both IDs to Claude Code, which enters them, deploys, and confirms both tags fire (GA4 → Reports → **Realtime** shows Emon's visit after he accepts the banner; Clarity → Dashboard shows "Recording live" within about 2 hours).
 
 ## I. Connect and configure (Chrome, 24–48 h after H)
 
@@ -206,7 +226,7 @@ Emon gives Claude Code the GA4 Measurement ID and the Clarity Project ID. Claude
 | **Perplexity** | Its own crawler (`PerplexityBot`) + other indexes | Crawlers allowed, clear pages, mentions on other sites |
 | **Claude** | Web search through partner search indexes + Anthropic's crawlers | Crawlers allowed, being well-linked on the web |
 
-**The site side is covered by steps A, D and E:** crawlers allowed, sitemap submitted, structured data, `llms.txt`, plain question-and-answer guides. **What's left is being mentioned elsewhere.** AI assistants recommend businesses that several trusted sites describe the same way.
+**The site side is covered by steps A, D and E:** crawlers allowed, sitemap submitted, structured data, `llms.txt` + `llms-full.txt`, the `/ai-crawlers/` page (linked in the footer), plain question-and-answer guides. **What's left is being mentioned elsewhere.** AI assistants recommend businesses that several trusted sites describe the same way.
 
 ### Off-site checklist (help Emon do these; he signs in to each)
 Use **the same name and one-line description everywhere**:
@@ -247,11 +267,12 @@ Note whether emonarefin.com or Emon is mentioned or linked. Expect nothing for t
 - [ ] https://pagespeed.web.dev → test `/` and `/ppf-studios/` on Mobile. Note anything under 90 for Claude Code. (Known: project videos are 3–9 MB and should be compressed to under 1 MB.)
 - [ ] https://search.google.com/test/rich-results → test `/`, a service page and a guide. Structured data found, no errors.
 - [ ] https://validator.schema.org → same URLs, no errors.
+- [ ] Open `https://emonarefin.com/ai-crawlers/` from the footer link ("AI crawlers", next to Privacy and Terms): the page loads with the title "Everything about Emon Arefin, on one page", and its three links (`/llms.txt`, `/llms-full.txt`, `/sitemap-index.xml`) open plain text / XML.
 - [ ] Share `https://emonarefin.com` in a LinkedIn post draft (don't post): the preview card shows the share image and title. Optional: https://www.opengraph.xyz.
-- [ ] Book a test call on Cal.com: after booking, the site should open `/thank-you/` and GA4 Realtime should show `generate_lead`. Cancel the test booking in Cal.com.
+- [ ] Book a test call on Cal.com (accept the cookie banner first): after booking, the site should open `/thank-you/` and GA4 Realtime should show `generate_lead`. Cancel the test booking in Cal.com.
 
 **Week 1–2:**
-- [ ] Search Console → Pages: most of the 23 pages "Indexed". Note any "Not found (404)" URLs (old addresses from earlier versions of the site) and give the list to Claude Code, which adds redirects.
+- [ ] Search Console → Pages: most of the 24 pages "Indexed". Note any "Not found (404)" URLs (old addresses from earlier versions of the site) and give the list to Claude Code, which adds redirects.
 - [ ] Bing → Site Explorer / URL Inspection: pages indexed.
 - [ ] Clarity: recordings are coming in; Emon's own visits are excluded.
 

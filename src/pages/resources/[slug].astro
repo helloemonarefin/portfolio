@@ -15,6 +15,7 @@ import HeroBadge from '../../components/ui/HeroBadge.astro';
 import Button from '../../components/ui/Button.astro';
 import GuideCard from '../../components/resources/GuideCard.astro';
 import { getGuides, getHomeSection, type Guide } from '../../lib/content';
+import { articleSchema, breadcrumbSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -40,9 +41,19 @@ const byline = [page.byline, readTime].filter(Boolean);
 const firstPara = body.find((b) => b.discriminant === 'paragraph');
 const intro = firstPara && typeof firstPara.value === 'string' ? firstPara.value : '';
 const description = excerpt || (intro.length > 160 ? `${intro.slice(0, 157).trimEnd()}…` : intro);
+// Google cuts titles after ~60 characters: drop the " — Emon Arefin" ending when the title is long.
+const pageTitle = title.length > 48 ? title : `${title} — Emon Arefin`;
+const path = `/resources/${guide.id}/`;
+const schema = [
+  articleSchema({ title, description, path, image: thumbnail?.src, date: date || undefined, section: category || undefined }),
+  breadcrumbSchema([
+    { name: 'Resources', path: '/resources/' },
+    { name: title, path },
+  ]),
+];
 ---
 
-<Base title={`${title} — Emon Arefin`} description={description || undefined}>
+<Base title={pageTitle} description={description || undefined} schema={schema}>
   <Nav />
   <main>
     <article>

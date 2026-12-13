@@ -136,6 +136,9 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     <ul class="footer__legal" role="list">
       <li data-reveal><a class="footer__link t-label roll-trigger" href="/privacy"><RollText text="Privacy Policy" /></a></li>
       <li data-reveal><a class="footer__link t-label roll-trigger" href="/terms"><RollText text="Terms & Conditions" /></a></li>
+      <li data-reveal><a class="footer__link t-label roll-trigger" href="/ai-crawlers"><RollText text="AI crawlers" /></a></li>
+      <!-- Reopens the cookie banner; shown by src/scripts/analytics.ts only when analytics is set up. -->
+      <li data-cookie-settings hidden><button type="button" class="footer__link footer__link--button t-label roll-trigger"><RollText text="Cookie settings" /></button></li>
     </ul>
   </div>
 </footer>
@@ -209,6 +212,8 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
   /* flex items: no extra line-height strut, so the gap is exactly 16 */
   .footer__col li,
   .footer__legal li { display: flex; }
+  .footer__legal li[hidden] { display: none; }
+  .footer__link--button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
   .footer__link {
     color: var(--text-secondary);
     text-decoration: none;

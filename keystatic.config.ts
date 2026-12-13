@@ -482,7 +482,7 @@ export default config({
         ctaLabel: fields.text({ label: 'Button label', defaultValue: 'Book a Free Call', description: 'The red button with your photo. Scrolls to Book a call.' }),
         ctaNote: fields.array(fields.text({ label: 'Text' }), {
           label: 'Small text under the button',
-          description: 'Joined with " · ", e.g. "20 minutes" · "No pitch".',
+          description: 'Joined with " · ", e.g. "30 minutes" · "No pitch".',
           itemLabel: (props) => props.value || 'Text',
         }),
         logosLabel: fields.text({ label: 'Logo strip label', defaultValue: 'Trusted by 100+ clients worldwide' }),
@@ -879,6 +879,23 @@ export default config({
     // ─── Legal pages: Privacy (/privacy, Figma 699:58343) and Terms (/terms, Figma 699:36093). Same fields.
     privacyPage: singleton({ label: 'Privacy policy', path: 'src/content/pages/privacy', format: { data: 'yaml' }, schema: legalFields('PRIVACY POLICY') }),
     termsPage: singleton({ label: 'Terms and conditions', path: 'src/content/pages/terms', format: { data: 'yaml' }, schema: legalFields('TERMS AND CONDITIONS') }),
+    // ─── AI crawlers page (/ai-crawlers): only the header is edited here. Everything below it is built from
+    // the rest of the dashboard (Settings, About, Pricing, FAQ, Services, Projects, Testimonials, Guides),
+    // the same content as /llms.txt (src/lib/llms.ts).
+    aiPage: singleton({
+      label: 'AI crawlers',
+      path: 'src/content/pages/ai-crawlers',
+      format: { data: 'yaml' },
+      schema: {
+        tag: fields.text({ label: 'Badge: red tag', defaultValue: 'AI' }),
+        label: fields.text({ label: 'Badge: grey label', defaultValue: 'FOR AI CRAWLERS' }),
+        title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+        intro: fields.text({ label: 'Intro', multiline: true, description: 'Who this page is for. The rest of the page fills itself from the dashboard.' }),
+        filesTitle: fields.text({ label: 'Plain-text box: title', defaultValue: 'Plain-text versions' }),
+        filesText: fields.text({ label: 'Plain-text box: text', multiline: true }),
+        metaDescription: fields.text({ label: 'Search description', multiline: true, description: 'Shown by Google. Empty = the intro.' }),
+      },
+    }),
 
     // ─── Thank you page (/thank-you) — shown after someone books a call (Cal.com).
     thanksPage: singleton({
@@ -1178,11 +1195,31 @@ export default config({
           label: 'Cal.com link',
           description: 'Username/event, e.g. "emonarefin/30min".',
         }),
+        homeTitle: fields.text({
+          label: 'Home page title (SEO)',
+          description: 'The blue link Google shows for the home page, and the browser tab. Keep it under ~60 characters; put what you do and who for first.',
+        }),
         siteDescription: fields.text({
           label: 'Site description (SEO)',
-          description: 'Shown by Google and when the link is shared.',
+          description: 'Home page text under the title in Google, and in link previews. ~150 characters.',
           multiline: true,
         }),
+        analytics: fields.object(
+          {
+            gaId: fields.text({
+              label: 'Google Analytics 4 Measurement ID',
+              description: 'Looks like "G-XXXXXXXXXX" (Analytics → Admin → Data streams → Website). Empty = Google Analytics off.',
+            }),
+            clarityId: fields.text({
+              label: 'Microsoft Clarity Project ID',
+              description: 'About 10 letters and numbers (Clarity → Settings → Overview). Empty = Clarity off.',
+            }),
+          },
+          {
+            label: 'Analytics',
+            description: 'Both load only after a visitor clicks "Accept" in the cookie banner. The banner only appears when at least one ID is filled in.',
+          },
+        ),
         socialLinks: fields.array(
           fields.object({
             label: fields.text({ label: 'Name', description: 'e.g. "LinkedIn"', validation: { isRequired: true } }),

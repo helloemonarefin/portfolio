@@ -1,0 +1,98 @@
+---
+/**
+ * Cookie banner (no Figma design; built from the design system: sharp corners, grey surface, hairline,
+ * site buttons). Rendered once per page from Base.astro, only when Keystatic → Settings → Analytics has an ID.
+ * Desktop: small box bottom-left (max 420). Phone: full width at the bottom.
+ * Logic: src/scripts/analytics.ts (Accept loads GA4 + Clarity; Decline keeps them off; choice remembered).
+ * "Cookie settings" in the footer reopens it.
+ */
+import Button from './Button.astro';
+import { getSettings } from '../../lib/content';
+
+// `analytics` can be missing while the dev server still holds Settings cached from before this field existed.
+const { analytics } = await getSettings();
+const gaId = analytics?.gaId ?? '';
+const clarityId = analytics?.clarityId ?? '';
+const enabled = Boolean(gaId || clarityId);
+---
+
+{
+  enabled && (
+    <section
+      class="cookie"
+      data-cookie-banner
+      data-ga={gaId}
+      data-clarity={clarityId}
+      aria-label="Cookie consent"
+      hidden
+      data-lenis-prevent
+    >
+      <p class="cookie__text">
+        I use cookies to see how visitors use this site (Google Analytics and Microsoft Clarity), never for ads.{' '}
+        <a href="/privacy">Privacy policy</a>
+      </p>
+      <div class="cookie__actions">
+        <Button label="Decline" variant="secondary" size="sm" layout="fill" data-cookie-decline />
+        <Button label="Accept" variant="primary" size="sm" layout="fill" data-cookie-accept />
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .cookie {
+    position: fixed;
+    z-index: 90;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    background: var(--bg-primary);
+    border: var(--border-width) solid var(--border-primary);
+    border-radius: 0;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cookie.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .cookie[hidden] {
+    display: none;
+  }
+  .cookie__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+  .cookie__text a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cookie__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 768px) {
+    .cookie {
+      left: 24px;
+      right: auto;
+      bottom: 24px;
+      width: 420px;
+      padding: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cookie {
+      transition: none;
+    }
+  }
+</style>

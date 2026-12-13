@@ -20,16 +20,24 @@ import Testimonials from '../components/home/Testimonials.astro';
 import Faq from '../components/home/Faq.astro';
 import BookCall from '../components/home/BookCall.astro';
 import { getHomeSection, getSettings } from '../lib/content';
+import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 
 const settings = await getSettings();
 const problems = await getHomeSection('ppfProblems');
 const features = await getHomeSection('ppfFeatures');
 const pages = await getHomeSection('ppfPages');
+const description =
+  'Websites for PPF, ceramic coating and tint studios: your packages, prices and real work, plus an easy quote form. See your homepage before you pay.';
+const schema = [
+  await serviceSchema({ name: 'Websites for PPF & ceramic coating studios', description, path: '/ppf-studios/', withPricing: true }),
+  breadcrumbSchema([{ name: 'PPF studio websites', path: '/ppf-studios/' }]),
+];
 ---
 
 <Base
   title="Websites for PPF & Ceramic Coating Studios — Emon Arefin"
-  description="Websites for PPF, ceramic coating and tint studios: your packages, your prices, your work on real cars, and one easy way to ask for a quote. See your homepage before you pay."
+  description={description}
+  schema={schema}
 >
   <Nav />
   <main>

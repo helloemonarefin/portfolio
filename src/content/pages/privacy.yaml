@@ -2,7 +2,7 @@ tag: LEGAL
 label: PRIVACY POLICY
 title: Privacy policy
 updated: 'Last updated: December 13, 2026'
-metaDescription: How emonarefin.com collects and uses your information.
+metaDescription: How emonarefin.com collects, uses and protects your information when you visit, book a call or request a free website audit.
 sections:
   - heading: "The short version"
     content:
@@ -19,7 +19,7 @@ sections:
       - discriminant: list
         value:
           - "Information you give me. When you book a call, request a free website audit or email me, I receive your name, email address, business name, website address and anything you write in the form or message."
-          - "Information collected when you visit. Google Analytics records how the site is used: the pages you view, how long you stay, your device and browser, your approximate location (city or country) and how you found the site. Netlify, which hosts the site, keeps standard server logs, including IP addresses, for security and reliability."
+          - "Information collected when you visit. Google Analytics and Microsoft Clarity record how the site is used: the pages you view, where you click and scroll, how long you stay, your device and browser, your approximate location (city or country) and how you found the site. Netlify, which hosts the site, keeps standard server logs, including IP addresses, for security and reliability."
           - "Project information. If we work together, I also hold what you share for the project, such as brand files, photos, copy, invoices and any logins you choose to give me."
   - heading: "How I use it"
     content:
@@ -43,6 +43,7 @@ sections:
         value:
           - "Netlify hosts this website and receives the free audit form through Netlify Forms. Form submissions are stored in my Netlify account."
           - "Google Analytics measures visits using cookies. Google Analytics 4 does not log or store IP addresses."
+          - "Microsoft Clarity shows how visitors use the pages (clicks, scrolling, heatmaps and anonymised session replays) so I can improve the site. It hides what you type into forms."
           - "Cal.com handles call bookings. When you book, it receives your name, email and the notes you add, and sends the calendar invite."
           - "Contra handles invoices and payments. Your card or bank details go to Contra and its payment partners. I never see or store them."
       - discriminant: paragraph
@@ -50,7 +51,7 @@ sections:
   - heading: "Cookies"
     content:
       - discriminant: paragraph
-        value: "This site uses cookies only for Google Analytics, never for ads. Where the law requires it, analytics runs only after you agree in the cookie banner. You can block or delete cookies in your browser at any time, and the site will still work normally."
+        value: "This site uses cookies only for Google Analytics and Microsoft Clarity, never for ads. Both run only after you click Accept in the cookie banner. You can change your choice at any time with Cookie settings at the bottom of every page, or block and delete cookies in your browser, and the site will still work normally."
   - heading: "How long I keep it"
     content:
       - discriminant: list

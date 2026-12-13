@@ -1,6 +1,9 @@
-name: "Ajith Murali"
-role: "Software Engineer"
+name: Ajith Murali
+role: Software Engineer
 tag: USA
-quote: "“He was quick to respond to my messages and requests in changing stuff within the website with utmost patience and expertise.”"
+quote: >-
+  “He was quick to respond to my messages and requests in changing stuff within
+  the website with utmost patience and expertise.”
+avatar: ../../../assets/testimonials/ajith-murali/avatar.png
 order: 5
 draft: false

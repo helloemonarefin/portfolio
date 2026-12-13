@@ -94,7 +94,12 @@ const settings = defineCollection({
     email: optionalText,
     whatsapp: optionalText,
     calLink: optionalText,
+    homeTitle: optionalText,
     siteDescription: optionalText,
+    analytics: z
+      .object({ gaId: optionalText, clarityId: optionalText })
+      .nullish()
+      .transform((v) => ({ gaId: v?.gaId ?? '', clarityId: v?.clarityId ?? '' })),
     socialLinks: z
       .array(z.object({ label: z.string(), url: optionalUrl, showInMenu: z.boolean().default(true) }))
       .default([]),
@@ -334,6 +339,19 @@ const termsPage = defineCollection({
   schema: legalSchema,
 });
 
+const aiPage = defineCollection({
+  loader: glob({ pattern: 'ai-crawlers.yaml', base: './src/content/pages' }),
+  schema: z.object({
+    tag: optionalText,
+    label: optionalText,
+    title: z.string(),
+    intro: optionalText,
+    filesTitle: optionalText,
+    filesText: optionalText,
+    metaDescription: optionalText,
+  }),
+});
+
 // ─── Services page (/services) — Figma 693:32632 ────────────────────────────
 const servicesHero = defineCollection({
   loader: glob({ pattern: 'hero.yaml', base: './src/content/services' }),
@@ -536,5 +554,5 @@ export const collections = {
   testimonials, homeHero, homeTestimonials, homeHow, homeFaq, homeBook,
   ppfHero, ppfProblems, ppfFeatures, ppfPages, ppfAudience, ppfExamples, ppfSeo, ppfFaq,
   workHero, aboutHero, aboutStats, aboutTimeline, aboutLens, thanksPage, notFoundPage,
-  privacyPage, termsPage, servicesHero, servicesCards, servicePages, auditPage, resourcesPage, guides,
+  privacyPage, termsPage, aiPage, servicesHero, servicesCards, servicePages, auditPage, resourcesPage, guides,
 };

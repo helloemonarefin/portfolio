@@ -1,21 +1,24 @@
-title: "Valeryn — Growth Agency Framer Template"
+title: Valeryn — Growth Agency Framer Template
 category: templates
 tags:
-  - "Template"
-  - "Agency"
-  - "Framer"
-summary: "A conversion-focused Framer template for YouTube and social media growth agencies. Every section is built to turn visitors into booked calls: metric-led case studies, services, process, pricing tiers and FAQ, with a CMS so agencies can swap in their own results without touching the layout."
+  - Template
+  - Agency
+  - Framer
+summary: >-
+  A conversion-focused Framer template for YouTube and social media growth
+  agencies. Every section is built to turn visitors into booked calls:
+  metric-led case studies, services, process, pricing tiers and FAQ, with a CMS
+  so agencies can swap in their own results without touching the layout.
 thumbnail:
   discriminant: image
-  value: ../../../assets/projects/valeryn/thumbnail.png
+  value: ../../../assets/projects/valeryn/thumbnail/value.png
 gallery: []
 liveSite:
   show: true
   label: View live site
-  url: "https://valeryn.framer.website/"
+  url: https://valeryn.framer.website/
   newTab: true
 showPriceRange: true
-priceRange: "Template, $39"
-duration: ""
-scope: "Design + Framer build + CMS + marketplace launch"
+priceRange: Template, $39
+scope: Design + Framer build + CMS + marketplace launch
 draft: false

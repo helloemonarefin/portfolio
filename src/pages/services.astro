@@ -14,6 +14,7 @@ import HowItWorks from '../components/home/HowItWorks.astro';
 import Testimonials from '../components/home/Testimonials.astro';
 import BookCall from '../components/home/BookCall.astro';
 import { getSettings } from '../lib/content';
+import { breadcrumbSchema } from '../lib/schema';
 
 const settings = await getSettings();
 ---
@@ -21,6 +22,7 @@ const settings = await getSettings();
 <Base
   title="Services — Websites for studios by Emon Arefin"
   description="Website design, redesign, migration and conversion improvement for PPF and detailing studios."
+  schema={[breadcrumbSchema([{ name: 'Services', path: '/services/' }])]}
 >
   <Nav />
   <main>

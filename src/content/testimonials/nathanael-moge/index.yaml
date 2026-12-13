@@ -1,7 +1,9 @@
-name: "Nathanaël Mogé"
-role: "Model"
+name: Nathanaël Mogé
+role: Model
 tag: USA
-quote: "“Working with Emon has been an absolute pleasure from start to finish. … The quality of his work exceeded my expectations.”"
-avatar: ../../../assets/testimonials/nathanael-moge.jpg
+quote: >-
+  “Working with Emon has been an absolute pleasure from start to finish. … The
+  quality of his work exceeded my expectations.”
+avatar: ../../../assets/testimonials/nathanael-moge/avatar.png
 order: 2
 draft: false

@@ -350,7 +350,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 
 ## B2. Sidebar structure (`src/keystatic/nav.ts` → `ui.navigation`)
 
-**Collapsible tree (2026-12-13):** the groups are listed in `src/keystatic/nav.ts` under three folders: **Pages** (Home … 404), **CMS** (Blog · Projects · Showcase, reviews & photos) and **Settings** (General · Design · Motion). Keystatic itself only supports flat groups, so `src/keystatic/sidebar.ts` (loaded only on /keystatic by the `keystaticSidebar()` Vite plugin in astro.config.mjs) adds the folder buttons and makes every group title a toggle with an arrow. Everything starts closed; the folder + group of the page you are editing open on their own; open/closed is remembered in the browser (localStorage `ks-sidebar-closed`). To move a group, edit `nav.ts` (group names must match there and in the folder lists).
+**Collapsible tree (2026-12-13):** the groups are listed in `src/keystatic/nav.ts` under three folders: **Pages** (Home … 404), **CMS** (Blog · Projects · Showcase, reviews & photos) and **Settings** (General · Design · Motion). Keystatic itself only supports flat groups, so `src/keystatic/sidebar.ts` (loaded only on /keystatic by the `keystaticSidebar()` Vite plugin in astro.config.mjs) adds the folder buttons and makes every group title a toggle with an arrow. **Indents (Emon, 2026-12-13):** folder text at 12px, group title ("Home page") at 32px, its entries ("Hero", "Testimonials"…) at **64px**, i.e. 32px right of the group title, so sections never look like they sit left of their page (rule `nav li[data-ks-folder] > ul a > div { padding-left: 52px }` in sidebar.ts; Keystatic's own link padding is 12px). Everything starts closed; the folder + group of the page you are editing open on their own; open/closed is remembered in the browser (localStorage `ks-sidebar-closed`). To move a group, edit `nav.ts` (group names must match there and in the folder lists).
 
 The dashboard is organised **page by page** (the "rigid, Framer-like" direction Emon asked for). Content only; the design stays in code.
 
@@ -360,7 +360,7 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | **Work page** | Hero (badge, title, subtitle); the projects come from Content | `src/content/work/hero.yaml` |
 | **PPF Studios page** | Hero · Sound familiar? · What you get · Pages included · Who it's for · Examples (project list → Work cards) · Built to be found · FAQ | `src/content/ppf/{hero,problems,features,pages,audience,examples,seo,faq}.yaml` (How it works, Pricing, Testimonials, Book a call = the Home entries) |
 | **About page** | Hero (incl. photo) · Numbers · Timeline · Through my lens (heading) | `src/content/about/{hero,stats,timeline,lens}.yaml`, photo in `src/assets/about/` (Testimonials + Book a call = Home entries; photos = Content → Photos) |
-| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page: hero, filters, labels) · **Legal pages** (Privacy policy · Terms and conditions) | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy,terms}.yaml`, `src/content/resources/page.yaml` |
+| **Services page** (Hero · Service cards · **Service pages**) · **Free audit page** · **Resources page** (Page: hero, filters, labels) · **Legal pages** (Privacy policy · Terms and conditions · AI crawlers) | | `src/content/services/{hero,cards}.yaml`, `src/content/service-pages/<slug>/index.yaml`, `src/content/pages/{audit,privacy,terms}.yaml`, `src/content/resources/page.yaml` |
 | **Thank you page** / **404 page** | One entry each | `src/content/pages/{thank-you,not-found}.yaml` |
 | *CMS folder:* **Blog** | Blog posts (guides), incl. each guide's Article | `src/content/guides/<slug>/index.yaml`, covers in `src/assets/guides/<slug>/` |
 | *CMS folder:* **Projects** · **Showcase, reviews & photos** | Projects · Project order · Categories / Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
@@ -403,6 +403,7 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 - **After adding a new collection or field:** stop the dev server (`npx astro dev stop`) and start it again. If new data still doesn't show, **delete `.astro/data-store.json`** and restart; the content cache can go stale. `npm run build` always reads fresh data.
 - **Deleted images:** the dev-only Vite plugin `cleanStaleContentAssets` (in `astro.config.mjs`) removes stale image imports after Keystatic deletes an image.
 - **Netlify edge-functions error:** an "Edge Functions local development server" error in the dev log is harmless.
+- **A page shows "An error occurred" (500) in dev, but `npm run build` is fine:** usually the dev server was started before that page's collection existed, so `getHomeSection()` throws "Missing <collection>". Restart the dev server. Happened with /ai-crawlers on 2026-12-13 (server started 14:25, `aiPage` added 15:28); that page now falls back to its default copy instead of erroring. Pattern for new pages: `getHomeSection('x').catch(() => fallback)`.
 - **Old cached entries after a schema change:** dev may keep them. Code that reads a new field should tolerate it being missing.
 - **A new page "doesn't open" / old version shows:** an old background dev server (from `npx astro dev --background`, e.g. started by an earlier Claude session) can keep holding port 4321 with old code, even after VS Code is closed. Emon's `npm run dev` then lands on 4322 while the browser still shows 4321. Fix: `npx astro dev stop`, then `npm run dev`. Check: `lsof -nP -iTCP -sTCP:LISTEN | grep 432`. Stop only background servers you started; never Emon's own terminal.
 
@@ -446,7 +447,7 @@ src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
 public/media/           videos; public/robots.txt; public/og.png (share image)
 src/layouts/Base.astro  <head>, fonts, design + motion vars, Lenis, reveal/scroll/video scripts
-src/pages/              index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, terms.astro, services.astro, services/[slug].astro, audit.astro, resources.astro, resources/[slug].astro, styleguide.astro (private reference, noindex, not linked)
+src/pages/              ai-crawlers.astro, llms.txt.ts + llms-full.txt.ts (AI summary, data in lib/llms.ts), index.astro (Home), work.astro, ppf-studios.astro, about.astro, thank-you.astro, 404.astro, privacy.astro, terms.astro, services.astro, services/[slug].astro, audit.astro, resources.astro, resources/[slug].astro, styleguide.astro (private reference, noindex, not linked)
 src/components/ui/      Button, ArrowButton, HeroBadge, ContactLinks, WhatsAppIcon, SectionIntro, SectionHeader, Icon, Media, RollText, Logo, LiveDot
 src/components/home/    Hero, ShowcaseGallery, WorkSection, WorkCard, ProjectModal, ModalActions, Testimonials, HowItWorks, Pricing, Faq, BookCall, BookHead, CalEmbed, BookModal
 src/components/work/    WorkHero
@@ -456,8 +457,8 @@ src/components/legal/   LegalPage (Privacy + Terms)
 src/components/ppf/     PpfHero, CardSection, Audience, Examples, BuiltToBeFound
 src/components/about/   AboutHero, AboutStats, AboutTimeline, AboutLens
 src/components/layout/  Nav, Footer
-src/lib/                content.ts (data helpers), design.ts, motion.ts
-src/scripts/            reveal.ts, scroll.ts (anchor offsets), videos.ts, cal.ts (Cal.com embed)
+src/lib/                content.ts (data helpers), design.ts, motion.ts, schema.ts (JSON-LD), llms.ts (AI summary: /llms.txt + /ai-crawlers)
+src/scripts/            reveal.ts, scroll.ts (anchor offsets), videos.ts, cal.ts (Cal.com embed), analytics.ts (cookie consent + GA4/Clarity + track())
 src/styles/             tokens.css, typography.css, global.css
 netlify.toml            build command, NODE_VERSION 24
 ```
@@ -488,6 +489,7 @@ netlify.toml            build command, NODE_VERSION 24
 | `/resources` | `693:32532` | footer "Resources" |
 | `/privacy` | `699:58343` | footer "Privacy Policy" |
 | `/terms` | `699:36093` | footer "Terms & Conditions" |
+| `/ai-crawlers` | — (design system) | footer "AI crawlers" |
 | `/thank-you` | `693:32180` | Cal.com booking redirect (noindex, not in sitemap) |
 | 404 | `693:32206` | any unknown address |
 
@@ -501,20 +503,29 @@ netlify.toml            build command, NODE_VERSION 24
   6. `npm run build`, screenshot desktop 1440 + phone 390 (C3), update CLAUDE.md log + this file, commit (only your files, never Emon's dashboard edits).
 - **All Figma "Agency Approach" pages are built** (2026-12-12). Frame `693:33253` is only the component library (Footer, Check row, FAQ item, Step card, Guide card…), not a page. (CLAUDE.md's `692:31221` for Home v2 is a typo; it's `693:31221`.)
 - **Pre-launch QA (2026-12-13, second pass):** build clean; all 25 pages checked in headless Chrome at 1440 + 390: no JS errors, no 404s for assets, no horizontal overflow, every internal link + anchor resolves, sitemap/robots/canonical/OG correct, booking modal, project modal → "Start your project", filters, FAQ, mobile menu, audit form validation, Resources filters, guide call box all work; outside links all 200 (Behance 403 = bot block). Found: Home title/description outdated (hard-coded in `src/pages/index.astro` + Settings → siteDescription), no JSON-LD anywhere, no llms.txt, no apple-touch-icon, no analytics/cookie banner (Privacy text promises both), Book a call tag "20 min" vs Cal.com 30 min (hero now says "30 minutes"), cost guide "[Add your own price ranges here.]", videos 3–9.4 MB, 5 guide titles over 65 chars (Google truncates), /ppf-studios description 174 chars, /privacy description 54 chars.
-- **`LAUNCH_GUIDE.md`** (2026-12-13): self-contained handoff for a Claude-in-Chrome session: order of work (code pass → deploy → Netlify forms → Search Console → Bing → GA4 → Clarity → link + key events → off-site AI visibility → checks). DNS is at **Namecheap**; a `google-site-verification` TXT already exists (Google Workspace). Planned code pass (not done yet, waiting for Emon's OK): Home title/description, JSON-LD (Person, ProfessionalService, WebSite, Service, Article, BreadcrumbList, FAQPage), `/llms.txt`, cookie banner + GA4/Clarity slots, events `book_call_open` / `generate_lead` / `whatsapp_click` / `email_click`, apple-touch-icon.
-- **Next:** Emon's answers on the code pass → build it → commit Emon's dashboard edits → push / deploy (ask first) → Emon runs LAUNCH_GUIDE.md in Chrome → IDs back to Claude Code.
+- **`LAUNCH_GUIDE.md`** (2026-12-13): self-contained handoff for a Claude-in-Chrome session: order of work (code pass → deploy → Netlify forms → Search Console → Bing → GA4 → Clarity → link + key events → off-site AI visibility → checks). DNS is at **Namecheap**; a `google-site-verification` TXT already exists (Google Workspace). 
+- **Pre-launch SEO + analytics pass (2026-12-13, built, NOT committed yet: Emon will say when to commit + push):**
+  - Settings → `homeTitle` ("Website Designer for PPF & Ceramic Coating Studios — Emon Arefin") + new `siteDescription`; Settings → `analytics {gaId, clarityId}` (empty = off).
+  - JSON-LD via `src/lib/schema.ts`: Base writes Person + WebSite on every indexable page; pages pass `schema` (Home/PPF/service pages = Service with Pricing offers, guides = Article, BreadcrumbList on PPF/services/guides); Faq.astro writes FAQPage.
+  - `/llms.txt` + `/llms-full.txt` (`src/lib/llms.ts`, endpoints in src/pages) generated from the CMS; `<link rel="alternate">` in Base; robots.txt names AI crawlers.
+  - Cookie banner `ui/CookieBanner.astro` (own design, no Figma frame exists) + `src/scripts/analytics.ts` (consent in localStorage `cookie-consent`; GA4 + Clarity load only after Accept; footer "Cookie settings" shown only when an ID exists; `track()` events book_call_open, generate_lead {method booking|audit} via `data-track-load` on /thank-you and audit success, whatsapp_click, email_click). Tested in headless Chrome with fake IDs.
+  - Guides: titles over 48 chars drop " — Emon Arefin". /ppf-studios description shortened; /privacy description + text mention Microsoft Clarity and Cookie settings. 20 → 30 min everywhere; cost-guide price placeholder replaced with the Pricing ($1,000 / $200 a month). `public/apple-touch-icon.png` (logo on white, rendered with Chrome).
+- **`/ai-crawlers` page (2026-12-13, Emon):** "everything about Emon on one page" for AI assistants and crawlers, footer link next to Privacy / Terms. No Figma frame: built on the legal-page frame (720 column, HeroBadge, 56/64 title) with its own blocks: plain-text box (links to /llms.txt, /llms-full.txt, /sitemap-index.xml), "On this page" chips, At-a-glance fact grid (`<dl>`), pricing cards (Pricing check icon), numbered step cards, FAQ written out (no `<details>`), quote cards, ContactLinks. Content = `getSiteSummary()` in `src/lib/llms.ts`, the SAME data as /llms.txt (`buildLlms()` renders it as Markdown), so both always match. Header copy: Keystatic → Pages → Legal pages → **AI crawlers** (`aiPage`, `src/content/pages/ai-crawlers.yaml`). JSON-LD ProfilePage + BreadcrumbList. In the sitemap (24 pages). Dev: restart the dev server once so the new `aiPage` collection loads.
+- Dev crash fixed (2026-12-13): CookieBanner read `settings.analytics.gaId` and crashed when the running dev server still held Settings cached from before the field existed. Now optional-chained. Rule (B5) confirmed: code reading a NEW field must tolerate it missing.
+- **Fixes (2026-12-13, later session, NOT committed yet, same as the pass above):** /ai-crawlers "An error occurred" in dev = stale dev server (see B5); the page now falls back to default copy (`src/pages/ai-crawlers.astro`). Dashboard sidebar: entries inside a group now start 32px right of the group title (B2). Verified: build clean, /ai-crawlers 200 on the running dev server, sidebar measured in headless Chrome (folder 12 / group 32 / entries 64).
+- **Next:** Emon says commit → commit code + his dashboard edits → push (deploys) → Emon runs LAUNCH_GUIDE.md in Chrome → GA4 + Clarity IDs into Settings → Analytics → redeploy.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing, and they must be committed before any push or the live site loses them):** project media + texts (`src/assets/projects/*` incl. the new Valeryn thumbnail, `src/content/projects/*` incl. the deleted "7th Project", `src/content/order/projects.yaml`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`; Settings (social links now have URLs); testimonial photos for Nabil Oueida + Nathanael Moge (`src/assets/testimonials/<slug>/avatar.png`).
 
 ## C6. Open questions for Emon
 1. Push to GitHub (deploy)? Asked at the end of the 2026-12-12 session; no answer yet.
 2. Audit form: enable form detection in Netlify → Forms and set up email notifications, or requests won't arrive. The success message after sending is Claude's copy (editable in Keystatic).
-3. New Privacy text (Figma) mentions Google Analytics and a cookie banner; the site has neither. Add them or change the text.
+3. ~~Analytics + cookie banner~~ built 2026-12-13; waiting for the GA4 + Clarity IDs (LAUNCH_GUIDE.md).
 4. Cal.com → /thank-you redirect uses the embed's booking event; untested without a real booking. Alternative: set the redirect in the Cal.com event settings.
 5. Resources "Teardowns" filter is hidden until a guide uses that category (same rule as Work filters).
 6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
-7. Copy says "20 min", but the Cal.com event is 30 min. Which is right?
-8. Cost guide: "[Add your own price ranges here.]" placeholder is still in the article (Figma copy). All guides dated 13 December 2026.
-9. Home page title/description (also used in share cards) are still the old "Product Designer & Photographer" text.
+7. ~~20 vs 30 min~~ 30 minutes everywhere (Emon, 2026-12-13).
+8. ~~Cost guide price placeholder~~ replaced with the Pricing (2026-12-13). All guides dated 13 December 2026.
+9. ~~Home title/description~~ done 2026-12-13 (Settings → homeTitle / siteDescription). Hero title copy reads "…with better website" (Emon's edit); maybe "with a better website"?
 10. Testimonial dots: one per card (9). Figma showed 3.
 11. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
 12. Keystatic GitHub App setup for production editing (env vars in Netlify).

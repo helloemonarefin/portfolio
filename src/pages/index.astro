@@ -18,15 +18,26 @@ import Faq from '../components/home/Faq.astro';
 import BookCall from '../components/home/BookCall.astro';
 import ProjectModal from '../components/home/ProjectModal.astro';
 import { getProjects, getSettings, getShowcase } from '../lib/content';
+import { serviceSchema } from '../lib/schema';
 
 const projects = await getProjects();
 const settings = await getSettings();
 
 // Showcase gallery has its own collection (Keystatic → Showcase gallery): top + bottom rows.
 const { top: featured, bottom: more } = await getShowcase();
+
+// Structured data: the main offer, with the Pricing plans as offers.
+const homeSchema = [
+  await serviceSchema({
+    name: 'Website design for PPF, ceramic coating and detailing studios',
+    description: settings.siteDescription,
+    path: '/',
+    withPricing: true,
+  }),
+];
 ---
 
-<Base title="Emon Arefin — Product Designer & Photographer" description={settings.siteDescription}>
+<Base title={settings.homeTitle || 'Website Designer for PPF & Ceramic Coating Studios — Emon Arefin'} description={settings.siteDescription} schema={homeSchema}>
   <Nav overlay />
   <main>
     <Hero />

@@ -1,7 +1,9 @@
-name: "Mary"
-role: "Banker"
+name: Mary
+role: Banker
 tag: USA
-quote: "“Emon did such a great job with my portfolio site. He made my listicle of links come to life in a visually pleasing way.”"
-avatar: ../../../assets/testimonials/mary.png
+quote: >-
+  “Emon did such a great job with my portfolio site. He made my listicle of
+  links come to life in a visually pleasing way.”
+avatar: ../../../assets/testimonials/mary/avatar.png
 order: 7
 draft: false

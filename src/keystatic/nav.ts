@@ -18,7 +18,7 @@ export const navTree: Record<string, Record<string, string[]>> = {
     'PPF Studios page': ['ppfHero', 'ppfProblems', 'ppfFeatures', 'ppfPages', 'ppfAudience', 'ppfExamples', 'ppfSeo', 'ppfFaq'],
     'Free audit page': ['auditPage'],
     'Resources page': ['resourcesPage'],
-    'Legal pages': ['privacyPage', 'termsPage'],
+    'Legal pages': ['privacyPage', 'termsPage', 'aiPage'],
     'Thank you page': ['thanksPage'],
     '404 page': ['notFoundPage'],
   },

@@ -43,6 +43,9 @@ const css = `
   nav li[data-ks-folder]:not([data-ks-closed]) { margin-bottom: 8px !important; }
   nav h3[data-ks-toggle] { cursor: pointer; user-select: none; display: flex !important; justify-content: flex-start !important; align-items: center !important; gap: 8px; border-radius: 6px; }
   nav li[data-ks-folder] > h3[data-ks-toggle] { padding-left: 24px !important; }
+  /* Entries inside a folder group (Hero, Testimonials…): text 32px right of the group title (Emon, 2026-12-13).
+     Group title text starts at 32px, so entries start at 64px: 12 (nav) + 52 (Keystatic's 12px link padding, raised). */
+  nav li[data-ks-folder] > ul a > div { padding-left: 52px !important; }
   nav h3[data-ks-toggle]:hover, .ks-folder__btn:hover { background: rgba(128,128,128,.10); }
   nav h3[data-ks-toggle]::after, .ks-folder__btn::after {
     content: ''; flex: none; margin-left: auto; width: 6px; height: 6px;
