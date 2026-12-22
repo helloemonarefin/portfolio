@@ -283,6 +283,14 @@ const hero = await getHomeSection('homeHero');
   @media (max-width: 639.98px) {
     /* contain: the long row must not count towards the page width (it widened the whole hero). */
     .hero__logo-bar { contain: inline-size; overflow: hidden; }
+    /* Full width on phones (Emon, 2026-12-22): edge to edge, so no side borders and no rounded corners. */
+    .hero__logo-bar {
+      width: 100vw;
+      max-width: none;
+      align-self: center;
+      border-inline: 0;
+      border-radius: 0;
+    }
     .hero__logo-track {
       display: flex;
       width: max-content;
@@ -389,5 +397,7 @@ const hero = await getHomeSection('homeHero');
   }
 
   /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
-  .hero__logo-bar { border-radius: var(--r-logo-strip, var(--r-all, 0)); overflow: hidden; }
+  @media (min-width: 640px) {
+    .hero__logo-bar { border-radius: var(--r-logo-strip, var(--r-all, 0)); overflow: hidden; }
+  }
 </style>

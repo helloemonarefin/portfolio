@@ -1092,7 +1092,7 @@ export default config({
             workCard: radius('Work card', 'The grey tile.'),
             workThumb: radius('Work card – thumbnail', 'The image inside the tile (shows when Work cards padding > 0).'),
             showcase: radius('Showcase images'),
-            logoStrip: radius('Hero logo strip'),
+            logoStrip: radius('Hero logo strip', 'Tablet + desktop only; on phones the strip runs edge to edge with square ends.'),
             testimonial: radius('Testimonial cards'),
             avatar: radius('Avatars', 'Testimonials + Pricing quote. 999 = circle.'),
             step: radius('How it works cards'),
