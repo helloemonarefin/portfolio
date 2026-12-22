@@ -53,7 +53,7 @@
 
 Component-specific breakpoints also exist:
 - **390:** mobile menu social grid goes 2×2 below this.
-- **640:** hero logo strip changes from 2 columns to 1 row.
+- **640:** hero logo strip changes from an endless sliding row (phones) to 1 row of equal cells.
 - **810 / 1600:** Work grid has 1 column below 810, 2 columns from 810 to 1600, 3 columns above 1600.
 - **900:** How it works switches to 3 columns.
 - **1279:** the Work header stacks the filters under the title up to this width.
@@ -218,7 +218,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
    - Links Home (/) · Work (**/work** page) · Pricing (/#pricing) · About (/about), plus (desktop) a 36px WhatsApp box and the "Book a free call" dark button (opens the booking modal).
    - Phone: menu that unrolls, links, button, social boxes.
 2. **Hero:**
-   - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; 2 columns on phone; each cell can link to the client's site — Keystatic → Hero → Website link).
+   - Portrait inside a grey arc, title, subtitle, photo button + DM Mono note, then the "Trusted by" logo strip (1px hairline grid; on phones <640 an endless auto-scrolling row (Emon, 2026-12-22): the list is rendered twice, the copy `aria-hidden` + links `tabindex=-1`, track moves −50% in `logos × 3s`; reduced motion = no movement, swipeable; `contain: inline-size` on the bar so the long row doesn't widen the page; each cell can link to the client's site — Keystatic → Hero → Website link).
    - Sticky with a scroll parallax; when it is taller than the screen, JS pins it.
 3. **Showcase:**
    - Two Embla rows, autoplay, loop, drag; grey dots bar (active = pill).
