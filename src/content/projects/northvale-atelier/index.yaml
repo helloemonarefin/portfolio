@@ -11,9 +11,9 @@ summary: >-
   guarantee, a portfolio of builds and a consultation form. Designed in Figma
   and hand-built in code.
 thumbnail:
-  discriminant: video
-  value:
-    file: /media/projects/northvale-atelier/thumbnail/value/file.webm
+  discriminant: image
+  value: ../../../assets/projects/northvale-atelier/thumbnail/value.webp
+thumbnailInModal: false
 gallery: []
 liveSite:
   show: true

@@ -3,8 +3,8 @@
  * Cookie banner (no Figma design; built from the design system: sharp corners, grey surface, hairline,
  * site buttons). Rendered once per page from Base.astro, only when Keystatic → Settings → Analytics has an ID.
  * Desktop: small box bottom-left (max 420). Phone: full width at the bottom.
- * Logic: src/scripts/analytics.ts (Accept loads GA4 + Clarity; Decline keeps them off; choice remembered).
- * "Cookie settings" in the footer reopens it.
+ * Logic: src/scripts/analytics.ts. Analytics is ON by default (Emon, 2026-12-17): the banner never opens by itself,
+ * only from "Cookie settings" in the footer. Decline turns GA4 + Clarity off (remembered); Accept turns them back on.
  */
 import Button from './Button.astro';
 import { getSettings } from '../../lib/content';
@@ -23,12 +23,12 @@ const enabled = Boolean(gaId || clarityId);
       data-cookie-banner
       data-ga={gaId}
       data-clarity={clarityId}
-      aria-label="Cookie consent"
+      aria-label="Cookie settings"
       hidden
       data-lenis-prevent
     >
       <p class="cookie__text">
-        I use cookies to see how visitors use this site (Google Analytics and Microsoft Clarity), never for ads.{' '}
+        This site uses cookies to see how visitors use it (Google Analytics and Microsoft Clarity), never for ads. Decline to turn them off.{' '}
         <a href="/privacy">Privacy policy</a>
       </p>
       <div class="cookie__actions">
@@ -51,7 +51,8 @@ const enabled = Boolean(gaId || clarityId);
     padding: 16px;
     background: var(--bg-primary);
     border: var(--border-width) solid var(--border-primary);
-    border-radius: 0;
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px);
     opacity: 0;
     transform: translateY(12px);
     transition:
@@ -95,4 +96,7 @@ const enabled = Boolean(gaId || clarityId);
       transition: none;
     }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .cookie { border-radius: var(--r-cookie, var(--r-all, 0)); }
 </style>

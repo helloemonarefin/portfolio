@@ -138,7 +138,7 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
       <li data-reveal><a class="footer__link t-label roll-trigger" href="/terms"><RollText text="Terms & Conditions" /></a></li>
       <li data-reveal><a class="footer__link t-label roll-trigger" href="/ai-crawlers"><RollText text="AI crawlers" /></a></li>
       <!-- Reopens the cookie banner; shown by src/scripts/analytics.ts only when analytics is set up. -->
-      <li data-cookie-settings hidden><button type="button" class="footer__link footer__link--button t-label roll-trigger"><RollText text="Cookie settings" /></button></li>
+      <li data-cookie-settings data-reveal hidden><button type="button" class="footer__link footer__link--button t-label roll-trigger"><RollText text="Cookie settings" /></button></li>
     </ul>
   </div>
 </footer>
@@ -179,7 +179,6 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 0; /* sharp edges (2026-11-09) */
     background: var(--bg-secondary);
     transition: background-color 200ms ease;
   }
@@ -188,7 +187,6 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     width: 18px;
     height: 18px;
     border: var(--border-width, 1px) dashed var(--text-tertiary);
-    border-radius: 0;
   }
 
   .footer__columns {
@@ -213,7 +211,9 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
   .footer__col li,
   .footer__legal li { display: flex; }
   .footer__legal li[hidden] { display: none; }
-  .footer__link--button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  /* font-family only: a full `font: inherit` would override the t-label size/weight the links use. */
+  .footer__link--button { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
+  .footer__link--button:focus-visible { color: var(--text-primary); }
   .footer__link {
     color: var(--text-secondary);
     text-decoration: none;
@@ -259,11 +259,15 @@ const connect = settings.socialLinks.map((l) => ({ label: l.label, href: l.url }
     }
     .footer__bottom::before { left: 40px; right: 40px; }
   }
-  .footer__legal { display: flex; gap: 24px; margin: 0; }
+  /* Wraps onto a second line when the links don't fit (phones), so the row never makes the page wider than the screen. */
+  .footer__legal { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 12px; margin: 0; }
 
   @media (hover: hover) and (pointer: fine) {
-    a.footer__link:hover { color: var(--text-primary); }
+    .footer__link:hover { color: var(--text-primary); }
     .footer__ai-btn:hover { background: var(--bg-tertiary); }
   }
   .footer__ai-btn:focus-visible { background: var(--bg-tertiary); }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .footer__ai-btn { border-radius: var(--r-ai-btn, var(--r-all, 0)); }
 </style>

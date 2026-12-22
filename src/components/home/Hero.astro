@@ -350,4 +350,7 @@ const hero = await getHomeSection('homeHero');
     /* Bar = 1120 wide at 1440 (Figma), wider than the text column. */
     .hero__logos { width: min(1120px, calc(100vw - 80px)); }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .hero__logo-bar { border-radius: var(--r-logo-strip, var(--r-all, 0)); overflow: hidden; }
 </style>

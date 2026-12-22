@@ -11,10 +11,13 @@ summary: >-
   each project, and a personal "off the clock" section, so clients get her work
   and her personality in one scroll.
 thumbnail:
-  discriminant: video
-  value:
-    file: /media/projects/jessica-lee/thumbnail/value/file.webm
-gallery: []
+  discriminant: image
+  value: ../../../assets/projects/jessica-lee/thumbnail/value.webp
+thumbnailInModal: false
+gallery:
+  - discriminant: video
+    value:
+      file: /media/projects/jessica-lee/gallery/0/value/file.webm
 liveSite:
   show: true
   label: View live site

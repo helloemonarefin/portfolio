@@ -43,6 +43,7 @@ const projects = defineCollection({
       tags: z.array(z.string()).max(3).default([]),
       summary: z.string(),
       thumbnail: media(image),
+      thumbnailInModal: z.boolean().default(true),
       gallery: z.array(media(image)).max(9).default([]),
       liveSite: z
         .object({

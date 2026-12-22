@@ -1,5 +1,5 @@
 /**
- * Design settings (Keystatic → Design: Colours, Borders, Hero layout, Work cards) → CSS custom properties.
+ * Design settings (Keystatic → Design: Colours, Borders, Corner radius, Hero layout, Work cards) → CSS custom properties.
  * Output uses `:root:root` so it always wins over the defaults in src/styles/tokens.css.
  * Values are validated here as well (only real colours / numbers reach the CSS).
  */
@@ -53,6 +53,16 @@ export async function designCss(): Promise<string> {
   const thin = px(w.thin, 0, 8);
   if (hairline) root.push(`--border-width: ${hairline};`);
   if (thin) root.push(`--border-width-thin: ${thin};`);
+
+  // Corner radius: every field becomes --r-<field-in-kebab-case> (btnPhotoChip → --r-btn-photo-chip),
+  // read by the component that owns the element as var(--r-x, var(--r-all, 0)): an empty field falls back to
+  // Global → All corners (global.all → --r-all). 999 = pill / circle.
+  for (const fields of Object.values(files.radius ?? {})) {
+    for (const [key, value] of Object.entries(fields ?? {})) {
+      const r = px(value, 0, 999);
+      if (r) root.push(`--r-${key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}: ${r};`);
+    }
+  }
 
   // Hero layout (read by Hero.astro: -m = phone/tablet, -d = desktop)
   const hero = files.hero ?? {};

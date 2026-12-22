@@ -236,7 +236,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 0; /* sharp corners everywhere (Figma "Agency Approach", 2026-12-12) */
     background: var(--bg-secondary);
     color: var(--text-primary);
   }
@@ -402,7 +401,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       gap: 4px;
       height: 32px;
       padding: 4px 10px;
-      border-radius: 0;
       /* 16px / 24px, regular (Emon, 2026-11-16) — bigger than the shared label style. */
       font-size: 16px;
       line-height: 24px;
@@ -419,4 +417,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .nav__link:hover { color: var(--text-primary); }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .nav__menu { border-radius: var(--r-menu-btn, var(--r-all, 0)); }
+  .nav__wa { border-radius: var(--r-wa-box, var(--r-all, 0)); }
 </style>

@@ -183,4 +183,9 @@ const { title, tags, thumbnail, category } = project.data;
     vertical-align: -2px;
     background: var(--border-secondary);
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .work-card__tile { border-radius: var(--r-work-card, var(--r-all, 0)); }
+  .work-card__tile::after { border-radius: inherit; }
+  .work-card__image { border-radius: var(--r-work-thumb, var(--r-all, 0)); overflow: hidden; }
 </style>

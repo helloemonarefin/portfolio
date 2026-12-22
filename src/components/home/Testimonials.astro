@@ -247,4 +247,11 @@ const items = await getTestimonials();
   /* Bigger invisible hit area (fills the gaps). */
   .t__dots :global(.t__dot)::after { content: ""; position: absolute; inset: -9px -4px; }
   .t__dots :global(.t__dot[aria-current='true']) { background: var(--text-primary); }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .t__card { border-radius: var(--r-testimonial, var(--r-all, 0)); }
+  .t__tag { border-radius: var(--r-tag, var(--r-all, 0)); }
+  .t__avatar { border-radius: var(--r-avatar, var(--r-all, 0)); }
+  .t__arrow { border-radius: var(--r-carousel-arrow, var(--r-all, 0)); }
+  .t__dots :global(.t__dot) { border-radius: var(--r-dot, var(--r-all, 0)); }
 </style>

@@ -48,4 +48,7 @@ const { tag, label, class: className } = Astro.props;
     .hbadge__label,
     .hbadge :global(.tag-red) { font-size: 14px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .hbadge { border-radius: var(--r-badge, var(--r-all, 0)); }
 </style>

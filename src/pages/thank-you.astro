@@ -151,4 +151,8 @@ const { email } = await getSettings();
     .thanks__title { font-size: 56px; line-height: 64px; }
     .thanks__intro { font-size: 18px; line-height: 27px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .thanks__step,
+  .thanks__call { border-radius: var(--r-thanks, var(--r-all, 0)); }
 </style>

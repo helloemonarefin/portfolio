@@ -331,4 +331,9 @@ const schema = [
     .grel__title { font-size: 28px; line-height: 36px; }
     .grel__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .gcover__box { border-radius: var(--r-guide-cover, var(--r-all, 0)); }
+  .gbody__note,
+  .gcta { border-radius: var(--r-cta-box, var(--r-all, 0)); }
 </style>

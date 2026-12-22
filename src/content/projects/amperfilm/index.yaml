@@ -11,10 +11,13 @@ summary: >-
   calendar and a sticky "Get my price" button, all designed in Figma and
   hand-built in code.
 thumbnail:
-  discriminant: video
-  value:
-    file: /media/projects/amperfilm/thumbnail/value/file.webm
-gallery: []
+  discriminant: image
+  value: ../../../assets/projects/amperfilm/thumbnail/value.webp
+thumbnailInModal: false
+gallery:
+  - discriminant: video
+    value:
+      file: /media/projects/amperfilm/gallery/0/value/file.webm
 liveSite:
   show: true
   label: View live site

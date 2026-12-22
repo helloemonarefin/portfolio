@@ -158,7 +158,6 @@ const { calLink } = await getSettings();
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 0;
     background: var(--bg-secondary);
     color: var(--text-primary);
     flex: none;
@@ -196,7 +195,6 @@ const { calLink } = await getSettings();
     height: auto;
     max-height: none;
     margin: 0;
-    border-radius: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -238,5 +236,12 @@ const { calLink } = await getSettings();
     .bmodal__grabber { display: none; }
     .bmodal__top { align-self: start; }
     .bmodal__head { margin: 0; }
+  }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .bmodal__close { border-radius: var(--r-close-btn, var(--r-all, 0)); }
+  .bmodal { border-radius: var(--r-modal, var(--r-all, 0)) var(--r-modal, var(--r-all, 0)) 0 0; }
+  @media (min-width: 1024px) {
+    .bmodal { border-radius: var(--r-modal, var(--r-all, 0)); }
   }
 </style>

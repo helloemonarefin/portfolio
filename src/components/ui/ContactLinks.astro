@@ -76,4 +76,7 @@ const digits = only === 'email' ? '' : settings.whatsapp?.replace(/\D/g, '');
   @media (hover: hover) and (pointer: fine) {
     .contact-link:hover { background: var(--bg-tertiary); }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .contact-link { border-radius: var(--r-contact-box, var(--r-all, 0)); }
 </style>

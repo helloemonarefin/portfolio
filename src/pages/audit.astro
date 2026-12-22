@@ -199,7 +199,6 @@ const inputs = [
     color: var(--text-primary);
     background: var(--bg-primary);
     border: var(--border-width, 1px) solid var(--border-primary);
-    border-radius: 0;
     transition: border-color 200ms ease;
   }
   .audit__input::placeholder { color: var(--text-muted); opacity: 1; }
@@ -232,4 +231,8 @@ const inputs = [
     .audit__sub { font-size: 18px; line-height: 27px; }
     .audit__card { flex: none; width: 500px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .audit__card { border-radius: var(--r-audit-card, var(--r-all, 0)); }
+  .audit__input { border-radius: var(--r-input, var(--r-all, 0)); }
 </style>

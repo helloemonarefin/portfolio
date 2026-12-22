@@ -1,10 +1,11 @@
 /**
- * Analytics (Google Analytics 4 + Microsoft Clarity) behind the cookie banner.
+ * Analytics (Google Analytics 4 + Microsoft Clarity), opt-out (Emon, 2026-12-17).
  * - IDs come from Keystatic → Settings → Analytics (passed in by CookieBanner.astro as data attributes).
- * - Nothing loads until the visitor clicks "Accept". The choice is kept in localStorage ("cookie-consent").
- * - "Cookie settings" (footer) reopens the banner; declining after accepting reloads the page so the
- *   tags are gone.
- * - track(name, params) sends an event to both tools (only once consent is given). Events used on the site:
+ * - Both tools load on every visit unless the visitor has clicked "Decline". The choice is kept in
+ *   localStorage ("cookie-consent").
+ * - The banner never opens by itself; only "Cookie settings" (footer) opens it. Declining reloads the page
+ *   so the tags are gone; Accept turns them back on.
+ * - track(name, params) sends an event to both tools (not after Decline). Events used on the site:
  *   book_call_open (booking modal opened), generate_lead {method: 'booking' | 'audit'}, whatsapp_click,
  *   email_click.
  */
@@ -66,7 +67,7 @@ function loadTags(gaId: string, clarityId: string) {
     s.async = true;
     s.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`;
     document.head.appendChild(s);
-    // The visitor accepted cookies: tell Clarity it may use them.
+    // Opt-out site: Clarity may use cookies unless the visitor declined (then this never runs).
     window.clarity('consent');
   }
 }
@@ -99,16 +100,17 @@ export function initAnalytics() {
       track(el.dataset.trackLoad!, el.dataset.trackMethod ? { method: el.dataset.trackMethod } : {});
     });
 
-  const consent = getConsent();
-  if (consent === 'granted') {
+  // On by default; only an explicit "Decline" keeps the tags off.
+  if (getConsent() !== 'denied') {
     loadTags(gaId, clarityId);
     fireLoadEvents();
-  } else if (consent === null) show();
+  }
 
   banner.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
     setConsent('granted');
+    const wasLoaded = loaded;
     loadTags(gaId, clarityId);
-    fireLoadEvents();
+    if (!wasLoaded) fireLoadEvents();
     hide();
   });
   banner.querySelector('[data-cookie-decline]')?.addEventListener('click', () => {

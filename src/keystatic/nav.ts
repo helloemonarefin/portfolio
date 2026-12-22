@@ -29,7 +29,7 @@ export const navTree: Record<string, Record<string, string[]>> = {
   },
   Settings: {
     General: ['settings'],
-    Design: ['designColors', 'designBorders', 'designHero', 'designCards'],
+    Design: ['designColors', 'designBorders', 'designRadius', 'designHero', 'designCards'],
     Motion: ['motionHero', 'motionParallax', 'motionNav', 'motionReveal', 'motionButtons', 'motionCards', 'motionTextRoll', 'motionModal', 'motionMenu'],
   },
 };

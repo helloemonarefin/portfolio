@@ -36,7 +36,7 @@ sections:
   - heading: "Legal basis (EU and UK visitors)"
     content:
       - discriminant: paragraph
-        value: "I use your information because you consented (analytics cookies), because you asked me to do something before we agree a project (booking a call or requesting an audit), because we have a contract (once we work together), or because of my legitimate interest in running and securing a small business website."
+        value: "I use your information because of my legitimate interest in understanding how visitors use this site (analytics cookies, which you can turn off), because you asked me to do something before we agree a project (booking a call or requesting an audit), because we have a contract (once we work together), or because of my legitimate interest in running and securing a small business website."
   - heading: "Tools I use"
     content:
       - discriminant: list
@@ -51,7 +51,7 @@ sections:
   - heading: "Cookies"
     content:
       - discriminant: paragraph
-        value: "This site uses cookies only for Google Analytics and Microsoft Clarity, never for ads. Both run only after you click Accept in the cookie banner. You can change your choice at any time with Cookie settings at the bottom of every page, or block and delete cookies in your browser, and the site will still work normally."
+        value: "This site uses cookies only for Google Analytics and Microsoft Clarity, never for ads. Both are on when you visit. You can turn them off at any time with Cookie settings at the bottom of every page (click Decline), or block and delete cookies in your browser, and the site will still work normally."
   - heading: "How long I keep it"
     content:
       - discriminant: list

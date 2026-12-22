@@ -80,6 +80,7 @@ html.is-locked { overflow: hidden; }
   gap: 8px;
   padding: 4px 8px;
   background: var(--accent-tint);
+  border-radius: var(--r-tag-red, var(--r-all, 0)); /* Keystatic → Design → Corner radius */
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
@@ -90,6 +91,7 @@ html.is-locked { overflow: hidden; }
   flex: none;
   width: 8px;
   height: 8px;
+  border-radius: var(--r-tag-red-dot, var(--r-all, 0));
   background: var(--button-primary-bg-hover);
 }
 

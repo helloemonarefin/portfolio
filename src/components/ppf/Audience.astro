@@ -58,4 +58,7 @@ const data = await getHomeSection('ppfAudience');
     .aud__chip { padding: 14px 20px; font-size: 17px; line-height: 24px; }
     .aud__note { font-size: 18px; line-height: 27px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .aud__chip { border-radius: var(--r-audience-chip, var(--r-all, 0)); }
 </style>

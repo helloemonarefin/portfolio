@@ -4,7 +4,8 @@
  * One native <dialog> per project, rendered at build time.
  *  - Desktop ≥1024: two columns (gallery | details), centred panel, 80% of the screen wide (min 900, max 1600).
  *  - Mobile/tablet: bottom sheet starting 48px from the top, sticky live-site bar.
- * Gallery: the project thumbnail first, then the CMS gallery items (up to 10 in total). The main image
+ * Gallery: the project thumbnail first (if "Show thumbnail in the pop-up" is on), then the CMS gallery items (up to 10
+ * in total). Thumbnail off + empty gallery → the thumbnail is shown anyway so the pop-up is never blank. The main image
  * advances every 3s in an endless loop; the thumbnail strip shows 5 at a time, can be dragged when there
  * are more, and has prev / next arrows. Live-site button: show / label / link from Keystatic.
  * Open/close: desktop fades in with an 8px rise; mobile sheet slides up; closing reverses. None under reduced motion.
@@ -20,8 +21,9 @@ interface Props {
   total: number;
 }
 const { project, index, total } = Astro.props;
-const { title, summary, thumbnail, gallery, liveSite, showPriceRange, priceRange, duration, scope, tags } = project.data;
-const items = [thumbnail, ...gallery];
+const { title, summary, thumbnail, thumbnailInModal, gallery, liveSite, showPriceRange, priceRange, duration, scope, tags } = project.data;
+// Missing value (stale dev cache after a schema change) = shown.
+const items = thumbnailInModal === false && gallery.length > 0 ? [...gallery] : [thumbnail, ...gallery];
 const live = liveSite.show && liveSite.url ? liveSite : null;
 const id = `project-${project.id}`;
 const titleId = `${id}-title`;
@@ -369,7 +371,6 @@ const stats = [
     place-items: center;
     width: 36px;
     height: 36px;
-    border-radius: 0;
     background: var(--bg-secondary);
     color: var(--text-primary);
     flex: none;
@@ -443,7 +444,6 @@ const stats = [
     place-items: center;
     width: 32px;
     height: 32px;
-    border-radius: 0;
     background: var(--surface-overlay);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -518,7 +518,6 @@ const stats = [
     height: auto;
     max-height: none;
     margin: 0;
-    border-radius: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -535,7 +534,6 @@ const stats = [
     justify-self: center;
     width: 36px;
     height: 4px;
-    border-radius: 0;
     background: var(--border-secondary);
   }
   .modal__body { padding-bottom: 8px; }
@@ -578,7 +576,6 @@ const stats = [
       height: fit-content; /* centred by margin:auto instead of stretching */
       max-height: calc(100dvh - 64px);
       margin: auto;
-      border-radius: 0;
       overflow: hidden;
     }
     .modal[open] {
@@ -617,5 +614,17 @@ const stats = [
     }
     .modal__spacer { display: block; flex: 1; }
     .modal__cta-desktop { display: block; }
+  }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .modal__close { border-radius: var(--r-close-btn, var(--r-all, 0)); }
+  .modal__strip-arrow { border-radius: var(--r-carousel-arrow, var(--r-all, 0)); }
+  .modal__tag { border-radius: var(--r-tag, var(--r-all, 0)); }
+  .modal__main { border-radius: var(--r-gallery-main, var(--r-all, 0)); }
+  .modal__thumb { border-radius: var(--r-gallery-thumb, var(--r-all, 0)); }
+  /* Phone/tablet bottom sheet: only the top corners round. */
+  .modal { border-radius: var(--r-modal, var(--r-all, 0)) var(--r-modal, var(--r-all, 0)) 0 0; }
+  @media (min-width: 1024px) {
+    .modal { border-radius: var(--r-modal, var(--r-all, 0)); }
   }
 </style>

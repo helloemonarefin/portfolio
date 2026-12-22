@@ -51,7 +51,6 @@ const { calLink, ns, lazy = false, class: className, ...rest } = Astro.props;
   .cal {
     position: relative;
     min-height: 620px; /* grows with the calendar (Cal.com sizes its own frame), so nothing is cut off */
-    border-radius: 0; /* sharp edges */
     background: var(--bg-secondary);
     border: var(--border-width, 1px) dashed var(--border-secondary);
     overflow: hidden;
@@ -79,4 +78,7 @@ const { calLink, ns, lazy = false, class: className, ...rest } = Astro.props;
   .cal__frame { position: relative; width: 100%; }
   .cal.is-loaded { border-style: solid; border-color: transparent; }
   .cal.is-loaded .cal__placeholder { opacity: 0; pointer-events: none; }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .cal { border-radius: var(--r-cal, var(--r-all, 0)); overflow: hidden; }
 </style>

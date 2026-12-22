@@ -194,4 +194,10 @@ const faqJsonLd = faqData ? toJsonLd([faqData]) : '';
     gap: 12px;
     padding-top: 12px;
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .faq__item { border-radius: var(--r-faq-item, var(--r-all, 0)); }
+  .faq__icon { border-radius: var(--r-faq-icon, var(--r-all, 0)); }
+  .faq__card { border-radius: var(--r-faq-card, var(--r-all, 0)); }
+  .faq__photo { border-radius: var(--r-faq-photo, var(--r-all, 0)); }
 </style>

@@ -87,4 +87,7 @@ const { items, linkLabel } = await getHomeSection('servicesCards');
     .scard__title { font-size: 28px; line-height: 36px; }
     .scard__text { font-size: 17px; line-height: 26px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .scard { border-radius: var(--r-service-card, var(--r-all, 0)); }
 </style>

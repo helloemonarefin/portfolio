@@ -271,4 +271,10 @@ const { custom } = pricing;
     color: var(--text-primary);
   }
   .pricing__custom-body { font-size: 15px; line-height: 23px; color: var(--text-secondary); }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .plan { border-radius: var(--r-plan, var(--r-all, 0)); }
+  .plan__quote { border-radius: var(--r-plan-quote, var(--r-all, 0)); }
+  .plan__quote-avatar { border-radius: var(--r-avatar, var(--r-all, 0)); }
+  .pricing__custom { border-radius: var(--r-plan-custom, var(--r-all, 0)); }
 </style>

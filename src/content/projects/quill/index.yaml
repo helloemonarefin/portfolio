@@ -10,9 +10,9 @@ summary: >-
   FAQ) and the product dashboard in Figma. The dashboard keeps lots of white
   space and very little colour, so the writing stays the focus.
 thumbnail:
-  discriminant: video
-  value:
-    file: /media/projects/quill/thumbnail/value/file.webm
+  discriminant: image
+  value: ../../../assets/projects/quill/thumbnail/value.webp
+thumbnailInModal: false
 gallery: []
 liveSite:
   show: false

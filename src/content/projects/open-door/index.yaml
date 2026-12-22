@@ -10,9 +10,9 @@ summary: >-
   step. I redesigned it from scratch in Figma and built it in Framer, with a CMS
   for project pages and a news feed the team can update on their own.
 thumbnail:
-  discriminant: video
-  value:
-    file: /media/projects/open-door/thumbnail/value/file.webm
+  discriminant: image
+  value: ../../../assets/projects/open-door/thumbnail/value.webp
+thumbnailInModal: false
 gallery: []
 liveSite:
   show: true

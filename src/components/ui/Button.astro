@@ -77,7 +77,6 @@ const tagProps = href
     justify-content: center;
     gap: 8px;
     height: 40px;
-    border-radius: 0; /* sharp corners everywhere (Figma "Agency Approach", 2026-12-12) */
     font-family: var(--font-sans);
     font-size: var(--font-size-label);
     line-height: var(--line-height-label);
@@ -111,7 +110,6 @@ const tagProps = href
     bottom: 4px;
     left: 4px;
     width: 32px;
-    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end; /* the chevron rides on the chip's right edge */
@@ -250,4 +248,13 @@ const tagProps = href
     }
     .btn--secondary:hover .btn__count { color: var(--button-primary-text); opacity: 0.72; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .btn--primary { border-radius: var(--r-btn-primary, var(--r-all, 0)); }
+  .btn--secondary,
+  .btn--secondary-chip { border-radius: var(--r-btn-secondary, var(--r-all, 0)); }
+  .btn--accent { border-radius: var(--r-btn-accent, var(--r-all, 0)); }
+  .btn--photo { border-radius: var(--r-btn-photo, var(--r-all, 0)); }
+  .btn__chip { border-radius: var(--r-btn-chip, var(--r-all, 0)); }
+  .btn__chip--photo { border-radius: var(--r-btn-photo-chip, var(--r-all, 0)); }
 </style>

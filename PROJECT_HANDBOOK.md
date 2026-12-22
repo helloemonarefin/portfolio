@@ -18,7 +18,7 @@
 ---
 
 > **Read this first in every new session.** This file describes the project as it is built *today*
-> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; 2026-12-13: 10 blog guides, /terms, new /privacy, share image, collapsible dashboard sidebar; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
+> (2026-12-12: Home v2, booking modal, and the pages /work, /ppf-studios, /about, /services + 4 service pages, /audit, /resources + guide pages, /privacy, /thank-you, 404 — every Figma "Agency Approach" page is built; 2026-12-13: 10 blog guides, /terms, new /privacy, share image, collapsible dashboard sidebar; 2026-12-17: phone overflow fix, opt-out analytics, "Show thumbnail in the pop-up" switch; see C5). It sits on top of `CLAUDE.md` (working rules + full decisions
 > log), `DESIGN_SYSTEM.md` and `BUILD_PROMPT.md` (the original specs). **If this file and the code
 > disagree, the code wins. Then update this file.** If something isn't covered: check Figma, then
 > ask Emon. Never invent.
@@ -35,7 +35,7 @@
 
 ## A1. Principles
 
-- **Sharp corners everywhere.** `border-radius: 0` on everything: buttons, cards, chips, arrows, modal, Cal.com box. (Changed from rounded on 2026-12-12; the old values in DESIGN_SYSTEM.md §4 are out of date.)
+- **Sharp corners everywhere.** `border-radius: 0` on everything: buttons, cards, chips, arrows, modal, Cal.com box. (Changed from rounded on 2026-12-12; the old values in DESIGN_SYSTEM.md §4 are out of date.) Since 2026-12-22 every corner is editable in **Keystatic → Design → Corner radius** (`src/content/design/radius.yaml`; field `btnPhotoChip` → CSS var `--r-btn-photo-chip`, read by the owning component as `var(--r-x, var(--r-all, 0))`). **Global → All corners** sets every corner; a filled-in individual field overrides it, an empty one follows Global. Sections collapse (src/keystatic/collapse.ts).
 - **No drop shadows.** Depth comes from flat grey surfaces (`--bg-secondary`) on white.
 - **One accent colour:** red `#FF280F`. It's used for orange buttons, button hover, tags, link roll and dots.
 - **Fonts:** Inter (400 and 500 only) for everything, and **DM Mono 400** for small "note" text only (hero "20 MINUTES · NO PITCH").
@@ -243,7 +243,8 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 10. **Footer:**
     - Logo, blurb, location, ContactLinks, AI-summary buttons (36px squares, 22px icons).
     - Columns: Navigate · Services · Social.
-    - Dotted logo, hairline, © line + Privacy / Terms.
+    - Dotted logo, hairline, © line + legal links: Privacy Policy · Terms & Conditions · AI crawlers · Cookie settings (the last only when an analytics ID is set).
+    - The legal links **wrap onto a second line** when they don't fit (`.footer__legal` has `flex-wrap: wrap`, row gap 12, column gap 24). Each link is `nowrap`, so without wrapping the row was wider than a phone and made the whole page scroll sideways (fixed 2026-12-17).
 
 ### A6.4 Other pages
 
@@ -303,7 +304,7 @@ Props: `label`, `href` | button, `variant`, `size` (md 40px / sm 36px), `fill` (
 **/resources** (Figma `693:32532`): hero with filter pills, featured guide, 3-column guide grid (`GuideCard`), "Want a review?" box (photo button → /audit). Guides = `guides` collection (`getGuides()`), thumbnails in `src/assets/guides/<slug>/`. Cards link via `guideHref()` (see Guide pages).
 
 **Project Modal:** width ~87vw on desktop, gallery 799 | details 372. Contents:
-- slideshow + draggable thumbnail strip;
+- slideshow + draggable thumbnail strip. Items = the project thumbnail (only if **Show thumbnail in the pop-up** is on; default on) + the gallery. Off → the thumbnail is only on the Work card and the pop-up shows just the gallery; if the gallery is empty the thumbnail is shown anyway (never a blank pop-up). Field `thumbnailInModal` (keystatic.config.ts ↔ content.config.ts);
 - tags;
 - stats pinned to the bottom;
 - buttons: "Start your project" + Live site;
@@ -365,7 +366,7 @@ The dashboard is organised **page by page** (the "rigid, Framer-like" direction 
 | *CMS folder:* **Blog** | Blog posts (guides), incl. each guide's Article | `src/content/guides/<slug>/index.yaml`, covers in `src/assets/guides/<slug>/` |
 | *CMS folder:* **Projects** · **Showcase, reviews & photos** | Projects · Project order · Categories / Showcase · Testimonials (cards) · Photos (Lens) | `src/content/projects/<slug>/index.yaml`, `order/projects.yaml`, `categories/<slug>/`, `showcase/<slug>/`, `testimonials/<slug>/`, `photos/<slug>/` |
 | *Settings folder:* **General** | Email, **WhatsApp**, Cal.com link, site description, social links, footer Services column, AI-summary buttons | `src/content/settings/settings.yaml` |
-| *Settings folder:* **Design** | Colours · Borders · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
+| *Settings folder:* **Design** | Colours · Borders · Corner radius (≈55 elements: buttons + their arrow/photo boxes, tags, FAQ rows + icon box, cards, images, pop-ups) · Hero layout · Work cards (thumbnail padding) | `src/content/design/*.yaml` → `src/lib/design.ts` |
 | *Settings folder:* **Motion** | Hero · Hero parallax · Nav · Scroll reveal · Buttons · Cards · Text roll · Modal · Mobile menu | `src/content/motion/*.yaml` → `src/lib/motion.ts` (`--m-*` vars, injected in `Base.astro`) |
 
 ## B3. How the pieces connect (one field, three places)
@@ -388,6 +389,7 @@ Then update the YAML file with a sensible value, so the site builds before anyon
   - `src/assets/brand/logos` (hero logos);
   - `src/assets/brand/ai` (AI icons).
 - **Media fields** (project thumbnail, gallery, Lens): an Image / Video switch (`media()` in both config files), rendered by `ui/Media.astro`. Videos go in `public/media/…`.
+- **Project pop-up media:** checkbox **Show thumbnail in the pop-up** (`thumbnailInModal`, default on, right under Thumbnail). On = pop-up shows thumbnail + gallery. Off = the thumbnail is only on the Work card; the pop-up shows just the gallery. Off + empty gallery = thumbnail shown anyway (never a blank pop-up). Logic: one line in `ProjectModal.astro` (`items`).
 - **Project order:** set in the "Project order" singleton, a draggable list. A dev-only Vite plugin `syncProjectOrder` (in `astro.config.mjs`) appends new projects and removes deleted ones. Don't use the list's Add button.
 - **Categories:** a collection; projects link to them via a relationship. Only categories in use show as filter chips. A deleted category → its projects stay under "All".
 - **Testimonials:** cards are the `testimonials` collection (name, role, tag, quote, avatar, order, draft). Pricing quotes pick a testimonial by relationship.
@@ -405,6 +407,7 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 - **Netlify edge-functions error:** an "Edge Functions local development server" error in the dev log is harmless.
 - **A page shows "An error occurred" (500) in dev, but `npm run build` is fine:** usually the dev server was started before that page's collection existed, so `getHomeSection()` throws "Missing <collection>". Restart the dev server. Happened with /ai-crawlers on 2026-12-13 (server started 14:25, `aiPage` added 15:28); that page now falls back to its default copy instead of erroring. Pattern for new pages: `getHomeSection('x').catch(() => fallback)`.
 - **Old cached entries after a schema change:** dev may keep them. Code that reads a new field should tolerate it being missing.
+- **A new checkbox "does nothing" in dev (seen 2026-12-17 with Show thumbnail in the pop-up):** the dev cache (`.astro/data-store.json`) only re-reads a content file whose **text** changed (it compares a digest). An entry cached before the field existed keeps the field missing (= its default), even after a restart, if the file text is the same as when it was cached. Check: decode the cache with `devalue` (`unflatten`) and look at `projects → <slug> → data`; `node_modules/.astro/data-store.json` is the build's cache, `.astro/data-store.json` is dev's. Fix: change the file text once (save in the dashboard, or add and remove a blank line). The live site always builds fresh, so it's never affected.
 - **A new page "doesn't open" / old version shows:** an old background dev server (from `npx astro dev --background`, e.g. started by an earlier Claude session) can keep holding port 4321 with old code, even after VS Code is closed. Emon's `npm run dev` then lands on 4322 while the browser still shows 4321. Fix: `npx astro dev stop`, then `npm run dev`. Check: `lsof -nP -iTCP -sTCP:LISTEN | grep 432`. Stop only background servers you started; never Emon's own terminal.
 
 ---
@@ -463,7 +466,7 @@ src/styles/             tokens.css, typography.css, global.css
 netlify.toml            build command, NODE_VERSION 24
 ```
 
-## C5. Status (2026-12-13)
+## C5. Status (2026-12-22)
 - **Phase 9 (Deploy) in progress.** The site is live on Netlify, but the live version is older than the local code.
 - **Committed locally, NOT pushed** (pushing to `main` deploys; always ask Emon first). Everything from `dee8b75` up to `7167554`:
   - Home v2 + rounds 2–3 (`dee8b75`, `a760084`, `cef8b63`)
@@ -508,11 +511,16 @@ netlify.toml            build command, NODE_VERSION 24
   - Settings → `homeTitle` ("Website Designer for PPF & Ceramic Coating Studios — Emon Arefin") + new `siteDescription`; Settings → `analytics {gaId, clarityId}` (empty = off).
   - JSON-LD via `src/lib/schema.ts`: Base writes Person + WebSite on every indexable page; pages pass `schema` (Home/PPF/service pages = Service with Pricing offers, guides = Article, BreadcrumbList on PPF/services/guides); Faq.astro writes FAQPage.
   - `/llms.txt` + `/llms-full.txt` (`src/lib/llms.ts`, endpoints in src/pages) generated from the CMS; `<link rel="alternate">` in Base; robots.txt names AI crawlers.
-  - Cookie banner `ui/CookieBanner.astro` (own design, no Figma frame exists) + `src/scripts/analytics.ts` (consent in localStorage `cookie-consent`; GA4 + Clarity load only after Accept; footer "Cookie settings" shown only when an ID exists; `track()` events book_call_open, generate_lead {method booking|audit} via `data-track-load` on /thank-you and audit success, whatsapp_click, email_click). Tested in headless Chrome with fake IDs.
+  - Cookie banner `ui/CookieBanner.astro` (own design, no Figma frame exists) + `src/scripts/analytics.ts` (consent in localStorage `cookie-consent`; since 2026-12-17 opt-OUT: GA4 + Clarity load unless the visitor clicked Decline, banner opens only from the footer link; footer "Cookie settings" shown only when an ID exists; `track()` events book_call_open, generate_lead {method booking|audit} via `data-track-load` on /thank-you and audit success, whatsapp_click, email_click). Tested in headless Chrome with fake IDs.
   - Guides: titles over 48 chars drop " — Emon Arefin". /ppf-studios description shortened; /privacy description + text mention Microsoft Clarity and Cookie settings. 20 → 30 min everywhere; cost-guide price placeholder replaced with the Pricing ($1,000 / $200 a month). `public/apple-touch-icon.png` (logo on white, rendered with Chrome).
 - **`/ai-crawlers` page (2026-12-13, Emon):** "everything about Emon on one page" for AI assistants and crawlers, footer link next to Privacy / Terms. No Figma frame: built on the legal-page frame (720 column, HeroBadge, 56/64 title) with its own blocks: plain-text box (links to /llms.txt, /llms-full.txt, /sitemap-index.xml), "On this page" chips, At-a-glance fact grid (`<dl>`), pricing cards (Pricing check icon), numbered step cards, FAQ written out (no `<details>`), quote cards, ContactLinks. Content = `getSiteSummary()` in `src/lib/llms.ts`, the SAME data as /llms.txt (`buildLlms()` renders it as Markdown), so both always match. Header copy: Keystatic → Pages → Legal pages → **AI crawlers** (`aiPage`, `src/content/pages/ai-crawlers.yaml`). JSON-LD ProfilePage + BreadcrumbList. In the sitemap (24 pages). Dev: restart the dev server once so the new `aiPage` collection loads.
 - Dev crash fixed (2026-12-13): CookieBanner read `settings.analytics.gaId` and crashed when the running dev server still held Settings cached from before the field existed. Now optional-chained. Rule (B5) confirmed: code reading a NEW field must tolerate it missing.
 - **Fixes (2026-12-13, later session, NOT committed yet, same as the pass above):** /ai-crawlers "An error occurred" in dev = stale dev server (see B5); the page now falls back to default copy (`src/pages/ai-crawlers.astro`). Dashboard sidebar: entries inside a group now start 32px right of the group title (B2). Verified: build clean, /ai-crawlers 200 on the running dev server, sidebar measured in headless Chrome (folder 12 / group 32 / entries 64).
+- **2026-12-17 session (built, NOT committed yet):**
+  - **Phone overflow fix:** on a real Android phone (Pixel 7, 412px) the page had a blank strip on the right. Cause = the footer legal row (4 nowrap links incl. Cookie settings, which only appears once analytics IDs exist, so it didn't show in dev earlier). Fix in `Footer.astro` (wrap, see A6.3 Footer). The cookie banner already fit (12px side margins on phones); it also got `max-width: calc(100vw - 24px)` + `box-sizing: border-box` as a safety. Verified in headless Chrome at 412px on 10 pages: page width = screen width.
+  - **Analytics is opt-OUT now (Emon):** GA4 + Clarity load on every visit (`clarity('consent')` is sent too) unless the visitor clicked Decline. The banner never opens by itself; only footer "Cookie settings" opens it. Decline = saved in localStorage `cookie-consent` + page reload so the tags are gone; Accept = back on. Banner copy: "…never for ads. Decline to turn them off." Privacy page (`src/content/pages/privacy.yaml`): legal basis = legitimate interest, Cookies paragraph says both are on and how to turn them off. ⚠ Told Emon: EU/UK law (GDPR / ePrivacy) expects opt-in for analytics cookies; his call.
+  - **Show thumbnail in the pop-up** checkbox per project (B4). Emon tested it on Amperfilm (image thumbnail, video in the gallery); in dev it seemed broken because of the stale dev cache (B5), not the code.
+  - Emon's own dashboard edits in the working tree: project thumbnails switched to images (`src/assets/projects/<slug>/`, old `public/media/projects/*/thumbnail/*.webm` deleted), gallery videos for Amperfilm + Jessica Lee (`public/media/projects/<slug>/gallery/`), project YAMLs.
 - **Next:** Emon says commit → commit code + his dashboard edits → push (deploys) → Emon runs LAUNCH_GUIDE.md in Chrome → GA4 + Clarity IDs into Settings → Analytics → redeploy.
 - **Uncommitted on purpose (Emon's own dashboard edits; ask before committing, and they must be committed before any push or the live site loses them):** project media + texts (`src/assets/projects/*` incl. the new Valeryn thumbnail, `src/content/projects/*` incl. the deleted "7th Project", `src/content/order/projects.yaml`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`; Settings (social links now have URLs); testimonial photos for Nabil Oueida + Nathanael Moge (`src/assets/testimonials/<slug>/avatar.png`).
 
@@ -531,6 +539,7 @@ netlify.toml            build command, NODE_VERSION 24
 12. Keystatic GitHub App setup for production editing (env vars in Netlify).
 13. Nav + footer "Work" open /work (used to scroll to #work on Home). Emon hasn't objected.
 14. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not answered yet.
-15. **QA leftovers (2026-12-13):** Ajith Murali has no testimonial photo; projects have no gallery images; Quill has no live link; videos are 3–4 MB (Open Door 9.4 MB), aim for under 1 MB; no analytics yet; "100+ clients" claim to confirm; Netlify Forms + Keystatic GitHub env vars (items 2, 12) before launch.
+15. **QA leftovers (2026-12-13):** Ajith Murali has no testimonial photo; most projects have no gallery images (Amperfilm + Jessica Lee have one video each, 2026-12-17); Quill has no live link; videos are 3–4 MB (Open Door 9.4 MB), aim for under 1 MB; no analytics yet; "100+ clients" claim to confirm; Netlify Forms + Keystatic GitHub env vars (items 2, 12) before launch.
 16. **Clean-up offered, not answered:** delete the empty project folders `7th-project`, `portfolio-for-american-banker`, `sample-project-two`, `sample-project-three` (no index.yaml; Keystatic leftovers) and empty asset folders.
 17. 404 "See the work" button: Figma shows a count "08"; left out (counts were removed elsewhere on 2026-11-22).
+18. **Opt-out analytics (2026-12-17):** EU/UK visitors are legally supposed to opt in to analytics cookies. Emon chose opt-out; revisit if he wants EU/UK compliance (e.g. opt-in only for EU/UK visitors via the old banner).

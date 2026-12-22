@@ -36,4 +36,7 @@ const img = guide.data.thumbnail;
     height: 100%;
     object-fit: cover;
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .gthumb { border-radius: var(--r-guide-thumb, var(--r-all, 0)); }
 </style>

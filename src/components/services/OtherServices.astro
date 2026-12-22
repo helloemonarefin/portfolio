@@ -106,4 +106,7 @@ const others = items.filter((s) => s.url && s.url.replace(/\/$/, '') !== current
     .others__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .ocard { padding: 28px; }
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .ocard { border-radius: var(--r-other-service, var(--r-all, 0)); }
 </style>

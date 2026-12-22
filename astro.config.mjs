@@ -16,12 +16,13 @@ import sitemap from '@astrojs/sitemap';
  * @returns {import('vite').Plugin}
  */
 function keystaticSidebar() {
-  const script = '/src/keystatic/sidebar.ts'; // project-root path: Vite resolves it in dev and build
+  // project-root paths: Vite resolves them in dev and build. collapse.ts = collapsible sections (Design → Corner radius).
+  const scripts = ['/src/keystatic/sidebar.ts', '/src/keystatic/collapse.ts'];
   return {
     name: 'keystatic-sidebar',
     transform(code, id) {
       if (!id.split('?')[0].replace(/\\/g, '/').endsWith('@keystatic/astro/internal/keystatic-page.js')) return null;
-      return { code: `${code}\nimport ${JSON.stringify(script)};\n`, map: null };
+      return { code: `${code}\n${scripts.map((s) => `import ${JSON.stringify(s)};`).join('\n')}\n`, map: null };
     },
   };
 }

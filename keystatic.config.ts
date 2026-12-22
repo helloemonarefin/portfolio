@@ -111,6 +111,15 @@ const anim = (
     { label },
   );
 
+/** Corner radius field (px) for Design → Corner radius. Empty = the Global value; 0 = sharp, 999 = pill / circle. → src/lib/design.ts */
+const radius = (label: string, description?: string) =>
+  fields.number({
+    label: `${label} (px)`,
+    description: description ? `${description} Empty = Global.` : 'Empty = Global.',
+    step: 1,
+    validation: { min: 0, max: 999 },
+  });
+
 /** Colour field: hex (#162026, #FFF, #FFFFFF80) or rgb()/rgba(). Converted to CSS in src/lib/design.ts. */
 const COLOR = /^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\(\s*[\d.%]+\s*,\s*[\d.%]+\s*,\s*[\d.%]+\s*(,\s*[\d.%]+\s*)?\))$/;
 const color = (label: string, defaultValue: string, description?: string) =>
@@ -201,11 +210,17 @@ export default config({
           'projects',
           'Work card image or video, about 4:3, at least 1400px wide. Cropped from the top.',
         ),
+        thumbnailInModal: fields.checkbox({
+          label: 'Show thumbnail in the pop-up',
+          description:
+            'On: the pop-up starts with the thumbnail, then the gallery. Off: the thumbnail is only on the Work card and the pop-up shows just the gallery (if the gallery is empty, the thumbnail is still shown so the pop-up is never blank).',
+          defaultValue: true,
+        }),
         gallery: fields.array(media('Gallery item', 'projects'), {
             label: 'Gallery',
             itemLabel: (props) => (props.discriminant === 'video' ? 'Video' : 'Image'),
             description:
-              'Extra images or videos for the project pop-up (up to 9). The thumbnail above is always shown first, so the pop-up shows up to 10 in total.',
+              'Images or videos for the project pop-up (up to 9). If "Show thumbnail in the pop-up" is on, the thumbnail comes first (up to 10 in total).',
             validation: { length: { min: 0, max: 9 } },
           }),
         liveSite: fields.object(
@@ -1021,6 +1036,105 @@ export default config({
             thin: fields.number({ label: 'Secondary button border (px)', description: '"See works" outline.', defaultValue: 0.5, step: 0.5 }),
           },
           { label: 'Border weights', layout: [6, 6] },
+        ),
+      },
+    }),
+    designRadius: singleton({
+      label: 'Corner radius',
+      path: 'src/content/design/radius',
+      format: { data: 'yaml' },
+      schema: {
+        global: fields.object(
+          {
+            all: fields.number({
+              label: 'All corners (px)',
+              description: 'Applies to every element below whose own field is empty. 0 = sharp, 999 = pill / circle.',
+              defaultValue: 0,
+              step: 1,
+              validation: { min: 0, max: 999 },
+            }),
+          },
+          { label: 'Global' },
+        ),
+        buttons: fields.object(
+          {
+            btnPrimary: radius('Dark button', '"Book a free call", "See all projects", "Start your project" …'),
+            btnChip: radius('Dark button – arrow box', 'The small square with the arrow inside the dark button. Tip: button radius − 4 looks even.'),
+            btnSecondary: radius('Outline button', 'White button with a thin border (e.g. "Visit live site").'),
+            btnAccent: radius('Orange button', 'The plain orange button.'),
+            btnPhoto: radius('Orange photo button', 'Hero "Book a free call" with your photo.'),
+            btnPhotoChip: radius('Orange photo button – photo box', 'The light square with your photo inside it.'),
+            arrowBtn: radius('Arrow box (Work cards)', 'The ↗ box next to "View project".'),
+            closeBtn: radius('Pop-up close button (✕)'),
+            carouselArrow: radius('Carousel arrows', 'Showcase, Testimonials and the pop-up thumbnail strip.'),
+            waBox: radius('Nav WhatsApp box', 'Desktop nav, left of "Book a free call".'),
+            contactBox: radius('Email / WhatsApp boxes', 'FAQ card, Book a call header, footer.'),
+            menuBtn: radius('Phone menu button (☰)'),
+            aiBtn: radius('Footer AI-summary buttons'),
+          },
+          { label: 'Buttons' },
+        ),
+        chips: fields.object(
+          {
+            filter: radius('Filter buttons', 'Work page and Resources filters.'),
+            tag: radius('Grey tags', 'Project pop-up tags, testimonial tags, AI crawlers page links.'),
+            tagRed: radius('Red tags', 'How it works, Pricing, Book a call details, hero badges.'),
+            tagRedDot: radius('Red tag – small square'),
+            badge: radius('Hero badge', 'The bordered label above the heading (PPF, Work, service pages).'),
+            audienceChip: radius('Audience chips (PPF page)'),
+            dotsBar: radius('Carousel dots – bar', 'Grey bar behind the Showcase dots.'),
+            dot: radius('Carousel dots', 'Showcase + Testimonials. 999 = round.'),
+          },
+          { label: 'Filters, tags & badges' },
+        ),
+        home: fields.object(
+          {
+            workCard: radius('Work card', 'The grey tile.'),
+            workThumb: radius('Work card – thumbnail', 'The image inside the tile (shows when Work cards padding > 0).'),
+            showcase: radius('Showcase images'),
+            logoStrip: radius('Hero logo strip'),
+            testimonial: radius('Testimonial cards'),
+            avatar: radius('Avatars', 'Testimonials + Pricing quote. 999 = circle.'),
+            step: radius('How it works cards'),
+            plan: radius('Pricing cards'),
+            planQuote: radius('Pricing – client quote box'),
+            planCustom: radius('Pricing – custom project box'),
+            faqItem: radius('FAQ question rows'),
+            faqIcon: radius('FAQ + icon box', 'The small box with the + on the right of each question.'),
+            faqCard: radius('FAQ "Can’t find your answer?" card'),
+            faqPhoto: radius('FAQ card – photo'),
+          },
+          { label: 'Cards & images — Home' },
+        ),
+        pages: fields.object(
+          {
+            serviceCard: radius('Service cards (/services)'),
+            otherService: radius('"Other services" cards', 'Bottom of each service page.'),
+            ppfCard: radius('PPF page cards'),
+            seoList: radius('PPF "Built to be found" box'),
+            aboutPhoto: radius('About – photo'),
+            statCard: radius('About – stat cards'),
+            lens: radius('About – Lens photos'),
+            guideThumb: radius('Guide thumbnails', 'Resources cards + related guides.'),
+            featCard: radius('Featured guide card'),
+            guideCover: radius('Guide page – cover image'),
+            ctaBox: radius('Guide boxes', 'Resources CTA, guide CTA and note boxes.'),
+            thanks: radius('Thank-you page boxes'),
+            auditCard: radius('Free audit – form card'),
+            input: radius('Form fields', 'Free audit inputs.'),
+            aiBoxes: radius('AI crawlers page boxes'),
+          },
+          { label: 'Cards & images — other pages' },
+        ),
+        overlays: fields.object(
+          {
+            modal: radius('Pop-ups', 'Project + booking pop-ups. On phones only the top corners round.'),
+            galleryMain: radius('Pop-up – main image'),
+            galleryThumb: radius('Pop-up – thumbnails'),
+            cal: radius('Calendar box'),
+            cookie: radius('Cookie banner'),
+          },
+          { label: 'Pop-ups & embeds' },
         ),
       },
     }),

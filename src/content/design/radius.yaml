@@ -1,0 +1,11 @@
+global:
+  all: 6
+buttons:
+  btnChip: 4
+  btnPhotoChip: 4
+  arrowBtn: 4
+chips:
+  tagRed: 4
+home: {}
+pages: {}
+overlays: {}

@@ -106,5 +106,8 @@ const how = await getHomeSection('homeHow');
     height: var(--border-width-thin, 0.5px);
     background: var(--border-primary);
   }
+
+  /* ---------- Corner radius: Keystatic → Design → Corner radius (src/lib/design.ts). Empty field = Global value; unset = 0. ---------- */
+  .step { border-radius: var(--r-step, var(--r-all, 0)); }
 </style>
 
