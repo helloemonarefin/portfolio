@@ -35,7 +35,7 @@
 
 ## A1. Principles
 
-- **Sharp corners everywhere.** `border-radius: 0` on everything: buttons, cards, chips, arrows, modal, Cal.com box. (Changed from rounded on 2026-12-12; the old values in DESIGN_SYSTEM.md §4 are out of date.) Since 2026-12-22 every corner is editable in **Keystatic → Design → Corner radius** (`src/content/design/radius.yaml`; field `btnPhotoChip` → CSS var `--r-btn-photo-chip`, read by the owning component as `var(--r-x, var(--r-all, 0))`). **Global → All corners** sets every corner; a filled-in individual field overrides it, an empty one follows Global. Sections collapse (src/keystatic/collapse.ts).
+- **Corners come from the dashboard.** Sharp (`0`) from 2026-12-12 (the old values in DESIGN_SYSTEM.md §4 are out of date). Since 2026-12-22 corners are **rounded: 6px site-wide, 4px for boxes inside boxes** (see C5), and every corner is editable in **Keystatic → Design → Corner radius** (`src/content/design/radius.yaml`; field `btnPhotoChip` → CSS var `--r-btn-photo-chip`, read by the owning component as `var(--r-x, var(--r-all, 0))`). **Global → All corners** sets every corner; a filled-in individual field overrides it, an empty one follows Global. Sections collapse (src/keystatic/collapse.ts).
 - **No drop shadows.** Depth comes from flat grey surfaces (`--bg-secondary`) on white.
 - **One accent colour:** red `#FF280F`. It's used for orange buttons, button hover, tags, link roll and dots.
 - **Fonts:** Inter (400 and 500 only) for everything, and **DM Mono 400** for small "note" text only (hero "20 MINUTES · NO PITCH").
@@ -399,8 +399,12 @@ Then update the YAML file with a sensible value, so the site builds before anyon
   - Keystatic colours win over `tokens.css` (the `:root:root` selector is stronger).
   - Hero spacing → `--hero-*` vars. Card padding → `--card-pad-*`.
 
+**Corner radius (2026-12-22):** Keystatic → Settings → Design → Corner radius. Global → All corners sets `--r-all`; every other field is optional, and empty = Global. Field key → CSS var in kebab case (`btnPhotoChip` → `--r-btn-photo-chip`, `src/lib/design.ts`). Each component reads its own var at the end of its `<style>` ("Corner radius" block) as `var(--r-x, var(--r-all, 0))`; the light-orange tag is `.tag-red` in `src/styles/global.css`. Sections collapse via `src/keystatic/collapse.ts` (pages listed in its `PAGES` map; Global always open; state in localStorage `ks-collapse-open`). **New element with a box?** Add a field to `designRadius` in keystatic.config.ts and a `border-radius: var(--r-<key>, var(--r-all, 0))` rule in the component.
+
 ## B5. Dev gotchas (read before debugging "my change doesn't show")
 - **Dashboard blank / won't load:** a `collection(...)` placed inside `singletons` in keystatic.config.ts crashes the whole dashboard ("Singleton paths cannot include *"). Collections (paths with `*`) always go in `collections`. Happened once (fixed in `92bc010`).
+- **A Keystatic page won't open (others fine):** a `fields.object` `layout` must add up to a multiple of 12 (Keystatic asserts it). Happened with Corner radius on 2026-12-22. Leave `layout` out for a one-per-row list.
+- **`.nan` in a YAML file:** Keystatic saves a number field you cleared as `.nan`. Harmless (design.ts skips non-finite numbers, so the field follows Global), but it can be deleted from the file.
 - **Sidebar folders missing:** a group name in `ui.navigation` that isn't listed in a folder in `src/keystatic/nav.ts` still shows, just outside the folders. Add it to the right folder there.
 - **After adding a new collection or field:** stop the dev server (`npx astro dev stop`) and start it again. If new data still doesn't show, **delete `.astro/data-store.json`** and restart; the content cache can go stale. `npm run build` always reads fresh data.
 - **Deleted images:** the dev-only Vite plugin `cleanStaleContentAssets` (in `astro.config.mjs`) removes stale image imports after Keystatic deletes an image.
@@ -444,7 +448,7 @@ Then update the YAML file with a sensible value, so the site builds before anyon
 ```
 astro.config.mjs        fonts (Inter, DM Mono), Netlify adapter, sitemap, Keystatic (dev), dev-only Vite plugins
 keystatic.config.ts     dashboard: collections, singletons (legalFields() helper for Privacy/Terms)
-src/keystatic/          nav.ts (sidebar folders + groups), sidebar.ts (collapsible sidebar, /keystatic only)
+src/keystatic/          nav.ts (sidebar folders + groups), sidebar.ts (collapsible sidebar), collapse.ts (collapsible field sections, e.g. Corner radius); all /keystatic only
 src/content.config.ts   Zod schemas for every collection
 src/content/            all content (YAML) — see Part B
 src/assets/             images (brand/, projects/, photos/, testimonials/)
@@ -467,15 +471,10 @@ netlify.toml            build command, NODE_VERSION 24
 ```
 
 ## C5. Status (2026-12-22)
-- **Phase 9 (Deploy) in progress.** The site is live on Netlify, but the live version is older than the local code.
-- **Committed locally, NOT pushed** (pushing to `main` deploys; always ask Emon first). Everything from `dee8b75` up to `7167554`:
-  - Home v2 + rounds 2–3 (`dee8b75`, `a760084`, `cef8b63`)
-  - /ppf-studios (`496bc89`, `f9e23b8`), arrow fix + /work (`2890237`), handbook (`a0ee4cc`)
-  - Booking modal + FAQ card buttons (`2a22afc`)
-  - About, Thank you, 404 (`f6241fe`)
-  - FAQ card position, nav WhatsApp box, Privacy, Services, Free audit, Resources (`60309e8`)
-  - Four service pages + guide page template (`32860bf`); dashboard crash fix (`92bc010`)
-  - 2026-12-13: 9 new blog guides, /terms, new /privacy, share image, collapsible sidebar (`7167554`)
+- **Phase 9 (Deploy) in progress. Everything is pushed to GitHub `main` (Netlify deploys from it), up to and including the 2026-12-22 corner-radius work.** Earlier milestones: Home v2, /ppf-studios, /work, booking modal, About / Thank you / 404, Privacy / Terms / Services / Audit / Resources, 4 service pages + 10 guides, SEO + analytics pass ("Portfolio v2.0" `e57d91b`), GA4 + Clarity IDs in Settings → Analytics (`21a03a8`).
+- **2026-12-22 session (pushed):**
+  - Footer "Cookie settings" now uses the same text style as Privacy / Terms / AI crawlers (its `<button>` had `font: inherit`, which beat `t-label`; now `font-family: inherit`) and fades in with them (`data-reveal`).
+  - **Keystatic → Design → Corner radius** (A1, B2, B4): Global "All corners" + ≈55 optional per-element fields in collapsible sections. Current values (`src/content/design/radius.yaml`): All corners **6**, dark-button arrow box **4**, photo-button photo box **4**, Work card arrow box **4**, Red tags (the light-orange box in every badge/tag) **4**; everything else follows Global (6).
 - **2026-12-13 session:** full-site QA (checklist given in chat; open items are now in C6), dashboard crash fix, everything from Figma's 9 new blog frames + Social share + new Privacy + Terms built.
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
@@ -521,13 +520,12 @@ netlify.toml            build command, NODE_VERSION 24
   - **Analytics is opt-OUT now (Emon):** GA4 + Clarity load on every visit (`clarity('consent')` is sent too) unless the visitor clicked Decline. The banner never opens by itself; only footer "Cookie settings" opens it. Decline = saved in localStorage `cookie-consent` + page reload so the tags are gone; Accept = back on. Banner copy: "…never for ads. Decline to turn them off." Privacy page (`src/content/pages/privacy.yaml`): legal basis = legitimate interest, Cookies paragraph says both are on and how to turn them off. ⚠ Told Emon: EU/UK law (GDPR / ePrivacy) expects opt-in for analytics cookies; his call.
   - **Show thumbnail in the pop-up** checkbox per project (B4). Emon tested it on Amperfilm (image thumbnail, video in the gallery); in dev it seemed broken because of the stale dev cache (B5), not the code.
   - Emon's own dashboard edits in the working tree: project thumbnails switched to images (`src/assets/projects/<slug>/`, old `public/media/projects/*/thumbnail/*.webm` deleted), gallery videos for Amperfilm + Jessica Lee (`public/media/projects/<slug>/gallery/`), project YAMLs.
-- **Next:** Emon says commit → commit code + his dashboard edits → push (deploys) → Emon runs LAUNCH_GUIDE.md in Chrome → GA4 + Clarity IDs into Settings → Analytics → redeploy.
-- **Uncommitted on purpose (Emon's own dashboard edits; ask before committing, and they must be committed before any push or the live site loses them):** project media + texts (`src/assets/projects/*` incl. the new Valeryn thumbnail, `src/content/projects/*` incl. the deleted "7th Project", `src/content/order/projects.yaml`, `public/media/projects/*`); hero logo links + re-saved logo files (`src/content/home/hero.yaml`, old `src/assets/brand/logos/*.svg` deleted, new `src/assets/brand/logos/logos/<n>/logo.svg`); `src/content/design/hero.yaml`; Settings (social links now have URLs); testimonial photos for Nabil Oueida + Nathanael Moge (`src/assets/testimonials/<slug>/avatar.png`).
+- **Next:** Emon reviews the live site with the rounded corners; LAUNCH_GUIDE.md steps still to finish (Search Console, Bing, Netlify Forms, Keystatic GitHub env vars).
 
 ## C6. Open questions for Emon
-1. Push to GitHub (deploy)? Asked at the end of the 2026-12-12 session; no answer yet.
+1. ~~Push to GitHub~~ done; everything is pushed (latest 2026-12-22).
 2. Audit form: enable form detection in Netlify → Forms and set up email notifications, or requests won't arrive. The success message after sending is Claude's copy (editable in Keystatic).
-3. ~~Analytics + cookie banner~~ built 2026-12-13; waiting for the GA4 + Clarity IDs (LAUNCH_GUIDE.md).
+3. ~~Analytics + cookie banner~~ built 2026-12-13; GA4 + Clarity IDs added (`21a03a8`).
 4. Cal.com → /thank-you redirect uses the embed's booking event; untested without a real booking. Alternative: set the redirect in the Cal.com event settings.
 5. Resources "Teardowns" filter is hidden until a guide uses that category (same rule as Work filters).
 6. Should `--text-muted` (hero "I help", step numbers) be darkened for contrast?
@@ -535,7 +533,7 @@ netlify.toml            build command, NODE_VERSION 24
 8. ~~Cost guide price placeholder~~ replaced with the Pricing (2026-12-13). All guides dated 13 December 2026.
 9. ~~Home title/description~~ done 2026-12-13 (Settings → homeTitle / siteDescription). Hero title copy reads "…with better website" (Emon's edit); maybe "with a better website"?
 10. Testimonial dots: one per card (9). Figma showed 3.
-11. Leftovers: pricing badge pill radius (moot with sharp corners?), Leadwise project details, Rubik and Sertec logos have no website link.
+11. Leftovers: pricing badge pill radius (now adjustable in Design → Corner radius), Leadwise project details, Rubik and Sertec logos have no website link.
 12. Keystatic GitHub App setup for production editing (env vars in Netlify).
 13. Nav + footer "Work" open /work (used to scroll to #work on Home). Emon hasn't objected.
 14. Cost tip offered: shrink CLAUDE.md (its long decisions log loads every session) to the rules + a pointer, moving the log to a separate file. Not answered yet.
