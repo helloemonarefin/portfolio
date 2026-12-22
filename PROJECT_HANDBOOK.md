@@ -475,6 +475,7 @@ netlify.toml            build command, NODE_VERSION 24
 - **2026-12-22 session (pushed):**
   - Footer "Cookie settings" now uses the same text style as Privacy / Terms / AI crawlers (its `<button>` had `font: inherit`, which beat `t-label`; now `font-family: inherit`) and fades in with them (`data-reveal`).
   - **Keystatic → Design → Corner radius** (A1, B2, B4): Global "All corners" + ≈55 optional per-element fields in collapsible sections. Current values (`src/content/design/radius.yaml`): All corners **6**, dark-button arrow box **4**, photo-button photo box **4**, Work card arrow box **4**, Red tags (the light-orange box in every badge/tag) **4**; everything else follows Global (6).
+  - **Hero logo strip on phones (<640px):** endless auto-scrolling row, full screen width (top + bottom line only, square ends) instead of the 2-column grid; tablet + desktop unchanged (A6.3 Hero).
 - **2026-12-13 session:** full-site QA (checklist given in chat; open items are now in C6), dashboard crash fix, everything from Figma's 9 new blog frames + Social share + new Privacy + Terms built.
 - **Pages built** (all from Figma "Agency Approach" `689:121`) and their entry points:
 
